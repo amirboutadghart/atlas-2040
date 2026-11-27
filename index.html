@@ -4,23 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATLAS 2040 | The Future of Morocco</title>
+<title>ATLAS 2040 | Rap Studio</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: #080D20;
-  color: white;
+  background: #090909;
+  color: #f5f0e5;
   font-family: Arial, sans-serif;
+}
+
+:root {
+  --gold: #d5ad58;
+  --darkgold: #8e692b;
+  --panel: #15130f;
 }
 
 header {
@@ -28,12 +26,16 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 25px 8%;
-  border-bottom: 1px solid #202b49;
+  border-bottom: 1px solid #40331d;
+  position: sticky;
+  top: 0;
+  background: #090909;
+  z-index: 10;
 }
 
 .logo {
-  color: #00D9FF;
-  font-size: 25px;
+  color: var(--gold);
+  font-size: 24px;
   font-weight: bold;
   letter-spacing: 3px;
 }
@@ -41,143 +43,142 @@ header {
 nav a {
   color: white;
   text-decoration: none;
-  margin-left: 25px;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: #00D9FF;
-}
-
-.hero {
-  min-height: 570px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 70px 20px;
-  background:
-    radial-gradient(ellipse at center, #25215d 0%, #080D20 70%);
-}
-
-.tag {
-  color: #00D9FF;
-  letter-spacing: 5px;
+  margin-left: 20px;
   font-size: 13px;
 }
 
-h1 {
-  font-size: clamp(48px, 9vw, 95px);
-  margin: 25px 0;
-  letter-spacing: -3px;
+nav a:hover { color: var(--gold); }
+
+.hero {
+  min-height: 470px;
+  padding: 100px 20px;
+  text-align: center;
+  background: radial-gradient(ellipse, #342613, #090909 70%);
 }
 
-h1 span {
-  color: #00D9FF;
+.tag {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 12px;
 }
+
+h1 {
+  font-size: clamp(45px, 9vw, 85px);
+  margin: 25px 0;
+}
+
+h1 span { color: var(--gold); }
 
 .hero p {
-  color: #b6c1dc;
-  font-size: 18px;
-  line-height: 1.7;
-  max-width: 650px;
+  color: #c2b9a8;
+  line-height: 1.8;
 }
 
 .btn {
   display: inline-block;
-  margin-top: 30px;
-  padding: 16px 35px;
-  background: linear-gradient(90deg, #713BFF, #00AFFF);
-  border-radius: 8px;
-  color: white;
-  text-decoration: none;
+  padding: 15px 25px;
+  background: linear-gradient(120deg, #8e692b, #e5c477);
+  color: #090909;
   font-weight: bold;
-  transition: 0.3s;
+  text-decoration: none;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 25px;
 }
 
-.btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0 25px #713BFF;
-}
+.btn:hover { filter: brightness(1.2); }
 
-section {
-  padding: 75px 8%;
-}
+section { padding: 65px 8%; }
 
-.section-title {
+.title {
   text-align: center;
-  font-size: 35px;
+  color: var(--gold);
+  font-size: 32px;
   margin-bottom: 15px;
 }
 
 .subtitle {
   text-align: center;
-  color: #9ba9c9;
-  margin-bottom: 45px;
+  color: #aaa;
+  margin-bottom: 35px;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-}
-
-.card {
-  background: #111a35;
-  border: 1px solid #28395d;
-  border-radius: 15px;
+.panel {
+  max-width: 850px;
+  margin: auto;
   padding: 30px;
-  transition: 0.3s;
+  background: var(--panel);
+  border: 1px solid #5b4726;
+  border-radius: 12px;
 }
 
-.card:hover {
-  transform: translateY(-7px);
-  border-color: #00D9FF;
+label {
+  display: block;
+  color: var(--gold);
+  margin: 20px 0 9px;
 }
 
-.card .emoji {
-  font-size: 35px;
+input, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #514127;
+  background: #090909;
+  color: white;
+  border-radius: 5px;
+  font-size: 15px;
 }
 
-.card h3 {
-  color: #00D9FF;
-  margin: 20px 0 12px;
+.result {
+  background: #0c0b09;
+  border: 1px solid #44371f;
+  padding: 22px;
+  margin-top: 25px;
+  border-radius: 8px;
+  white-space: pre-line;
+  line-height: 1.9;
+  color: #eee0c1;
 }
 
-.card p {
-  color: #aab7d5;
-  line-height: 1.6;
+.result h3 { color: var(--gold); margin-bottom: 12px; }
+
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.about {
+.controls button {
+  flex: 1;
+  min-width: 150px;
+}
+
+.beat {
   text-align: center;
-  background: #0d1530;
+  padding: 25px;
+  margin-top: 25px;
+  background: #0c0b09;
+  border: 1px solid #44371f;
+  border-radius: 8px;
 }
 
-.about p {
-  color: #b6c1dc;
-  max-width: 700px;
-  margin: 20px auto;
-  line-height: 1.8;
+.bpm {
+  color: var(--gold);
+  font-size: 48px;
+  margin: 15px;
 }
 
 footer {
   text-align: center;
-  padding: 30px;
-  color: #8794b4;
-  border-top: 1px solid #202b49;
-  font-size: 13px;
+  padding: 35px;
+  color: #9b8b6d;
+  border-top: 1px solid #40331d;
 }
 
 @media(max-width: 600px) {
-  header {
-    flex-direction: column;
-    gap: 20px;
-  }
-  nav a {
-    margin: 0 8px;
-  }
+  header { flex-direction: column; gap: 20px; }
+  nav a { margin: 0 8px; }
+  .panel { padding: 18px; }
 }
 </style>
 </head>
@@ -187,76 +188,262 @@ footer {
 <header>
   <div class="logo">ATLAS 2040</div>
   <nav>
-    <a href="#home">HOME</a>
-    <a href="#world">WORLD</a>
-    <a href="#about">ABOUT</a>
+    <a href="#home">ACCUEIL</a>
+    <a href="#studio">RAP STUDIO</a>
   </nav>
 </header>
 
 <main>
 
 <div class="hero" id="home">
-  <div class="tag">WELCOME TO THE FUTURE</div>
-
-  <h1>BUILD THE <span>FUTURE.</span></h1>
-
-  <p>
-    Discover a new vision of Morocco.
-    Create smart cities, complete missions
-    and transform the world of tomorrow.
-  </p>
-
-  <a class="btn" href="#world">EXPLORE ATLAS</a>
+  <div class="tag">THE FUTURE IS YOURS</div>
+  <h1>CREATE YOUR <span>SOUND.</span></h1>
+  <p>Imagine your ideas. Create your lyrics. Discover your rhythm.</p>
+  <a class="btn" href="#studio">ENTER THE STUDIO</a>
 </div>
 
-<section id="world">
-  <h2 class="section-title">ENTER THE FUTURE</h2>
-  <p class="subtitle">Your city. Your decisions. Your future.</p>
+<section id="studio">
+  <h2 class="title">🎤 ATLAS RAP STUDIO</h2>
+  <p class="subtitle">Ton imagination devient ta musique.</p>
 
-  <div class="cards">
+  <div class="panel">
 
-    <div class="card">
-      <div class="emoji">🏙️</div>
-      <h3>CITY BUILDER</h3>
-      <p>Design and develop your own futuristic Moroccan city.</p>
+    <label for="topic">Quel est le sujet de ton rap ?</label>
+    <input id="topic" placeholder="Exemple : Le Maroc de demain">
+
+    <label for="style">Choisis ton style musical</label>
+    <select id="style">
+      <option value="Trap">Trap</option>
+      <option value="Drill">Drill</option>
+      <option value="Boom bap">Boom bap</option>
+      <option value="Mélodique">Rap mélodique</option>
+    </select>
+
+    <label for="mood">Quelle ambiance ?</label>
+    <select id="mood">
+      <option value="Motivante">Motivante</option>
+      <option value="Mélancolique">Mélancolique</option>
+      <option value="Énergique">Énergique</option>
+      <option value="Positive">Positive</option>
+    </select>
+
+    <div class="controls">
+      <button class="btn" onclick="generateRap()">✨ GÉNÉRER MON RAP</button>
     </div>
 
-    <div class="card">
-      <div class="emoji">🎯</div>
-      <h3>MISSIONS</h3>
-      <p>Complete challenges and earn points for your city.</p>
+    <div class="result" id="lyrics">
+      <h3>TES PAROLES APPARAÎTRONT ICI</h3>
+      Choisis ton sujet et lance la création !
     </div>
 
-    <div class="card">
-      <div class="emoji">⚡</div>
-      <h3>DISASTER MODE</h3>
-      <p>Manage energy, water, pollution and traffic problems.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🤖</div>
-      <h3>AI ASSISTANT</h3>
-      <p>Discover ideas to make your city smarter and greener.</p>
+    <div class="beat">
+      <h3>🥁 TON RYTHME</h3>
+      <div class="bpm" id="bpm">-- BPM</div>
+      <p id="beatStyle">Ton rythme sera proposé ici.</p>
+      <button class="btn" onclick="playBeat()">▶ ÉCOUTER LE BEAT</button>
+      <button class="btn" onclick="stopBeat()">■ ARRÊTER</button>
     </div>
 
   </div>
 </section>
 
-<section class="about" id="about">
-  <h2 class="section-title">THE MOROCCO OF 2040</h2>
-  <p>
-    ATLAS 2040 is an interactive project imagining
-    the future of smart, sustainable and innovative cities.
-    The future begins with your ideas.
-  </p>
-  <a class="btn" href="#home">BACK TO TOP</a>
-</section>
-
 </main>
 
 <footer>
-  ATLAS 2040 © 2026 — PLAY. BUILD. CHANGE THE FUTURE.
+  ATLAS 2040 © 2026 · CREATE YOUR FUTURE.
 </footer>
+
+<script>
+let audioContext = null;
+let beatTimer = null;
+let step = 0;
+
+const topics = {
+  motivation: [
+    "Chaque nouveau jour m'offre une chance",
+    "Je construis mon chemin avec patience",
+    "Même quand la route devient difficile",
+    "Je garde mes rêves dans ma ville"
+  ],
+  maroc: [
+    "Du cœur de Marrakech jusqu'à la mer",
+    "Un nouveau soleil éclaire nos terres",
+    "Le futur s'écrit avec nos idées",
+    "Un Maroc nouveau va se révéler"
+  ],
+  amitie: [
+    "Les vrais restent quand le ciel est gris",
+    "On partage nos rêves et nos envies",
+    "Une équipe avance sans regarder derrière",
+    "L'amitié donne une force extraordinaire"
+  ],
+  reve: [
+    "J'imagine un monde rempli de lumière",
+    "Mes idées dessinent une nouvelle frontière",
+    "Chaque étoile représente un projet",
+    "Je transforme mes rêves en réalité"
+  ]
+};
+
+function generateRap() {
+  const topic = document.getElementById("topic").value.trim();
+  const style = document.getElementById("style").value;
+  const mood = document.getElementById("mood").value;
+
+  if (!topic) {
+    alert("Écris d'abord un sujet pour ton rap !");
+    return;
+  }
+
+  let lines;
+
+  const t = topic.toLowerCase();
+
+  if (t.includes("maroc") || t.includes("marrakech")) {
+    lines = topics.maroc;
+  } else if (t.includes("ami")) {
+    lines = topics.amitie;
+  } else if (t.includes("rêve") || t.includes("reve")) {
+    lines = topics.reve;
+  } else {
+    lines = topics.motivation;
+  }
+
+  const bpm = style === "Drill" ? 142 :
+              style === "Trap" ? 135 :
+              style === "Boom bap" ? 92 : 110;
+
+  const intro = "Sujet : " + topic +
+    "\nStyle : " + style +
+    "\nAmbiance : " + mood + "\n\n";
+
+  const verse = lines.map((line, i) =>
+    (i + 1) + ". " + line
+  ).join("\n");
+
+  const chorus =
+    "\n\nREFRAIN\n" +
+    "On avance, on avance, on ne lâche rien,\n" +
+    "On écrit notre histoire, on construit demain.\n" +
+    "Nos idées brillent plus fort que la nuit,\n" +
+    "On crée notre futur aujourd'hui.";
+
+  document.getElementById("lyrics").innerHTML =
+    "<h3>✨ TON TEXTE ORIGINAL</h3>" +
+    "<p>" + escapeHTML(intro + verse + chorus) + "</p>";
+
+  document.getElementById("bpm").textContent = bpm + " BPM";
+  document.getElementById("beatStyle").textContent =
+    style + " · " + mood +
+    " · Démonstration instrumentale";
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+
+function playBeat() {
+  stopBeat();
+
+  const bpmText = document.getElementById("bpm").textContent;
+  if (bpmText === "-- BPM") {
+    alert("Génère d'abord ton rap !");
+    return;
+  }
+
+  const bpm = Number(bpmText.split(" ")[0]);
+  const interval = 60000 / bpm / 2;
+
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  audioContext = new Audio();
+
+  audioContext.resume();
+  step = 0;
+
+  beatTimer = setInterval(() => {
+    if (step % 4 === 0) {
+      kick();
+    }
+    if (step % 4 === 2) {
+      snare();
+    }
+    hat();
+    step++;
+  }, interval);
+}
+
+function kick() {
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.frequency.setValueAtTime(130, audioContext.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(
+    40, audioContext.currentTime + 0.12
+  );
+
+  gain.gain.setValueAtTime(0.8, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001, audioContext.currentTime + 0.15
+  );
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start();
+  osc.stop(audioContext.currentTime + 0.16);
+}
+
+function snare() {
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = "triangle";
+  osc.frequency.value = 180;
+  gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001, audioContext.currentTime + 0.1
+  );
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start();
+  osc.stop(audioContext.currentTime + 0.11);
+}
+
+function hat() {
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = "square";
+  osc.frequency.value = 8000;
+  gain.gain.setValueAtTime(0.04, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001, audioContext.currentTime + 0.035
+  );
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start();
+  osc.stop(audioContext.currentTime + 0.04);
+}
+
+function stopBeat() {
+  if (beatTimer) {
+    clearInterval(beatTimer);
+    beatTimer = null;
+  }
+
+  if (audioContext) {
+    audioContext.close();
+    audioContext = null;
+  }
+}
+</script>
 
 </body>
 </html>
