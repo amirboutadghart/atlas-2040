@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS 2040 | The Future of Morocco</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080D20;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%;
+  border-bottom: 1px solid #202b49;
+}
+
+.logo {
+  color: #00D9FF;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #00D9FF;
+}
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 70px 20px;
+  background:
+    radial-gradient(ellipse at center, #25215d 0%, #080D20 70%);
+}
+
+.tag {
+  color: #00D9FF;
+  letter-spacing: 5px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 95px);
+  margin: 25px 0;
+  letter-spacing: -3px;
+}
+
+h1 span {
+  color: #00D9FF;
+}
+
+.hero p {
+  color: #b6c1dc;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 650px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 16px 35px;
+  background: linear-gradient(90deg, #713BFF, #00AFFF);
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px #713BFF;
+}
+
+section {
+  padding: 75px 8%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #9ba9c9;
+  margin-bottom: 45px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: #111a35;
+  border: 1px solid #28395d;
+  border-radius: 15px;
+  padding: 30px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: #00D9FF;
+}
+
+.card .emoji {
+  font-size: 35px;
+}
+
+.card h3 {
+  color: #00D9FF;
+  margin: 20px 0 12px;
+}
+
+.card p {
+  color: #aab7d5;
+  line-height: 1.6;
+}
+
+.about {
+  text-align: center;
+  background: #0d1530;
+}
+
+.about p {
+  color: #b6c1dc;
+  max-width: 700px;
+  margin: 20px auto;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #8794b4;
+  border-top: 1px solid #202b49;
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
+  nav a {
+    margin: 0 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ATLAS 2040</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#world">WORLD</a>
+    <a href="#about">ABOUT</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+  <div class="tag">WELCOME TO THE FUTURE</div>
+
+  <h1>BUILD THE <span>FUTURE.</span></h1>
+
+  <p>
+    Discover a new vision of Morocco.
+    Create smart cities, complete missions
+    and transform the world of tomorrow.
+  </p>
+
+  <a class="btn" href="#world">EXPLORE ATLAS</a>
+</div>
+
+<section id="world">
+  <h2 class="section-title">ENTER THE FUTURE</h2>
+  <p class="subtitle">Your city. Your decisions. Your future.</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="emoji">🏙️</div>
+      <h3>CITY BUILDER</h3>
+      <p>Design and develop your own futuristic Moroccan city.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎯</div>
+      <h3>MISSIONS</h3>
+      <p>Complete challenges and earn points for your city.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">⚡</div>
+      <h3>DISASTER MODE</h3>
+      <p>Manage energy, water, pollution and traffic problems.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🤖</div>
+      <h3>AI ASSISTANT</h3>
+      <p>Discover ideas to make your city smarter and greener.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="section-title">THE MOROCCO OF 2040</h2>
+  <p>
+    ATLAS 2040 is an interactive project imagining
+    the future of smart, sustainable and innovative cities.
+    The future begins with your ideas.
+  </p>
+  <a class="btn" href="#home">BACK TO TOP</a>
+</section>
+
+</main>
+
+<footer>
+  ATLAS 2040 © 2026 — PLAY. BUILD. CHANGE THE FUTURE.
+</footer>
+
+</body>
+</html>
