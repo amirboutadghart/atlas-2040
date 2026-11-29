@@ -2,160 +2,94 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ATLAS RAP STUDIO</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #080808;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    header {
-      padding: 35px 15px;
-      border-bottom: 1px solid #b99135;
-    }
-    h1 { color: #e5b94e; letter-spacing: 4px; }
-    .container {
-      width: min(700px, 92%);
-      margin: 35px auto;
-      padding: 25px;
-      background: #151515;
-      border: 1px solid #a98332;
-      border-radius: 16px;
-    }
-    input, textarea, button {
-      width: 100%;
-      padding: 13px;
-      margin: 9px 0;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-    input, textarea {
-      background: #090909;
-      color: white;
-      border: 1px solid #555;
-    }
-    button {
-      background: #d4a83e;
-      border: 0;
-      color: black;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    audio { width: 100%; margin: 15px 0; }
-    #result { display: none; }
-    #currentLine {
-      color: #e5b94e;
-      font-size: 25px;
-      min-height: 65px;
-      margin: 25px 0;
-    }
-    .small { color: #aaa; font-size: 13px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS RAP STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif;text-align:center
+}
+header{padding:35px 15px;border-bottom:1px solid #c49b3c}
+h1{color:#e6ba50;letter-spacing:4px}
+main{
+ width:min(700px,92%);margin:40px auto;
+ padding:25px;background:#151515;
+ border:1px solid #aa8535;border-radius:18px
+}
+input,button{
+ width:100%;padding:15px;margin:9px 0;
+ border-radius:9px;font-size:16px
+}
+input{background:#080808;color:white;border:1px solid #555}
+button{
+ background:#d4a83e;color:black;border:0;
+ font-weight:bold;cursor:pointer
+}
+button:hover{background:#f0ca65}
+audio{width:100%;margin:20px 0}
+#song{display:none}
+#lyrics{
+ min-height:110px;display:flex;
+ align-items:center;justify-content:center;
+ color:#e5b94e;font-size:27px;font-weight:bold;
+ margin:25px 0
+}
+.note{color:#aaa;font-size:13px;line-height:1.6}
+</style>
 </head>
 <body>
-  <header>
-    <h1>ATLAS RAP STUDIO</h1>
-    <p>Ton univers rap et karaoké</p>
-  </header>
 
-  <main class="container">
-    <h2>🎤 Recherche musicale</h2>
-    <input id="search" placeholder="Écris le titre de la chanson...">
-    <button onclick="searchSong()">RECHERCHER</button>
+<header>
+<h1>ATLAS RAP STUDIO</h1>
+<p>TON UNIVERS RAP & KARAOKÉ</p>
+</header>
 
-    <div id="result">
-      <h2>Fille à papa</h2>
-      <p>La Rvfleuze & Vacra</p>
-      <audio id="player" controls preload="metadata">
-        <source src="beat.mp3" type="audio/mpeg">
-        Ton navigateur ne prend pas en charge l'audio.
-      </audio>
+<main>
+<h2>🎤 Recherche musicale</h2>
 
-      <h3>🎵 Karaoké</h3>
-      <div id="currentLine">Prépare ton instrumental !</div>
-      <p class="small">Ajoute des paroles que tu es autorisé à utiliser, une phrase par ligne.</p>
-      <textarea id="lyrics" rows="7" placeholder="Une phrase par ligne..."></textarea>
-      <button onclick="loadLyrics()">CHARGER LES PAROLES</button>
-      <button onclick="markLine()">MARQUER CETTE LIGNE AU TEMPS ACTUEL</button>
-      <button onclick="previousLine()">LIGNE PRÉCÉDENTE</button>
-      <button onclick="nextLine()">LIGNE SUIVANTE</button>
-      <p id="counter">Ligne 0 / 0</p>
-    </div>
-  </main>
+<input id="search" placeholder="Tape Fille à papa...">
+<button onclick="searchSong()">RECHERCHER</button>
 
-  <script>
-    const search = document.getElementById("search");
-    const result = document.getElementById("result");
-    const player = document.getElementById("player");
-    const currentLine = document.getElementById("currentLine");
-    const counter = document.getElementById("counter");
+<section id="song">
+<h2>Fille à papa</h2>
+<p>La Rvfleuze & Vacra</p>
 
-    let lines = [];
-    let current = 0;
-    let timings = [];
+<audio id="player" controls>
+<source src="beat.mp3" type="audio/mpeg">
+</audio>
 
-    function searchSong() {
-      const value = search.value.toLowerCase().trim();
-      if (value.includes("fille à papa") || value.includes("fille a papa")) {
-        result.style.display = "block";
-      } else {
-        result.style.display = "none";
-        alert("Pour le moment, seule Fille à papa est disponible.");
-      }
-    }
+<h2>🎵 KARAOKÉ</h2>
+<div id="lyrics">En attente de paroles synchronisées...</div>
 
-    function loadLyrics() {
-      lines = document.getElementById("lyrics").value
-        .split("\n").map(x => x.trim()).filter(Boolean);
-      timings = [];
-      current = 0;
-      updateLine();
-    }
+<p class="note" id="status">
+Recherche de paroles synchronisées...
+</p>
+</section>
+</main>
 
-    function updateLine() {
-      currentLine.textContent = lines[current] || "Ajoute tes paroles pour commencer.";
-      counter.textContent = lines.length
-        ? `Ligne ${current + 1} / ${lines.length}`
-        : "Ligne 0 / 0";
-    }
+<script>
+const search = document.getElementById("search");
+const song = document.getElementById("song");
+const statusText = document.getElementById("status");
+const lyrics = document.getElementById("lyrics");
+const player = document.getElementById("player");
 
-    function markLine() {
-      if (!lines.length) return;
-      timings[current] = player.currentTime;
-      if (current < lines.length - 1) {
-        current++;
-        updateLine();
-      }
-    }
+function searchSong(){
+ const title = search.value.toLowerCase().trim();
+ if(title.includes("fille à papa") || title.includes("fille a papa")){
+   song.style.display="block";
+   statusText.textContent =
+    "Chanson reconnue. Instrumental prêt à être lancé.";
+   lyrics.textContent =
+    "Les paroles synchronisées nécessitent une source autorisée.";
+ }else{
+   song.style.display="none";
+   alert("Pour le moment, seule Fille à papa est disponible.");
+ }
+}
+</script>
 
-    function nextLine() {
-      if (current < lines.length - 1) current++;
-      updateLine();
-    }
-
-    function previousLine() {
-      if (current > 0) current--;
-      updateLine();
-    }
-
-    player.addEventListener("timeupdate", () => {
-      if (!timings.length) return;
-      let active = -1;
-      for (let i = 0; i < timings.length; i++) {
-        if (timings[i] !== undefined && timings[i] <= player.currentTime) {
-          active = i;
-        }
-      }
-      if (active >= 0 && active !== current) {
-        current = active;
-        updateLine();
-      }
-    });
-  </script>
 </body>
 </html>
