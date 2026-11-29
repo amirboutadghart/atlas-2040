@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS 2040 | Rap Studio & Karaoké</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#d5ad58;--darkgold:#8e692b;--panel:#15130f}
+body{background:#090909;color:#f5f0e5;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:25px 8%;border-bottom:1px solid #40331d;position:sticky;top:0;background:#090909;z-index:10}
+.logo{color:var(--gold);font-size:24px;font-weight:bold;letter-spacing:3px}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:13px}
+nav a:hover{color:var(--gold)}
+.hero{min-height:390px;padding:90px 20px;text-align:center;background:radial-gradient(ellipse,#342613,#090909 70%)}
+.tag{color:var(--gold);letter-spacing:5px;font-size:12px}
+h1{font-size:clamp(45px,9vw,85px);margin:25px 0}
+h1 span{color:var(--gold)}
+.hero p{color:#c2b9a8;line-height:1.8}
+.btn{display:inline-block;padding:14px 22px;background:linear-gradient(120deg,#8e692b,#e5c477);color:#090909;font-weight:bold;border:0;border-radius:5px;cursor:pointer;margin:8px 5px}
+.btn:hover{filter:brightness(1.15)}
+.btn.secondary{background:#211b10;color:var(--gold);border:1px solid #70572c}
+section{padding:60px 8%}
+.title{text-align:center;color:var(--gold);font-size:32px;margin-bottom:15px}
+.subtitle{text-align:center;color:#aaa;margin-bottom:35px}
+.panel{max-width:950px;margin:auto;padding:28px;background:var(--panel);border:1px solid #5b4726;border-radius:12px}
+label{display:block;color:var(--gold);margin:18px 0 9px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #514127;background:#090909;color:white;border-radius:5px;font-size:15px}
+textarea{min-height:180px;resize:vertical;line-height:1.6}
+.result{background:#0c0b09;border:1px solid #44371f;padding:20px;margin-top:20px;border-radius:8px;line-height:1.9;color:#eee0c1}
+.beat{padding:24px;margin-top:25px;background:#0c0b09;border:1px solid #44371f;border-radius:8px}
+.bpm{color:var(--gold);font-size:38px;margin:12px 0}
+.playerrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.playerrow audio{width:100%;margin:14px 0}
+.hint{color:#aaa;font-size:13px;line-height:1.6;margin-top:10px}
+.karaoke{margin-top:20px;background:#050505;border:1px solid #5b4726;border-radius:10px;padding:25px;text-align:center;min-height:180px}
+.karaoke .sectionname{color:var(--gold);font-size:12px;letter-spacing:3px;margin-bottom:18px}
+#currentLine{font-size:clamp(21px,4vw,34px);font-weight:bold;line-height:1.45;color:#fff;min-height:70px}
+#nextLine{color:#9b8b6d;margin-top:15px;min-height:26px}
+.time{color:var(--gold);font-variant-numeric:tabular-nums;margin-top:14px}
+.line-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.line-tools button{flex:1;min-width:180px}
+footer{text-align:center;padding:35px;color:#9b8b6d;border-top:1px solid #40331d}
+@media(max-width:600px){header{flex-direction:column;gap:20px}nav a{margin:0 8px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">ATLAS 2040</div>
+ <nav><a href="#home">ACCUEIL</a><a href="#studio">RAP STUDIO</a><a href="#karaoke">KARAOKÉ</a></nav>
+</header>
+<main>
+<div class="hero" id="home">
+ <div class="tag">THE FUTURE IS YOURS</div>
+ <h1>CREATE YOUR <span>SOUND.</span></h1>
+ <p>Imagine tes idées. Crée tes textes. Lance ton karaoké.</p>
+ <a class="btn" href="#studio">ENTER THE STUDIO</a>
+</div>
+<section id="studio">
+ <h2 class="title">🎤 ATLAS RAP STUDIO</h2>
+ <p class="subtitle">Ton imagination devient ta musique.</p>
+ <div class="panel">
+  <label for="topic">Quel est le sujet de ton rap ?</label>
+  <input id="topic" placeholder="Exemple : Le Maroc de demain">
+  <label for="style">Choisis ton style musical</label>
+  <select id="style"><option>Trap</option><option>Drill</option><option>Boom bap</option><option>Rap mélodique</option></select>
+  <label for="mood">Quelle ambiance ?</label>
+  <select id="mood"><option>Motivante</option><option>Mélancolique</option><option>Énergique</option><option>Positive</option></select>
+  <button class="btn" onclick="generateRap()">✨ GÉNÉRER MON RAP</button>
+  <div class="result" id="lyrics"><strong>TES PAROLES APPARAÎTRONT ICI</strong><br>Choisis ton sujet et lance la création !</div>
+  <div class="beat">
+   <h3 style="color:var(--gold)">🥁 TON RYTHME ORIGINAL</h3>
+   <div class="bpm" id="bpm">-- BPM</div>
+   <p id="beatStyle">Génère un texte pour obtenir une suggestion de tempo.</p>
+  </div>
+ </div>
+</section>
+<section id="karaoke">
+ <h2 class="title">✨ ATLAS KARAOKÉ</h2>
+ <p class="subtitle">Utilise ton instrumental et synchronise les lignes à la musique.</p>
+ <div class="panel">
+  <label for="audioFile">1. Choisir ton instrumental MP3</label>
+  <input id="audioFile" type="file" accept="audio/*">
+  <audio id="audioPlayer" controls preload="metadata"></audio>
+  <p class="hint" id="audioStatus">Tu peux aussi garder le fichier beat.mp3 fourni avec le site : il sera chargé automatiquement.</p>
+  <label for="lyricInput">2. Colle ici les paroles que tu es autorisé à utiliser (une ligne par ligne)</label>
+  <textarea id="lyricInput" placeholder="Intro&#10;Première ligne…&#10;Deuxième ligne…&#10;Refrain&#10;Ligne du refrain…"></textarea>
+  <div class="line-tools">
+   <button class="btn secondary" onclick="loadLyrics()">CHARGER LES LIGNES</button>
+   <button class="btn secondary" onclick="markCurrentLine()">MARQUER CETTE LIGNE AU TEMPS ACTUEL</button>
+  </div>
+  <p class="hint">Astuce : lance la musique, place-toi au début d'une ligne, puis clique sur « Marquer… ». Répète pour chaque ligne. Les repères sont conservés dans cette page pendant ta session.</p>
+  <div class="karaoke">
+   <div class="sectionname">ATLAS · LIVE LYRICS</div>
+   <div id="currentLine">Tes paroles apparaîtront ici</div>
+   <div id="nextLine">Charge tes lignes pour commencer.</div>
+   <div class="time" id="karaokeTime">00:00</div>
+  </div>
+  <div class="line-tools">
+   <button class="btn" onclick="previousLine()">◀ LIGNE PRÉCÉDENTE</button>
+   <button class="btn" onclick="nextLine()">LIGNE SUIVANTE ▶</button>
+   <button class="btn secondary" onclick="clearMarks()">EFFACER LES REPÈRES</button>
+  </div>
+ </div>
+</section>
+</main>
+<footer>ATLAS 2040 © 2026 · CREATE YOUR FUTURE.</footer>
+<script>
+let audioContext=null, beatTimer=null, step=0;
+const topics={
+ motivation:["Chaque nouveau jour m'offre une chance","Je construis mon chemin avec patience","Même quand la route devient difficile","Je garde mes rêves dans ma ville"],
+ maroc:["Du cœur de Marrakech jusqu'à la mer","Un nouveau soleil éclaire nos terres","Le futur s'écrit avec nos idées","Un Maroc nouveau va se révéler"],
+ amitie:["Les vrais restent quand le ciel est gris","On partage nos rêves et nos envies","Une équipe avance sans regarder derrière","L'amitié donne une force extraordinaire"],
+ reve:["J'imagine un monde rempli de lumière","Mes idées dessinent une nouvelle frontière","Chaque étoile représente un projet","Je transforme mes rêves en réalité"]
+};
+function generateRap(){
+ const topic=document.getElementById("topic").value.trim(),style=document.getElementById("style").value,mood=document.getElementById("mood").value;
+ if(!topic){alert("Écris d'abord un sujet pour ton rap !");return}
+ const t=topic.toLowerCase();
+ const lines=t.includes("maroc")||t.includes("marrakech")?topics.maroc:t.includes("ami")?topics.amitie:t.includes("rêve")||t.includes("reve")?topics.reve:topics.motivation;
+ const bpm=style==="Drill"?142:style==="Trap"?135:style==="Boom bap"?92:110;
+ const text="Sujet : "+topic+"\nStyle : "+style+"\nAmbiance : "+mood+"\n\n"+lines.map((x,i)=>(i+1)+". "+x).join("\n")+"\n\nREFRAIN\nOn avance, on avance, on ne lâche rien,\nOn écrit notre histoire, on construit demain.\nNos idées brillent plus fort que la nuit,\nOn crée notre futur aujourd'hui.";
+ document.getElementById("lyrics").innerHTML="<strong>✨ TON TEXTE ORIGINAL</strong><p style='white-space:pre-line;margin-top:10px'>"+escapeHTML(text)+"</p>";
+ document.getElementById("bpm").textContent=bpm+" BPM";
+ document.getElementById("beatStyle").textContent=style+" · "+mood+" · Tempo suggéré";
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+/* Le fichier beat.mp3 est lu depuis le même dossier que index.html. */
+const player=document.getElementById("audioPlayer");
+player.src="beat.mp3";
+document.getElementById("audioFile").addEventListener("change",e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(player.dataset.objectUrl)URL.revokeObjectURL(player.dataset.objectUrl);
+ const url=URL.createObjectURL(file);player.src=url;player.dataset.objectUrl=url;
+ document.getElementById("audioStatus").textContent="Instrumental chargé : "+file.name;
+});
+
+let lyricLines=[],marks=[],activeIndex=0;
+function loadLyrics(){
+ lyricLines=document.getElementById("lyricInput").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ marks=lyricLines.map((_,i)=>i===0?0:null);activeIndex=0;renderKaraoke();
+}
+function markCurrentLine(){
+ if(!lyricLines.length){alert("Colle d'abord tes lignes puis clique sur CHARGER LES LIGNES.");return}
+ marks[activeIndex]=player.currentTime;renderKaraoke();
+ if(activeIndex<lyricLines.length-1)activeIndex++;
+}
+function renderKaraoke(){
+ const i=Math.max(0,Math.min(activeIndex,lyricLines.length-1));
+ document.getElementById("currentLine").textContent=lyricLines[i]||"Tes paroles apparaîtront ici";
+ document.getElementById("nextLine").textContent=lyricLines[i+1]?"Ensuite : "+lyricLines[i+1]:"";
+}
+function previousLine(){if(!lyricLines.length)return;activeIndex=Math.max(0,activeIndex-1);if(marks[activeIndex]!=null)player.currentTime=marks[activeIndex];renderKaraoke()}
+function nextLine(){if(!lyricLines.length)return;activeIndex=Math.min(lyricLines.length-1,activeIndex+1);if(marks[activeIndex]!=null)player.currentTime=marks[activeIndex];renderKaraoke()}
+function clearMarks(){marks=lyricLines.map((_,i)=>i===0?0:null);activeIndex=0;renderKaraoke()}
+player.addEventListener("timeupdate",()=>{
+ const t=player.currentTime;
+ document.getElementById("karaokeTime").textContent=formatTime(t);
+ if(!lyricLines.length)return;
+ let idx=0;
+ for(let i=0;i<marks.length;i++){if(marks[i]!=null&&marks[i]<=t)idx=i}
+ activeIndex=idx;renderKaraoke();
+});
+function formatTime(t){const m=Math.floor(t/60),s=Math.floor(t%60);return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+</script>
+</body>
+</html>
