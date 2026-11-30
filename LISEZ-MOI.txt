@@ -1,0 +1,18 @@
+ATLAS RAP STUDIO — installation
+1. Décompresse le ZIP.
+2. Envoie index.html et les 3 MP3 dans le même dossier à la racine du dépôt GitHub Pages.
+3. Garde exactement les noms :
+   - fille-a-papa.mp3
+   - coeur-de-pierre-v1-instrumental.mp3
+   - coeur-de-pierre-v1-voix.mp3
+4. Clique sur Commit changes puis attends la publication.
+
+Recherche :
+- Fille à papa
+- Un cœur de pierre
+
+Pour Un cœur de pierre :
+- Karaoké = rythme seul
+- Écoute = voix + musique
+
+Les paroles de ta chanson originale ne sont pas encore intégrées. Envoie le texte pour préparer le fichier LRC. La V2 pourra être ajoutée plus tard.
