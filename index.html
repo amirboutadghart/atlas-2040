@@ -1,86 +1,114 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATLAS RAP STUDIO</title>
 <style>
-:root{--gold:#d7ad55;--gold2:#f3d58b;--bg:#090909;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#292216 0,#090909 58%);color:#f4f0e7;font-family:Arial,sans-serif}
-header{text-align:center;padding:34px 15px 22px}h1{margin:0;color:var(--gold);letter-spacing:4px;font-size:clamp(27px,6vw,43px)}header p{color:#b8aa8b;letter-spacing:2px;font-size:12px}
-main{width:min(900px,93%);margin:auto}.panel{background:linear-gradient(145deg,#191919,#101010);border:1px solid #594522;border-radius:17px;padding:20px;margin:16px 0 22px;box-shadow:0 14px 40px #0008}
-h2{color:var(--gold2);margin:0 0 12px}.sub{color:var(--muted);font-size:14px;line-height:1.5}
-.modes{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.mode{border:1px solid #80642e;color:#f5e8c8;background:#211b10;padding:11px 14px;border-radius:10px;cursor:pointer;font-weight:bold}.mode.active,.mode:hover{background:var(--gold);color:#15110a}
-audio{width:100%;margin:7px 0}#status{color:var(--gold2);font-size:13px;min-height:20px}
-.section{color:var(--gold);font-size:11px;letter-spacing:2px;margin:20px 0 4px;text-align:left}
-.line{font-size:clamp(16px,2.7vw,21px);line-height:1.9;text-align:center;color:#777;margin:4px 0;padding:1px 0}
-.line.active{color:#eee}.word{display:inline-block;margin:0 2px;transition:color .12s,text-shadow .12s}.word.done{color:#b9a77b}.word.current{color:var(--gold2);font-weight:800;text-shadow:0 0 14px #d7ad5588}
-.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#211b10;color:#d7c59e;font-size:13px;line-height:1.5;border-radius:4px;margin-top:14px}
-footer{text-align:center;color:#777;font-size:12px;padding:22px}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#080808;
+  color:#f5f5f5;
+  font-family:Arial,sans-serif;
+  text-align:center;
+}
+header{padding:35px 15px}
+h1{color:#d6ad45;letter-spacing:3px}
+h2{color:#d6ad45}
+main{max-width:850px;margin:auto;padding:15px}
+.panel{
+  background:#151515;
+  border:1px solid #806326;
+  border-radius:15px;
+  padding:20px;
+  margin:18px 0;
+}
+button{
+  background:#d6ad45;
+  color:#111;
+  border:0;
+  border-radius:8px;
+  padding:12px 17px;
+  margin:6px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{background:#f1d27b}
+audio{width:100%;margin-top:12px}
+#lyrics{
+  text-align:left;
+  line-height:2.1;
+  font-size:18px;
+  white-space:pre-wrap;
+}
+.line{display:block;color:#aaa}
+.line.active{color:#e5bd53}
+input{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #d6ad45;
+  background:#080808;
+  color:white;
+}
+.small{color:#999;font-size:13px}
 </style>
 </head>
 <body>
-<header><h1>ATLAS RAP STUDIO</h1><p>STUDIO KARAOKÉ • NOIR & OR</p></header>
+
+<header>
+<h1>ATLAS RAP STUDIO</h1>
+<p>TON STUDIO DE KARAOKÉ</p>
+</header>
+
 <main>
 <section class="panel">
-<h2>Un cœur de pierre — V1</h2>
-<p class="sub">Choisis une version audio. Toutes les paroles sont affichées ci-dessous ; le mot en cours se colore en doré pendant la lecture.</p>
-<div class="modes">
-<button class="mode active" data-src="coeur-de-pierre-v1-instrumental.mp3">Karaoké — rythme seul</button>
-<button class="mode" data-src="coeur-de-pierre-v1-voix-musique.mp3">Voix + musique</button>
-<button class="mode" data-src="coeur-de-pierre-v1-vocals.mp3">Voix seule</button>
-</div>
-<audio id="player" controls preload="metadata" src="coeur-de-pierre-v1-instrumental.mp3"></audio>
-<div id="status">Prêt à écouter.</div>
+<h2>UN CŒUR DE PIERRE V1</h2>
+<p>Choisis ta version :</p>
+
+<button onclick="playTrack('beat.mp3')">Rythme seul</button>
+<button onclick="playTrack('coeur-de-pierre-v1-voix-musique.mp3')">Voix + musique</button>
+<button onclick="playTrack('coeur-de-pierre-v1-vocals.mp3')">Voix seule</button>
+
+<audio id="player" controls preload="metadata">
+</audio>
+<p id="status" class="small">Choisis une version pour commencer.</p>
 </section>
+
 <section class="panel">
-<h2>Paroles</h2>
-<div id="lyrics"></div>
-<div class="notice">Le surlignage mot par mot est réparti automatiquement sur la durée du morceau (environ 1 min 48). Il est donc approximatif, pas encore calé précisément sur chaque mot chanté.</div>
+<h2>PAROLES</h2>
+<input id="search" placeholder="Rechercher un mot dans les paroles..." oninput="searchLyrics()">
+<div id="lyrics">
+<span class="line">(Han, han, han)</span>
+<span class="line">Ajoute ici les paroles complètes de Un cœur de pierre V1.</span>
+<span class="line">(Fade out)</span>
+</div>
 </section>
 </main>
-<footer>ATLAS RAP STUDIO • UN CŒUR DE PIERRE V1</footer>
+
 <script>
-const data = [{"section": "INTRO", "text": "(Han, han, han)"}, {"section": "INTRO", "text": "(Grrr, paw)"}, {"section": "INTRO", "text": "Ouais, c’est la rue qui parle, la nuit tombe sur le bloc"}, {"section": "INTRO", "text": "(Ouh-ouh, ouh-ouh)"}, {"section": "INTRO", "text": "J'ai le cœur sous clé, le regard sur l'horloge"}, {"section": "COUPLET 1", "text": "On arrive en cagoule, le moteur fait du bruit dans l'allée (skrrt)"}, {"section": "COUPLET 1", "text": "J'ai compté les billets, j'ai pas compté les années (nan, nan)"}, {"section": "COUPLET 1", "text": "Le regard est froid comme l'hiver à Paname"}, {"section": "COUPLET 1", "text": "On encaisse les coups sans jamais verser une larme"}, {"section": "COUPLET 1", "text": "Pas de sentiments quand il faut faire le chiffre (paw)"}, {"section": "COUPLET 1", "text": "La vie c'est un film mais personne lit le script"}, {"section": "COUPLET 1", "text": "T'as voulu jouer avec le feu, t'as fini par te brûler"}, {"section": "COUPLET 1", "text": "Les vrais savent très bien qui n'a jamais reculé (grah, grah)"}, {"section": "PRÉ-REFRAIN", "text": "Elle veut la belle vie, les sacs et les hôtels"}, {"section": "PRÉ-REFRAIN", "text": "Mais elle sait pas c'qu'on fait quand s'éteint le soleil"}, {"section": "PRÉ-REFRAIN", "text": "J'ai des cicatrices que l'argent peut pas effacer"}, {"section": "PRÉ-REFRAIN", "text": "On regarde devant, on a tourné la page du passé"}, {"section": "REFRAIN", "text": "C’est la vie de rockstar mais le cœur est en pierre (en pierre)"}, {"section": "REFRAIN", "text": "On a grandi dans l'ombre, maintenant on veut la lumière (han, han)"}, {"section": "REFRAIN", "text": "J'ai mis les gaz à fond, j'regarde plus dans le rétro"}, {"section": "REFRAIN", "text": "Billets violets dans la poche, on fait monter le niveau"}, {"section": "REFRAIN", "text": "C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)"}, {"section": "REFRAIN", "text": "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)"}, {"section": "COUPLET 2", "text": "Deux-trois coups de fil et l'équipe est en place"}, {"section": "COUPLET 2", "text": "On a traversé l'orage sans laisser aucune trace (aucune trace)"}, {"section": "COUPLET 2", "text": "Rien n'est donné, tout s'arrache à la force des bras"}, {"section": "COUPLET 2", "text": "Si t'étais pas là hier, viens pas parler aujourd'hui, gars"}, {"section": "COUPLET 2", "text": "Grosse cylindrée, vitres teintées sur le périph'"}, {"section": "COUPLET 2", "text": "On vit à cent à l'heure, chaque seconde est décisive (grah)"}, {"section": "COUPLET 2", "text": "De Casa à Paris, même énergie, même mentale"}, {"section": "COUPLET 2", "text": "On vise le sommet, on veut la couronne royale"}, {"section": "REFRAIN", "text": "C’est la vie de rockstar mais le cœur est en pierre (en pierre)"}, {"section": "REFRAIN", "text": "On a grandi dans l'ombre, maintenant on veut la lumière (han, han)"}, {"section": "REFRAIN", "text": "J'ai mis les gaz à fond, j'regarde plus dans le rétro"}, {"section": "REFRAIN", "text": "Billets violets dans la poche, on fait monter le niveau"}, {"section": "REFRAIN", "text": "C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)"}, {"section": "REFRAIN", "text": "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)"}, {"section": "OUTRO", "text": "(Han, han, han)"}, {"section": "OUTRO", "text": "Ouais, la rue ne dort jamais (Grrr, paw)"}, {"section": "OUTRO", "text": "On fait le taf, on disparaît..."}, {"section": "OUTRO", "text": "(Fade out)"}];
-const player=document.getElementById('player'), lyrics=document.getElementById('lyrics'), status=document.getElementById('status');
-const duration=108.24;
-const lineDuration=duration/data.length;
-const rendered=[];
-data.forEach((item,i)=>{
-  if(i===0 || item.section!==data[i-1].section){
-    const label=document.createElement('div'); label.className='section'; label.textContent='[ '+item.section+' ]'; lyrics.appendChild(label);
-  }
-  const el=document.createElement('div'); el.className='line'; el.dataset.index=i;
-  item.text.split(/(\s+)/).forEach(part=>{
-    if(/^\s+$/.test(part)) el.appendChild(document.createTextNode(part));
-    else {const span=document.createElement('span');span.className='word';span.textContent=part;el.appendChild(span);}
+const player=document.getElementById("player");
+
+function playTrack(file){
+  player.src=file;
+  player.load();
+  player.play().then(()=>{
+    document.getElementById("status").textContent="Lecture : "+file;
+  }).catch(()=>{
+    document.getElementById("status").textContent=
+      "Fichier introuvable : vérifie que "+file+" est bien sur GitHub.";
   });
-  lyrics.appendChild(el); rendered.push(el);
-});
-let active=-1;
-function sync(){
-  const t=player.currentTime;
-  const idx=Math.min(data.length-1,Math.floor(t/lineDuration));
-  if(idx!==active){
-    rendered.forEach((el,i)=>el.classList.toggle('active',i===idx));
-    active=idx;
-  }
-  if(idx<0)return;
-  const words=[...rendered[idx].querySelectorAll('.word')];
-  const p=Math.max(0,Math.min(.999,(t-idx*lineDuration)/lineDuration));
-  const current=Math.min(words.length-1,Math.floor(p*words.length));
-  words.forEach((w,i)=>{w.classList.toggle('done',i<current);w.classList.toggle('current',i===current);});
 }
-player.addEventListener('timeupdate',sync);
-document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{
-  const playing=!player.paused;
-  document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===btn));
-  player.src=btn.dataset.src; player.load();
-  status.textContent='Version choisie : '+btn.textContent;
-  if(playing)player.play().catch(()=>status.textContent='Appuie sur Lecture pour démarrer.');
-}));
-player.addEventListener('error',()=>status.textContent='Audio introuvable : vérifie que les 3 MP3 sont dans le même dossier que index.html.');
-player.addEventListener('play',()=>status.textContent='Lecture en cours.');
-player.addEventListener('pause',()=>{if(player.currentTime>0)status.textContent='Lecture en pause.';});
+
+function searchLyrics(){
+  const q=document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".line").forEach(line=>{
+    line.style.display=line.textContent.toLowerCase().includes(q)?"block":"none";
+  });
+}
 </script>
-</body></html>
+
+</body>
+</html>
