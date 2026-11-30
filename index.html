@@ -1,95 +1,558 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATLAS RAP STUDIO</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#080808;color:white;
- font-family:Arial,sans-serif;text-align:center
-}
-header{padding:35px 15px;border-bottom:1px solid #c49b3c}
-h1{color:#e6ba50;letter-spacing:4px}
-main{
- width:min(700px,92%);margin:40px auto;
- padding:25px;background:#151515;
- border:1px solid #aa8535;border-radius:18px
-}
-input,button{
- width:100%;padding:15px;margin:9px 0;
- border-radius:9px;font-size:16px
-}
-input{background:#080808;color:white;border:1px solid #555}
-button{
- background:#d4a83e;color:black;border:0;
- font-weight:bold;cursor:pointer
-}
-button:hover{background:#f0ca65}
-audio{width:100%;margin:20px 0}
-#song{display:none}
-#lyrics{
- min-height:110px;display:flex;
- align-items:center;justify-content:center;
- color:#e5b94e;font-size:27px;font-weight:bold;
- margin:25px 0
-}
-.note{color:#aaa;font-size:13px;line-height:1.6}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATLAS RAP STUDIO — Karaoké & Studio</title>
+  <style>
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-card: #121216;
+      --bg-elevated: #1a1a20;
+      --gold: #d4af37;
+      --gold-bright: #f5d061;
+      --gold-dim: rgba(212, 175, 55, 0.25);
+      --text-main: #f3f3f5;
+      --text-muted: #7a7a85;
+      --border: #26262e;
+      --error: #e05252;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #111115 0%, var(--bg-dark) 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .logo span {
+      color: var(--text-main);
+      font-weight: 300;
+    }
+
+    main {
+      width: 100%;
+      max-width: 900px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .search-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .search-label {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold);
+    }
+
+    button {
+      background: linear-gradient(135deg, var(--gold) 0%, #b59024 100%);
+      color: #0a0a0c;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      padding: 0 1.5rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      box-shadow: 0 0 18px var(--gold-dim);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .studio-deck {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .track-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .track-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .track-artist {
+      font-size: 0.95rem;
+      color: var(--gold);
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    .sync-disclaimer {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      padding: 0.5rem 0.85rem;
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+    }
+
+    audio {
+      width: 100%;
+      height: 42px;
+      border-radius: 8px;
+      filter: invert(90%) hue-rotate(15deg) saturate(150%);
+    }
+
+    .karaoke-stage {
+      background: radial-gradient(circle at top, #17171d 0%, var(--bg-card) 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      height: 380px;
+      padding: 2rem;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .karaoke-stage::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .karaoke-stage::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .lyric-line {
+      font-size: 1.35rem;
+      line-height: 1.8;
+      margin: 0.6rem 0;
+      color: var(--text-muted);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      opacity: 0.45;
+    }
+
+    .lyric-line.active {
+      opacity: 1;
+      transform: scale(1.06);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .lyric-line.past {
+      opacity: 0.3;
+    }
+
+    .word {
+      display: inline-block;
+      margin-right: 0.32em;
+      transition: color 0.1s linear, text-shadow 0.1s linear;
+    }
+
+    .word.sung {
+      color: var(--gold-bright);
+      text-shadow: 0 0 12px rgba(245, 208, 97, 0.65);
+    }
+
+    .status-message {
+      margin: auto;
+      max-width: 520px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .status-message strong {
+      color: var(--gold);
+    }
+
+    .status-message.error {
+      color: var(--error);
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
 
-<header>
-<h1>ATLAS RAP STUDIO</h1>
-<p>TON UNIVERS RAP & KARAOKÉ</p>
-</header>
+  <header>
+    <div class="logo">ATLAS <span>RAP STUDIO</span></div>
+    <div class="badge">MODE KARAOKÉ AUTO</div>
+  </header>
 
-<main>
-<h2>🎤 Recherche musicale</h2>
+  <main>
+    <section class="search-box">
+      <label class="search-label" for="songInput">Rechercher un titre dans le studio</label>
+      <div class="search-row">
+        <input 
+          type="text" 
+          id="songInput" 
+          placeholder="Tapez « Fille à papa »..." 
+          autocomplete="off"
+        />
+        <button id="searchBtn" type="button">Charger</button>
+      </div>
+    </section>
 
-<input id="search" placeholder="Tape Fille à papa...">
-<button onclick="searchSong()">RECHERCHER</button>
+    <section class="studio-deck">
+      <div class="track-header">
+        <div>
+          <div class="track-title" id="displayTitle">En attente de sélection...</div>
+          <div class="track-artist" id="displayArtist">ATLAS RAP STUDIO — Piste locale : beat.mp3</div>
+        </div>
+        <span class="badge" id="syncStatus">Prêt</span>
+      </div>
 
-<section id="song">
-<h2>Fille à papa</h2>
-<p>La Rvfleuze & Vacra</p>
+      <div class="sync-disclaimer">
+        Note de précision : Les horaires de début de ligne proviennent de la source externe (LRCLIB). Le surlignage mot par mot en doré est une estimation progressive calculée sur la durée de chaque ligne, et non un minutage exact mot à mot.
+      </div>
 
-<audio id="player" controls>
-<source src="beat.mp3" type="audio/mpeg">
-</audio>
+      <audio id="audioPlayer" controls preload="metadata">
+        <source src="beat.mp3" type="audio/mpeg" />
+        Votre navigateur ne supporte pas le lecteur audio HTML5.
+      </audio>
+    </section>
 
-<h2>🎵 KARAOKÉ</h2>
-<div id="lyrics">En attente de paroles synchronisées...</div>
+    <section class="karaoke-stage" id="karaokeStage">
+      <div class="status-message" id="statusMessage">
+        Saisissez <strong>« Fille à papa »</strong> dans la barre de recherche ci-dessus pour reconnaître le morceau, charger <strong>beat.mp3</strong> et synchroniser automatiquement les paroles.
+      </div>
+    </section>
+  </main>
 
-<p class="note" id="status">
-Recherche de paroles synchronisées...
-</p>
-</section>
-</main>
+  <footer>
+    ATLAS RAP STUDIO &copy; 2026 — Synchronisation automatique via source autorisée (LRCLIB)
+  </footer>
 
-<script>
-const search = document.getElementById("search");
-const song = document.getElementById("song");
-const statusText = document.getElementById("status");
-const lyrics = document.getElementById("lyrics");
-const player = document.getElementById("player");
+  <script>
+    const STUDIO_CATALOG = [
+      {
+        keywords: ['fille a papa', 'fille à papa', 'rvfleuze', 'vacra'],
+        title: 'Fille à papa',
+        artist: 'La Rvfleuze, Vacra',
+        queryTitle: 'Fille à papa',
+        queryArtist: 'La Rvfleuze',
+        audioFile: 'beat.mp3'
+      }
+    ];
 
-function searchSong(){
- const title = search.value.toLowerCase().trim();
- if(title.includes("fille à papa") || title.includes("fille a papa")){
-   song.style.display="block";
-   statusText.textContent =
-    "Chanson reconnue. Instrumental prêt à être lancé.";
-   lyrics.textContent =
-    "Les paroles synchronisées nécessitent une source autorisée.";
- }else{
-   song.style.display="none";
-   alert("Pour le moment, seule Fille à papa est disponible.");
- }
-}
-</script>
+    const songInput = document.getElementById('songInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const displayTitle = document.getElementById('displayTitle');
+    const displayArtist = document.getElementById('displayArtist');
+    const syncStatus = document.getElementById('syncStatus');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const karaokeStage = document.getElementById('karaokeStage');
 
+    let parsedLyrics = [];
+    let animationFrameId = null;
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    }
+
+    function recognizeTrack(query) {
+      const cleanQuery = normalizeText(query);
+      if (!cleanQuery) return null;
+
+      return STUDIO_CATALOG.find(track =>
+        track.keywords.some(kw => cleanQuery.includes(normalizeText(kw)))
+      ) || null;
+    }
+
+    function parseLRC(lrcText) {
+      const lines = lrcText.split('\n');
+      const result = [];
+      const timeRegex = /\[(\d{2}):(\d{2})\.(\d{2,3})\]/;
+
+      for (const rawLine of lines) {
+        const match = timeRegex.exec(rawLine);
+        if (match) {
+          const minutes = parseInt(match[1], 10);
+          const seconds = parseInt(match[2], 10);
+          const milliseconds = parseInt(match[3].padEnd(3, '0'), 10);
+          const timeInSeconds = minutes * 60 + seconds + milliseconds / 1000;
+          const text = rawLine.replace(timeRegex, '').trim();
+
+          if (text.length > 0) {
+            result.push({
+              time: timeInSeconds,
+              text: text,
+              words: text.split(/\s+/)
+            });
+          }
+        }
+      }
+
+      for (let i = 0; i < result.length; i++) {
+        result[i].endTime = (i < result.length - 1)
+          ? result[i + 1].time
+          : result[i].time + 4.0;
+      }
+
+      return result;
+    }
+
+    async function fetchAuthorizedLyrics(track) {
+      const url = `https://lrclib.net/api/get?artist_name=${encodeURIComponent(track.queryArtist)}&track_name=${encodeURIComponent(track.queryTitle)}`;
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        return null;
+      }
+
+      const data = await response.json();
+      if (data && data.syncedLyrics) {
+        return parseLRC(data.syncedLyrics);
+      }
+
+      return null;
+    }
+
+    function renderLyrics(lyrics) {
+      karaokeStage.innerHTML = '';
+
+      lyrics.forEach((line, lineIndex) => {
+        const lineEl = document.createElement('div');
+        lineEl.className = 'lyric-line';
+        lineEl.dataset.index = lineIndex;
+
+        line.words.forEach((word, wordIndex) => {
+          const wordSpan = document.createElement('span');
+          wordSpan.className = 'word';
+          wordSpan.textContent = word;
+          wordSpan.dataset.wordIndex = wordIndex;
+          lineEl.appendChild(wordSpan);
+        });
+
+        karaokeStage.appendChild(lineEl);
+      });
+    }
+
+    function syncLoop() {
+      const currentTime = audioPlayer.currentTime;
+      const lineElements = karaokeStage.querySelectorAll('.lyric-line');
+
+      let activeLineIndex = -1;
+      for (let i = 0; i < parsedLyrics.length; i++) {
+        if (currentTime >= parsedLyrics[i].time && currentTime < parsedLyrics[i].endTime) {
+          activeLineIndex = i;
+          break;
+        }
+      }
+
+      lineElements.forEach((lineEl, idx) => {
+        const wordSpans = lineEl.querySelectorAll('.word');
+
+        if (idx < activeLineIndex) {
+          lineEl.classList.remove('active');
+          lineEl.classList.add('past');
+          wordSpans.forEach(w => w.classList.add('sung'));
+        } else if (idx === activeLineIndex) {
+          const wasActive = lineEl.classList.contains('active');
+          lineEl.classList.add('active');
+          lineEl.classList.remove('past');
+
+          if (!wasActive) {
+            lineEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+
+          const lineData = parsedLyrics[idx];
+          const lineDuration = Math.max(0.5, lineData.endTime - lineData.time);
+          const elapsedInLine = currentTime - lineData.time;
+          const progress = Math.min(1, Math.max(0, elapsedInLine / lineDuration));
+          const activeWordCount = Math.floor(progress * lineData.words.length);
+
+          wordSpans.forEach((w, wIdx) => {
+            if (wIdx <= activeWordCount) {
+              w.classList.add('sung');
+            } else {
+              w.classList.remove('sung');
+            }
+          });
+        } else {
+          lineEl.classList.remove('active', 'past');
+          wordSpans.forEach(w => w.classList.remove('sung'));
+        }
+      });
+
+      if (!audioPlayer.paused) {
+        animationFrameId = requestAnimationFrame(syncLoop);
+      }
+    }
+
+    async function handleSearch() {
+      const query = songInput.value;
+      const track = recognizeTrack(query);
+
+      if (!track) {
+        displayTitle.textContent = 'Titre non reconnu';
+        displayArtist.textContent = 'Essayez « Fille à papa »';
+        syncStatus.textContent = 'Introuvable';
+        karaokeStage.innerHTML = `
+          <div class="status-message error">
+            Aucune piste correspondante trouvée dans le studio pour cette recherche. Tapez <strong>« Fille à papa »</strong>.
+          </div>`;
+        return;
+      }
+
+      displayTitle.textContent = track.title;
+      displayArtist.textContent = `${track.artist} — Audio : ${track.audioFile}`;
+      syncStatus.textContent = 'Recherche des paroles...';
+      karaokeStage.innerHTML = `
+        <div class="status-message">
+          Chanson reconnue : <strong>${track.title}</strong> (${track.artist}).<br/>
+          Récupération des paroles synchronisées en cours...
+        </div>`;
+
+      audioPlayer.src = track.audioFile;
+      audioPlayer.load();
+
+      try {
+        const lyrics = await fetchAuthorizedLyrics(track);
+
+        if (!lyrics || lyrics.length === 0) {
+          syncStatus.textContent = 'Paroles indisponibles';
+          karaokeStage.innerHTML = `
+            <div class="status-message">
+              <strong>Les paroles synchronisées ne sont pas disponibles pour ce titre</strong> sur la source autorisée.<br/><br/>
+              Vous pouvez retrouver les paroles complètes et officielles de <em>« Fille à papa »</em> de La Rvfleuze et Vacra en effectuant une recherche sur Google. L'audio <strong>beat.mp3</strong> reste prêt à l'écoute ci-dessus.
+            </div>`;
+          return;
+        }
+
+        parsedLyrics = lyrics;
+        syncStatus.textContent = 'Synchronisé (lignes)';
+        renderLyrics(parsedLyrics);
+        audioPlayer.play().catch(() => {});
+      } catch (err) {
+        syncStatus.textContent = 'Erreur réseau';
+        karaokeStage.innerHTML = `
+          <div class="status-message error">
+            Impossible de contacter le service de paroles synchronisées. Vérifiez votre connexion internet.
+          </div>`;
+      }
+    }
+
+    searchBtn.addEventListener('click', handleSearch);
+    songInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleSearch();
+    });
+
+    audioPlayer.addEventListener('play', () => {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = requestAnimationFrame(syncLoop);
+    });
+
+    audioPlayer.addEventListener('pause', () => {
+      cancelAnimationFrame(animationFrameId);
+    });
+
+    audioPlayer.addEventListener('seeked', () => {
+      syncLoop();
+    });
+
+    audioPlayer.addEventListener('error', () => {
+      syncStatus.textContent = 'Erreur beat.mp3';
+      karaokeStage.innerHTML = `
+        <div class="status-message error">
+          Le fichier <strong>beat.mp3</strong> est introuvable. Assurez-vous qu'il est bien placé dans le même dossier que <strong>index.html</strong> (en respectant les minuscules).
+        </div>`;
+    });
+  </script>
 </body>
 </html>
