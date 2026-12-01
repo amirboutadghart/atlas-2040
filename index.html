@@ -22,12 +22,13 @@ main{max-width:850px;margin:25px auto;padding:0 14px}
  padding:20px;margin-bottom:18px;box-shadow:0 10px 30px #0008
 }
 h2{color:var(--gold);font-size:19px;margin-top:0}
-.buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.buttons,.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 button{
  background:#201a10;border:1px solid #80602a;color:white;
  border-radius:10px;padding:13px 7px;cursor:pointer
 }
 button.active{background:#70501c;border-color:#f5d98c}
+button:disabled{opacity:.4}
 audio{width:100%;margin-top:18px}
 #time{color:#aaa;font-size:12px;text-align:right}
 h3{
@@ -40,14 +41,17 @@ h3{
  color:#ffdc79;font-weight:bold;
  text-shadow:0 0 12px #e5bd62
 }
-.note{color:#aaa;font-size:12px;line-height:1.5}
+.word.past{color:#a99567}
+.note{color:#aaa;font-size:12px;line-height:1.6}
+#calStatus{color:#f5d98c;font-size:13px;line-height:1.5;margin:12px 0}
 @media(max-width:520px){
- .buttons{grid-template-columns:1fr}
+ .buttons,.tools{grid-template-columns:1fr}
  .line{font-size:16px}
 }
 </style>
 </head>
 <body>
+
 <header>
  <div class="brand">ATLAS RAP STUDIO</div>
  <h1>UN CŒUR DE <span>PIERRE</span> V1</h1>
@@ -55,24 +59,36 @@ h3{
 </header>
 
 <main>
- <section class="panel">
-  <h2>Choisis ton audio</h2>
-  <div class="buttons">
-   <button class="active" data-file="full.mp3">Voix + musique</button>
-   <button data-file="rhythm.mp3">Rythme seul</button>
-   <button data-file="vocals.mp3">Voix seule</button>
-  </div>
-  <audio id="player" controls preload="metadata">
-   <source src="full.mp3" type="audio/mpeg">
-  </audio>
-  <div id="time">00:00 / 00:00</div>
-  <p class="note">Lance la musique pour voir les mots s'allumer en doré.</p>
- </section>
+<section class="panel">
+ <h2>Choisis ton audio</h2>
+ <div class="buttons">
+  <button class="active" data-file="full.mp3">Voix + musique</button>
+  <button data-file="rhythm.mp3">Rythme seul</button>
+  <button data-file="vocals.mp3">Voix seule</button>
+ </div>
+ <audio id="player" controls preload="metadata" src="full.mp3"></audio>
+ <div id="time">00:00 / 00:00</div>
+ <p class="note">Lance la musique pour voir les paroles s'allumer en doré.</p>
+</section>
 
- <section class="panel">
-  <h2>Les paroles</h2>
-  <div id="lyrics"></div>
- </section>
+<section class="panel">
+ <h2>Synchronisation mot par mot</h2>
+ <p class="note">
+ Sélectionne Voix seule, lance la lecture puis appuie sur ESPACE
+ au début de chaque mot prononcé. Les horaires seront enregistrés.
+ </p>
+ <div class="tools">
+  <button id="startCal">Commencer le calibrage</button>
+  <button id="undoCal" disabled>Annuler le dernier mot</button>
+  <button id="finishCal" disabled>Terminer / sauvegarder</button>
+ </div>
+ <div id="calStatus">Aucun calibrage en cours.</div>
+</section>
+
+<section class="panel">
+ <h2>Les paroles</h2>
+ <div id="lyrics"></div>
+</section>
 </main>
 
 <script>
@@ -136,101 +152,201 @@ const sections = [
 const player=document.getElementById("player");
 const lyrics=document.getElementById("lyrics");
 const time=document.getElementById("time");
+const calStatus=document.getElementById("calStatus");
 const buttons=[...document.querySelectorAll("button[data-file]")];
 const allWords=[];
+const STORAGE_KEY="atlas-coeur-pierre-times-v2";
 
-function syllables(word){
- const groups=word.toLowerCase().match(/[aeiouyàâäéèêëîïôöùûüÿœ]+/g);
- return Math.max(1,groups?groups.length:1);
-}
+let wordTimes=[];
+let calibrating=false;
+let calIndex=0;
+let previous=-1;
 
-// Répartition indicative sur la durée totale de la chanson.
-const sectionWeights=sections.map(s=>
- s[1].reduce((sum,line)=>sum+line.split(/\s+/).reduce((a,w)=>a+syllables(w),0),0)
-);
-const totalWeight=sectionWeights.reduce((a,b)=>a+b,0);
-let sectionCursor=0;
+try{
+ wordTimes=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
+}catch(e){wordTimes=[]}
 
-sections.forEach((section,index)=>{
+sections.forEach(section=>{
  const heading=document.createElement("h3");
  heading.textContent=section[0];
  lyrics.appendChild(heading);
 
- const sectionDuration=108.2*sectionWeights[index]/totalWeight;
- const lines=section[1];
- const weights=lines.map(line=>
-  line.split(/\s+/).reduce((a,w)=>a+syllables(w),0)
- );
- const lineTotal=weights.reduce((a,b)=>a+b,0);
- let lineCursor=sectionCursor;
-
- lines.forEach((line,lineIndex)=>{
+ section[1].forEach(line=>{
   const p=document.createElement("p");
   p.className="line";
-  const lineDuration=sectionDuration*weights[lineIndex]/lineTotal;
-  const tokens=line.split(/\s+/);
-  const tokenWeights=tokens.map(syllables);
-  const tokenTotal=tokenWeights.reduce((a,b)=>a+b,0);
-  let cursor=lineCursor;
 
-  tokens.forEach((token,i)=>{
-   const duration=lineDuration*tokenWeights[i]/tokenTotal;
+  line.split(/\s+/).forEach(token=>{
    const span=document.createElement("span");
    span.className="word";
    span.textContent=token;
-   span.dataset.start=cursor;
-   span.dataset.end=cursor+duration;
    p.appendChild(span);
    p.appendChild(document.createTextNode(" "));
    allWords.push(span);
-   cursor+=duration;
   });
 
   lyrics.appendChild(p);
-  lineCursor+=lineDuration;
  });
- sectionCursor+=sectionDuration;
+});
+
+function updateButtons(){
+ document.getElementById("undoCal").disabled=
+  !calibrating||calIndex===0;
+ document.getElementById("finishCal").disabled=!calibrating;
+}
+
+function startCalibration(){
+ if(!player.src.includes("vocals.mp3")){
+  alert("Sélectionne d'abord Voix seule.");
+  return;
+ }
+
+ player.pause();
+ player.currentTime=0;
+ wordTimes=[];
+ calIndex=0;
+ calibrating=true;
+ previous=-1;
+
+ allWords.forEach(w=>w.classList.remove("active","past"));
+
+ calStatus.textContent=
+  "Prêt ! Lance la lecture et appuie sur ESPACE au début de chaque mot. Mot 1 / "+allWords.length;
+
+ updateButtons();
+}
+
+document.getElementById("startCal").onclick=startCalibration;
+
+document.getElementById("undoCal").onclick=()=>{
+ if(!calibrating||calIndex===0)return;
+
+ wordTimes.pop();
+ calIndex--;
+
+ calStatus.textContent=
+  "Dernier repère annulé. Mot "+(calIndex+1)+" / "+allWords.length;
+
+ updateButtons();
+};
+
+document.getElementById("finishCal").onclick=()=>{
+ if(!calibrating)return;
+
+ calibrating=false;
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(wordTimes));
+
+ calStatus.textContent=
+  "Synchronisation sauvegardée : "+wordTimes.length+" / "+allWords.length+" mots.";
+
+ updateButtons();
+ updateHighlight();
+};
+
+document.addEventListener("keydown",e=>{
+ if(e.code!=="Space"||!calibrating)return;
+
+ if(e.target&&["BUTTON","INPUT","TEXTAREA"].includes(e.target.tagName))return;
+
+ e.preventDefault();
+
+ if(player.paused){
+  calStatus.textContent="Lance d'abord la lecture audio.";
+  return;
+ }
+
+ if(calIndex>=allWords.length){
+  calStatus.textContent="Tous les mots sont enregistrés.";
+  return;
+ }
+
+ const t=player.currentTime;
+
+ if(calIndex>0&&t<=wordTimes[calIndex-1]){
+  calStatus.textContent="Le nouveau repère doit être après le précédent.";
+  return;
+ }
+
+ wordTimes[calIndex]=t;
+ calIndex++;
+
+ calStatus.textContent=
+  "Enregistré : "+calIndex+" / "+allWords.length+
+  ". Prochain mot : "+(allWords[calIndex]?.textContent||"Fin");
+
+ updateButtons();
+});
+
+function updateHighlight(){
+ const t=player.currentTime;
+ let idx=-1;
+
+ for(let i=0;i<wordTimes.length;i++){
+  if(t>=wordTimes[i])idx=i;
+  else break;
+ }
+
+ if(idx!==previous){
+  allWords.forEach((w,i)=>{
+   w.classList.toggle("active",i===idx);
+   w.classList.toggle("past",i<idx);
+  });
+
+  if(idx>=0){
+   allWords[idx].scrollIntoView({
+    block:"nearest",
+    behavior:"smooth"
+   });
+  }
+
+  previous=idx;
+ }
+}
+
+player.addEventListener("timeupdate",()=>{
+ const fmt=n=>{
+  n=Math.floor(n||0);
+  return String(Math.floor(n/60)).padStart(2,"0")+":"+
+         String(n%60).padStart(2,"0");
+ };
+
+ time.textContent=
+  fmt(player.currentTime)+" / "+fmt(player.duration);
+
+ if(!calibrating)updateHighlight();
+});
+
+player.addEventListener("seeked",()=>{
+ if(!calibrating)updateHighlight();
 });
 
 buttons.forEach(button=>{
  button.addEventListener("click",()=>{
   const wasPlaying=!player.paused;
   const oldTime=player.currentTime;
+
   buttons.forEach(b=>b.classList.toggle("active",b===button));
+
   player.src=button.dataset.file;
   player.load();
+
   player.addEventListener("loadedmetadata",function restore(){
    player.removeEventListener("loadedmetadata",restore);
+
    player.currentTime=Math.min(oldTime,player.duration||oldTime);
-   if(wasPlaying)player.play().catch(()=>{});
+
+   if(wasPlaying){
+    player.play().catch(()=>{});
+   }
   });
  });
 });
 
-let previous=null;
-player.addEventListener("timeupdate",()=>{
- const t=player.currentTime;
- const duration=player.duration||0;
- const fmt=n=>{
-  n=Math.floor(n||0);
-  return String(Math.floor(n/60)).padStart(2,"0")+":"+
-         String(n%60).padStart(2,"0");
- };
- time.textContent=fmt(t)+" / "+fmt(duration);
+updateButtons();
 
- let active=null;
- for(const word of allWords){
-  if(t>=Number(word.dataset.start)&&t<Number(word.dataset.end)){
-   active=word;
-   break;
-  }
- }
- if(previous!==active){
-  if(previous)previous.classList.remove("active");
-  if(active)active.classList.add("active");
-  previous=active;
- }
-});
+if(wordTimes.length){
+ calStatus.textContent=
+  "Synchronisation existante : "+wordTimes.length+" repères.";
+}
 </script>
 </body>
 </html>
