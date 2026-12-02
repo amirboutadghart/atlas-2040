@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATLAS RAP STUDIO</title>
+<style>
+:root{--gold:#d7ad55;--gold2:#f3d58b;--bg:#090909;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#292216 0,#090909 58%);color:#f4f0e7;font-family:Arial,sans-serif}
+header{text-align:center;padding:34px 15px 22px}h1{margin:0;color:var(--gold);letter-spacing:4px;font-size:clamp(27px,6vw,43px)}header p{color:#b8aa8b;letter-spacing:2px;font-size:12px}
+main{width:min(900px,93%);margin:auto}.panel{background:linear-gradient(145deg,#191919,#101010);border:1px solid #594522;border-radius:17px;padding:20px;margin:16px 0 22px;box-shadow:0 14px 40px #0008}
+h2{color:var(--gold2);margin:0 0 12px}.sub{color:var(--muted);font-size:14px;line-height:1.5}
+.modes{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.mode{border:1px solid #80642e;color:#f5e8c8;background:#211b10;padding:11px 14px;border-radius:10px;cursor:pointer;font-weight:bold}.mode.active,.mode:hover{background:var(--gold);color:#15110a}
+audio{width:100%;margin:7px 0}#status{color:var(--gold2);font-size:13px;min-height:20px}
+.section{color:var(--gold);font-size:11px;letter-spacing:2px;margin:20px 0 4px;text-align:left}
+.line{font-size:clamp(16px,2.7vw,21px);line-height:1.9;text-align:center;color:#777;margin:4px 0;padding:1px 0}
+.line.active{color:#eee}.word{display:inline-block;margin:0 2px;transition:color .12s,text-shadow .12s}.word.done{color:#b9a77b}.word.current{color:var(--gold2);font-weight:800;text-shadow:0 0 14px #d7ad5588}
+.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#211b10;color:#d7c59e;font-size:13px;line-height:1.5;border-radius:4px;margin-top:14px}
+footer{text-align:center;color:#777;font-size:12px;padding:22px}
+
+.topbar{position:sticky;top:0;z-index:50;background:#090909ed;backdrop-filter:blur(12px);border-bottom:1px solid #594522;padding:9px 4%;display:flex;align-items:center;justify-content:center;gap:10px}
+.topbar a{color:#f3d58b;text-decoration:none;border:1px solid #80642e;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:bold}
+.topbar a.primary{background:var(--gold);color:#15110a}
+.ai-panel{border:1px solid #a98235;box-shadow:0 14px 42px #0009}
+.ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.ai-field label{display:block;color:#e7cf98;font-size:13px;margin:0 0 6px}
+.ai-field input,.ai-field select,.ai-field textarea{width:100%;background:#090909;color:#f4f0e7;border:1px solid #594522;border-radius:9px;padding:12px;font:inherit}
+.ai-field textarea{min-height:155px;resize:vertical;line-height:1.55}
+.ai-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ai-button{border:1px solid #80642e;background:var(--gold);color:#15110a;padding:12px 17px;border-radius:10px;font-weight:bold;cursor:pointer}
+.ai-button.secondary{background:#211b10;color:#f5e8c8}
+.ai-button:disabled{opacity:.55;cursor:wait}
+#aiStatus{font-size:13px;color:var(--gold2);min-height:20px;margin-top:10px}
+.ai-help{font-size:12px;color:#aaa;line-height:1.5;margin-top:10px}
+@media(max-width:600px){.ai-grid{grid-template-columns:1fr}.topbar{justify-content:stretch}.topbar a{flex:1;text-align:center;padding:9px 7px;font-size:12px}.panel{padding:16px}}
+
+</style>
+</head>
+<body>
+<header><h1>ATLAS RAP STUDIO</h1><p>STUDIO KARAOKÉ • NOIR & OR</p></header>
+<nav class="topbar" aria-label="Navigation rapide"><a class="primary" href="#atlas-ai">ATLAS IA MUSIC</a><a href="#coeur-de-pierre">Un cœur de pierre</a></nav>
+<main>
+<section class="panel ai-panel" id="atlas-ai">
+<h2>ATLAS IA MUSIC</h2>
+<p class="sub">Prépare tes idées de morceau et demande à l’IA d’écrire des paroles originales à partir de ton thème.</p>
+<div class="ai-grid">
+<div class="ai-field"><label for="aiTitle">Titre du morceau</label><input id="aiTitle" maxlength="70" placeholder="Ex. : Nuit sans sommeil"></div>
+<div class="ai-field"><label for="aiTheme">Thème / histoire</label><input id="aiTheme" maxlength="240" placeholder="Ex. : ambition, amitié, rêves, famille..."></div>
+<div class="ai-field"><label for="aiStyle">Style musical</label><select id="aiStyle"><option>Rap mélodique</option><option>Trap</option><option>Drill mélodique</option><option>Rap conscient</option><option>Afro-rap</option><option>Pop urbaine</option></select></div>
+<div class="ai-field"><label for="aiMood">Ambiance</label><select id="aiMood"><option>Énergique</option><option>Mélancolique</option><option>Sombre</option><option>Motivante</option><option>Festive</option><option>Posée</option></select></div>
+</div>
+<div class="ai-actions"><button class="ai-button" id="generateLyrics" type="button">✦ Générer les paroles avec l’IA</button><button class="ai-button secondary" id="copyLyrics" type="button">Copier les paroles</button></div>
+<div id="aiStatus" role="status" aria-live="polite">Prêt. Décris ton idée puis lance la génération.</div>
+<div class="ai-field" style="margin-top:10px"><label for="aiLyrics">Tes paroles générées</label><textarea id="aiLyrics" placeholder="Les paroles créées apparaîtront ici. Tu pourras ensuite les modifier."></textarea></div>
+<p class="ai-help">Important : cette page GitHub Pages est statique. Pour obtenir une vraie génération par IA, il faut connecter une petite API sécurisée côté serveur à l’adresse /api/generate-lyrics. Ne mets jamais une clé secrète d’IA directement dans ce fichier HTML.</p>
+</section><section class="panel" id="coeur-de-pierre">
+<section class="panel">
+<h2>Un cœur de pierre — V1</h2>
+<p class="sub">Choisis une version audio. Toutes les paroles sont affichées ci-dessous ; le mot en cours se colore en doré pendant la lecture.</p>
+<div class="modes">
+<button class="mode active" data-src="rhythm.mp3">Karaoké — rythme seul</button>
+<button class="mode" data-src="full.mp3">Voix + musique</button>
+<button class="mode" data-src="vocals.mp3">Voix seule</button>
+</div>
+<audio id="player" controls preload="metadata" src="rhythm.mp3"></audio>
+<div id="status">Prêt à écouter.</div>
+</section>
+<section class="panel">
+<h2>Paroles</h2>
+<div id="lyrics"></div>
+<div class="notice">Le surlignage mot par mot est réparti automatiquement sur la durée du morceau (environ 1 min 48). Il est donc approximatif, pas encore calé précisément sur chaque mot chanté.</div>
+</section>
+</main>
+<footer>ATLAS RAP STUDIO • UN CŒUR DE PIERRE V1</footer>
+<script>
+const data = [{"section": "INTRO", "text": "(Han, han, han)"}, {"section": "INTRO", "text": "(Grrr, paw)"}, {"section": "INTRO", "text": "Ouais, c’est la rue qui parle, la nuit tombe sur le bloc"}, {"section": "INTRO", "text": "(Ouh-ouh, ouh-ouh)"}, {"section": "INTRO", "text": "J'ai le cœur sous clé, le regard sur l'horloge"}, {"section": "COUPLET 1", "text": "On arrive en cagoule, le moteur fait du bruit dans l'allée (skrrt)"}, {"section": "COUPLET 1", "text": "J'ai compté les billets, j'ai pas compté les années (nan, nan)"}, {"section": "COUPLET 1", "text": "Le regard est froid comme l'hiver à Paname"}, {"section": "COUPLET 1", "text": "On encaisse les coups sans jamais verser une larme"}, {"section": "COUPLET 1", "text": "Pas de sentiments quand il faut faire le chiffre (paw)"}, {"section": "COUPLET 1", "text": "La vie c'est un film mais personne lit le script"}, {"section": "COUPLET 1", "text": "T'as voulu jouer avec le feu, t'as fini par te brûler"}, {"section": "COUPLET 1", "text": "Les vrais savent très bien qui n'a jamais reculé (grah, grah)"}, {"section": "PRÉ-REFRAIN", "text": "Elle veut la belle vie, les sacs et les hôtels"}, {"section": "PRÉ-REFRAIN", "text": "Mais elle sait pas c'qu'on fait quand s'éteint le soleil"}, {"section": "PRÉ-REFRAIN", "text": "J'ai des cicatrices que l'argent peut pas effacer"}, {"section": "PRÉ-REFRAIN", "text": "On regarde devant, on a tourné la page du passé"}, {"section": "REFRAIN", "text": "C’est la vie de rockstar mais le cœur est en pierre (en pierre)"}, {"section": "REFRAIN", "text": "On a grandi dans l'ombre, maintenant on veut la lumière (han, han)"}, {"section": "REFRAIN", "text": "J'ai mis les gaz à fond, j'regarde plus dans le rétro"}, {"section": "REFRAIN", "text": "Billets violets dans la poche, on fait monter le niveau"}, {"section": "REFRAIN", "text": "C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)"}, {"section": "REFRAIN", "text": "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)"}, {"section": "COUPLET 2", "text": "Deux-trois coups de fil et l'équipe est en place"}, {"section": "COUPLET 2", "text": "On a traversé l'orage sans laisser aucune trace (aucune trace)"}, {"section": "COUPLET 2", "text": "Rien n'est donné, tout s'arrache à la force des bras"}, {"section": "COUPLET 2", "text": "Si t'étais pas là hier, viens pas parler aujourd'hui, gars"}, {"section": "COUPLET 2", "text": "Grosse cylindrée, vitres teintées sur le périph'"}, {"section": "COUPLET 2", "text": "On vit à cent à l'heure, chaque seconde est décisive (grah)"}, {"section": "COUPLET 2", "text": "De Casa à Paris, même énergie, même mentale"}, {"section": "COUPLET 2", "text": "On vise le sommet, on veut la couronne royale"}, {"section": "REFRAIN", "text": "C’est la vie de rockstar mais le cœur est en pierre (en pierre)"}, {"section": "REFRAIN", "text": "On a grandi dans l'ombre, maintenant on veut la lumière (han, han)"}, {"section": "REFRAIN", "text": "J'ai mis les gaz à fond, j'regarde plus dans le rétro"}, {"section": "REFRAIN", "text": "Billets violets dans la poche, on fait monter le niveau"}, {"section": "REFRAIN", "text": "C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)"}, {"section": "REFRAIN", "text": "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)"}, {"section": "OUTRO", "text": "(Han, han, han)"}, {"section": "OUTRO", "text": "Ouais, la rue ne dort jamais (Grrr, paw)"}, {"section": "OUTRO", "text": "On fait le taf, on disparaît..."}, {"section": "OUTRO", "text": "(Fade out)"}];
+const player=document.getElementById('player'), lyrics=document.getElementById('lyrics'), status=document.getElementById('status');
+const duration=108.24;
+const lineDuration=duration/data.length;
+const rendered=[];
+data.forEach((item,i)=>{
+  if(i===0 || item.section!==data[i-1].section){
+    const label=document.createElement('div'); label.className='section'; label.textContent='[ '+item.section+' ]'; lyrics.appendChild(label);
+  }
+  const el=document.createElement('div'); el.className='line'; el.dataset.index=i;
+  item.text.split(/(\s+)/).forEach(part=>{
+    if(/^\s+$/.test(part)) el.appendChild(document.createTextNode(part));
+    else {const span=document.createElement('span');span.className='word';span.textContent=part;el.appendChild(span);}
+  });
+  lyrics.appendChild(el); rendered.push(el);
+});
+let active=-1;
+function sync(){
+  const t=player.currentTime;
+  const idx=Math.min(data.length-1,Math.floor(t/lineDuration));
+  if(idx!==active){
+    rendered.forEach((el,i)=>el.classList.toggle('active',i===idx));
+    active=idx;
+  }
+  if(idx<0)return;
+  const words=[...rendered[idx].querySelectorAll('.word')];
+  const p=Math.max(0,Math.min(.999,(t-idx*lineDuration)/lineDuration));
+  const current=Math.min(words.length-1,Math.floor(p*words.length));
+  words.forEach((w,i)=>{w.classList.toggle('done',i<current);w.classList.toggle('current',i===current);});
+}
+player.addEventListener('timeupdate',sync);
+document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{
+  const playing=!player.paused;
+  document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===btn));
+  player.src=btn.dataset.src; player.load();
+  status.textContent='Version choisie : '+btn.textContent;
+  if(playing)player.play().catch(()=>status.textContent='Appuie sur Lecture pour démarrer.');
+}));
+player.addEventListener('error',()=>status.textContent='Audio introuvable : vérifie que les 3 MP3 sont dans le même dossier que index.html.');
+player.addEventListener('play',()=>status.textContent='Lecture en cours.');
+player.addEventListener('pause',()=>{if(player.currentTime>0)status.textContent='Lecture en pause.';});
+
+// Génération de paroles via un backend sécurisé.
+// Le serveur doit accepter POST /api/generate-lyrics avec {title, theme, style, mood}
+// et renvoyer {lyrics: "..."} (ou directement une chaîne de texte).
+const generateButton = document.getElementById('generateLyrics');
+const copyButton = document.getElementById('copyLyrics');
+const aiStatus = document.getElementById('aiStatus');
+const aiLyrics = document.getElementById('aiLyrics');
+
+generateButton.addEventListener('click', async () => {
+  const payload = {
+    title: document.getElementById('aiTitle').value.trim(),
+    theme: document.getElementById('aiTheme').value.trim(),
+    style: document.getElementById('aiStyle').value,
+    mood: document.getElementById('aiMood').value
+  };
+
+  if (!payload.theme) {
+    aiStatus.textContent = 'Ajoute un thème ou une idée pour guider les paroles.';
+    document.getElementById('aiTheme').focus();
+    return;
+  }
+
+  generateButton.disabled = true;
+  generateButton.textContent = 'Génération en cours…';
+  aiStatus.textContent = 'Connexion au service IA…';
+
+  try {
+    const response = await fetch('/api/generate-lyrics', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      throw new Error(response.status === 404
+        ? 'Le service IA n’est pas encore installé. Il faut connecter le backend /api/generate-lyrics.'
+        : 'Le service IA a répondu avec une erreur (' + response.status + ').');
+    }
+
+    const result = await response.json();
+    const generated = typeof result === 'string' ? result : result.lyrics;
+    if (!generated || typeof generated !== 'string') {
+      throw new Error('Le service IA n’a pas renvoyé de paroles.');
+    }
+    aiLyrics.value = generated;
+    aiStatus.textContent = 'Paroles générées ! Tu peux les modifier ou les copier.';
+  } catch (error) {
+    aiStatus.textContent = error.message || 'Impossible de contacter le service IA.';
+  } finally {
+    generateButton.disabled = false;
+    generateButton.textContent = '✦ Générer les paroles avec l’IA';
+  }
+});
+
+copyButton.addEventListener('click', async () => {
+  if (!aiLyrics.value.trim()) {
+    aiStatus.textContent = 'Il n’y a pas encore de paroles à copier.';
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(aiLyrics.value);
+    aiStatus.textContent = 'Paroles copiées.';
+  } catch {
+    aiLyrics.select();
+    aiStatus.textContent = 'Sélectionne le texte puis copie-le.';
+  }
+});
+
+</script>
+</body></html>
