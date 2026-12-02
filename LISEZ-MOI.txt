@@ -1,10 +1,10 @@
 ATLAS RAP STUDIO — installation
 1. Décompresse le ZIP.
 2. Envoie index.html et les 3 MP3 dans le même dossier à la racine du dépôt GitHub Pages.
-3. Garde exactement les noms :
-   - fille-a-papa.mp3
-   - coeur-de-pierre-v1-instrumental.mp3
-   - coeur-de-pierre-v1-voix.mp3
+3. Garde exactement les noms
+full.mp3
+rhythm.mp3
+vocals.mp3
 4. Clique sur Commit changes puis attends la publication.
 
 Recherche :
