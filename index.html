@@ -3,7 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ATLAS RAP STUDIO — Création Musicale & IA</title>
+  <title>ATLAS RAP STUDIO (ATLAS 2040) — Création Musicale Rap, Paroles IA, Beatmaker &amp; Karaoké</title>
+  <meta name="description" content="ATLAS RAP STUDIO (ATLAS 2040) est un studio de création musicale rap en ligne gratuit : générez vos paroles de rap par IA, composez des instrumentales 808/Drill/Trap, chantez en mode karaoké synchronisé et sauvegardez vos projets.">
+  <meta name="keywords" content="ATLAS RAP STUDIO, ATLAS 2040, atlas-2040, création musicale rap, générateur paroles rap IA, beatmaker en ligne, karaoké rap synchronisé, studio rap gratuit">
+  <meta name="author" content="ATLAS RAP STUDIO">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#060606">
+  <link rel="canonical" href="https://amirboutadghart.github.io/atlas-2040/">
+
+  <!-- Open Graph (Facebook, WhatsApp, Discord, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="ATLAS RAP STUDIO — ATLAS 2040">
+  <meta property="og:title" content="ATLAS RAP STUDIO (ATLAS 2040) — Studio Rap IA, Beatmaker &amp; Karaoké">
+  <meta property="og:description" content="Écris tes paroles de rap avec l'IA, lance des instrumentales studio 808 et chante en karaoké synchronisé sur ATLAS RAP STUDIO (ATLAS 2040).">
+  <meta property="og:url" content="https://amirboutadghart.github.io/atlas-2040/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ATLAS RAP STUDIO (ATLAS 2040) — Création Musicale Rap, Paroles IA &amp; Karaoké">
+  <meta name="twitter:description" content="Studio rap complet en ligne : génération de paroles IA, beatmaker 808/Trap/Drill, karaoké synchronisé et sauvegarde de projets.">
+
+  <!-- Données structurées JSON-LD (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ATLAS RAP STUDIO",
+    "alternateName": ["ATLAS 2040", "atlas-2040", "ATLAS IA MUSIC"],
+    "url": "https://amirboutadghart.github.io/atlas-2040/",
+    "description": "Studio de création musicale rap en ligne permettant de générer des paroles avec l'intelligence artificielle, de créer des instrumentales (Trap, Drill, Mélodique, Boom Bap), d'utiliser un lecteur karaoké synchronisé et de sauvegarder ses projets musicaux.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "fr",
+    "genre": ["Rap", "Hip-Hop", "Trap", "Drill"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "featureList": [
+      "Génération de paroles de rap par intelligence artificielle",
+      "Synthétiseur instrumental et beatmaker Trap, Drill, Mélodique et Boom Bap",
+      "Lecteur karaoké synchronisé mot par mot avec calage Tap-Sync",
+      "Sauvegarde locale des projets musicaux"
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg-dark: #060606;
@@ -445,19 +492,19 @@
 <body>
 
   <!-- BARRE DE NAVIGATION -->
-  <nav>
-    <a href="#" class="brand">ATLAS RAP STUDIO <span>IA PRO</span></a>
+  <nav aria-label="Navigation principale du studio">
+    <a href="#" class="brand" aria-label="Accueil ATLAS RAP STUDIO - Projet ATLAS 2040">ATLAS RAP STUDIO <span>ATLAS 2040 • IA PRO</span></a>
     <div class="nav-links">
       <a href="#atlas-ia-music" class="highlight">ATLAS IA MUSIC</a>
-      <a href="#studio-karaoke">Karaoké & Synchro</a>
+      <a href="#studio-karaoke">Karaoké &amp; Synchro</a>
       <a href="#mes-projets">Mes Projets</a>
     </div>
   </nav>
 
   <!-- TITRE DU SITE -->
   <header>
-    <h1>ATLAS RAP STUDIO</h1>
-    <p>Studio de Création Musicale • IA Instantanée • Prod & Karaoké</p>
+    <h1>ATLAS RAP STUDIO — ATLAS 2040</h1>
+    <p>Studio de Création Musicale Rap • Paroles IA Instantanées • Beatmaker &amp; Karaoké</p>
   </header>
 
   <main class="container">
@@ -465,10 +512,10 @@
     <!-- ==========================================
          1. PARTIE PRINCIPALE : ATLAS IA MUSIC
     =========================================== -->
-    <section id="atlas-ia-music" class="section-card">
+    <section id="atlas-ia-music" class="section-card" aria-labelledby="heading-atlas-ia">
       <div class="section-header">
-        <h2>⚡ ATLAS IA MUSIC — Création Complète</h2>
-        <button class="btn btn-outline" onclick="generateSongIdea()">💡 Idée de chanson aléatoire</button>
+        <h2 id="heading-atlas-ia">⚡ ATLAS IA MUSIC — Générateur de Paroles Rap &amp; Création Complète</h2>
+        <button type="button" class="btn btn-outline" onclick="generateSongIdea()">💡 Idée de chanson aléatoire</button>
       </div>
 
       <div class="studio-grid">
@@ -514,7 +561,7 @@
             <label for="songLang">Langue</label>
             <select id="songLang">
               <option value="Français">Français</option>
-              <option value="Français avec touche Darija">Français & Touche Darija</option>
+              <option value="Français avec touche Darija">Français &amp; Touche Darija</option>
               <option value="Anglais">Anglais</option>
               <option value="Espagnol">Espagnol</option>
             </select>
@@ -525,10 +572,10 @@
             <textarea id="songIdea" rows="3" placeholder="Ex: On est partis de rien, aujourd'hui tout le bloc brille..."></textarea>
           </div>
 
-          <button class="btn btn-gold" id="generateLyricsBtn" onclick="generateLyricsWithAI()">
+          <button type="button" class="btn btn-gold" id="generateLyricsBtn" onclick="generateLyricsWithAI()">
             ✨ Générer mes paroles avec l'IA
           </button>
-          <div id="aiStatus" class="status-msg"></div>
+          <div id="aiStatus" class="status-msg" role="status" aria-live="polite"></div>
         </div>
 
         <!-- ÉDITEUR DE PAROLES -->
@@ -537,17 +584,17 @@
           <textarea id="lyricsEditor" placeholder="[INTRO]&#10;Clique sur « Générer mes paroles avec l'IA » pour créer ton morceau complet avec :&#10;- Introduction&#10;- Couplet 1&#10;- Refrain&#10;- Couplet 2&#10;- Refrain&#10;- Conclusion"></textarea>
 
           <div class="btn-toolbar">
-            <button class="btn btn-outline" onclick="generateLyricsWithAI()">🔄 Régénérer</button>
-            <button class="btn btn-outline" onclick="copyLyrics()">📋 Copier</button>
-            <button class="btn btn-outline" onclick="saveProject()">💾 Conserver dans mon projet</button>
-            <button class="btn btn-outline" onclick="sendEditorLyricsToKaraoke()">🎤 Envoyer au Karaoké</button>
+            <button type="button" class="btn btn-outline" onclick="generateLyricsWithAI()">🔄 Régénérer</button>
+            <button type="button" class="btn btn-outline" onclick="copyLyrics()">📋 Copier</button>
+            <button type="button" class="btn btn-outline" onclick="saveProject()">💾 Conserver dans mon projet</button>
+            <button type="button" class="btn btn-outline" onclick="sendEditorLyricsToKaraoke()">🎤 Envoyer au Karaoké</button>
           </div>
         </div>
       </div>
 
       <!-- B. CRÉATION DE MUSIQUE, BEATMAKER & VOIX -->
       <div class="music-console">
-        <h3>🎛️ B. Création de Musique, Instrumentale Studio & Voix</h3>
+        <h3>🎛️ B. Beatmaker en Ligne, Instrumentale Studio &amp; Synthèse Vocale</h3>
         <div class="form-row" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
           <div class="form-group">
             <label for="beatStyle">Style instrumental</label>
@@ -567,7 +614,7 @@
           <div class="form-group">
             <label for="voiceType">Type de voix</label>
             <select id="voiceType">
-              <option value="grave">Voix Rap Grave & Posée</option>
+              <option value="grave">Voix Rap Grave &amp; Posée</option>
               <option value="energique">Voix Rap Énergique</option>
               <option value="melodique">Voix Mélodique / Auto-Tune</option>
               <option value="feminine">Voix Féminine</option>
@@ -585,61 +632,61 @@
         </div>
 
         <!-- VISUALISEUR DE FRÉQUENCES EN DIRECT -->
-        <div class="visualizer" id="visualizer"></div>
+        <div class="visualizer" id="visualizer" role="img" aria-label="Visualiseur audio de fréquences du studio rap"></div>
 
         <div class="beat-controls">
-          <button class="btn btn-outline" id="toggleBeatBtn" onclick="toggleSynthBeat()">▶️ Lancer l'instrumentale Studio</button>
-          <button class="btn btn-outline" onclick="readLyricsAloud()">🎙️ Poser la voix sur le beat</button>
-          <button class="btn btn-outline" onclick="stopSpeech()">⏹️ Stop Voix</button>
-          <button class="btn btn-gold" style="width: auto;" onclick="exportSongFile()">⬇️ Télécharger ma chanson (.txt)</button>
+          <button type="button" class="btn btn-outline" id="toggleBeatBtn" onclick="toggleSynthBeat()">▶️ Lancer l'instrumentale Studio</button>
+          <button type="button" class="btn btn-outline" onclick="readLyricsAloud()">🎙️ Poser la voix sur le beat</button>
+          <button type="button" class="btn btn-outline" onclick="stopSpeech()">⏹️ Stop Voix</button>
+          <button type="button" class="btn btn-gold" style="width: auto;" onclick="exportSongFile()">⬇️ Télécharger ma chanson (.txt)</button>
         </div>
-        <div id="musicStatus" class="status-msg"></div>
+        <div id="musicStatus" class="status-msg" role="status" aria-live="polite"></div>
       </div>
     </section>
 
     <!-- ==========================================
          2. SYSTÈME KARAOKÉ & SYNCHRONISATION
     =========================================== -->
-    <section id="studio-karaoke" class="section-card">
+    <section id="studio-karaoke" class="section-card" aria-labelledby="karaokeTitle">
       <div class="section-header">
-        <h2 id="karaokeTitle">🎤 Studio Karaoké — Un cœur de pierre (V1)</h2>
-        <button class="btn btn-outline" onclick="resetDefaultKaraoke()">↺ Morceau V1 par défaut</button>
+        <h2 id="karaokeTitle">🎤 Studio Karaoké Rap Synchronisé — Un cœur de pierre (V1)</h2>
+        <button type="button" class="btn btn-outline" onclick="resetDefaultKaraoke()">↺ Morceau V1 par défaut</button>
       </div>
 
       <p style="color: var(--text-muted); font-size: 0.9rem;">
         Choisis une version audio ci-dessous. Clique sur n'importe quelle ligne pour sauter à ce passage, ou utilise le <strong>Calage Tap-Sync</strong> pour synchroniser chaque phrase :
       </p>
 
-      <div class="modes">
-        <button class="mode active" data-src="rhythm.mp3">Karaoké — Rythme seul (rhythm)</button>
-        <button class="mode" data-src="full.mp3">Voix + Rythme (full)</button>
-        <button class="mode" data-src="vocals.mp3">Voix seule (vocals)</button>
+      <div class="modes" role="group" aria-label="Sélection de la piste audio">
+        <button type="button" class="mode active" data-src="rhythm.mp3">Karaoké — Rythme seul (rhythm)</button>
+        <button type="button" class="mode" data-src="full.mp3">Voix + Rythme (full)</button>
+        <button type="button" class="mode" data-src="vocals.mp3">Voix seule (vocals)</button>
       </div>
 
-      <audio id="player" controls preload="metadata" src="rhythm.mp3"></audio>
+      <audio id="player" controls preload="metadata" src="rhythm.mp3" aria-label="Lecteur audio karaoké ATLAS RAP STUDIO"></audio>
 
       <div class="sync-bar">
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <button class="btn btn-outline" id="tapSyncBtn" onclick="toggleTapSync()">🎯 Caler les paroles (Tap-Sync)</button>
-          <button class="btn btn-outline" id="tapNextBtn" onclick="recordTapTimestamp()" style="display:none; background: var(--gold); color:#000;">👇 Ligne suivante (Touche Espace)</button>
+          <button type="button" class="btn btn-outline" id="tapSyncBtn" onclick="toggleTapSync()">🎯 Caler les paroles (Tap-Sync)</button>
+          <button type="button" class="btn btn-outline" id="tapNextBtn" onclick="recordTapTimestamp()" style="display:none; background: var(--gold); color:#000;">👇 Ligne suivante (Touche Espace)</button>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <button class="btn btn-outline" onclick="saveCustomTimings()">💾 Sauvegarder la synchro</button>
-          <button class="btn btn-outline" onclick="clearCustomTimings()">🔄 Synchro auto</button>
+          <button type="button" class="btn btn-outline" onclick="saveCustomTimings()">💾 Sauvegarder la synchro</button>
+          <button type="button" class="btn btn-outline" onclick="clearCustomTimings()">🔄 Synchro auto</button>
         </div>
       </div>
 
-      <div id="playerStatus" class="status-msg">Prêt à écouter : rhythm.mp3 — Surlignage doré actif.</div>
+      <div id="playerStatus" class="status-msg" role="status" aria-live="polite">Prêt à écouter : rhythm.mp3 — Surlignage doré actif.</div>
 
-      <div id="karaokeLyrics" class="karaoke-box"></div>
+      <div id="karaokeLyrics" class="karaoke-box" aria-label="Paroles synchronisées du karaoké"></div>
     </section>
 
     <!-- ==========================================
          3. MON ESPACE MUSICAL
     =========================================== -->
-    <section id="mes-projets" class="section-card">
+    <section id="mes-projets" class="section-card" aria-labelledby="heading-projets">
       <div class="section-header">
-        <h2>📁 Mon Espace Musical (Projets sauvegardés)</h2>
+        <h2 id="heading-projets">📁 Mon Espace Musical — Projets Rap Sauvegardés</h2>
         <span id="projectCount" style="color: var(--gold); font-size: 0.9rem;">0 projet</span>
       </div>
       <div id="projectsList" class="projects-grid"></div>
@@ -648,7 +695,7 @@
   </main>
 
   <footer>
-    ATLAS RAP STUDIO © 2026 — Création Musicale, Intelligence Artificielle & Karaoké
+    ATLAS RAP STUDIO (ATLAS 2040) © 2026 — Création Musicale Rap, Intelligence Artificielle, Beatmaking &amp; Karaoké
   </footer>
 
   <script>
@@ -1195,7 +1242,7 @@ On fait le taf, on laisse l'empreinte...
       if (parsed.length === 0) return;
       currentKaraokeData = parsed;
       customTimes = [];
-      document.getElementById('karaokeTitle').textContent = '🎤 Studio Karaoké — ' + (document.getElementById('songTitle').value.trim() || 'Création IA');
+      document.getElementById('karaokeTitle').textContent = '🎤 Studio Karaoké Rap Synchronisé — ' + (document.getElementById('songTitle').value.trim() || 'Création IA');
       buildKaraokeDOM();
       document.getElementById('studio-karaoke').scrollIntoView({ behavior: 'smooth' });
       playerStatus.textContent = '🎤 Tes paroles IA sont chargées dans le Karaoké ! Lance rhythm.mp3 pour chanter.';
@@ -1204,7 +1251,7 @@ On fait le taf, on laisse l'empreinte...
     function resetDefaultKaraoke() {
       currentKaraokeData = JSON.parse(JSON.stringify(defaultSongData));
       loadSavedTimings();
-      document.getElementById('karaokeTitle').textContent = '🎤 Studio Karaoké — Un cœur de pierre (V1)';
+      document.getElementById('karaokeTitle').textContent = '🎤 Studio Karaoké Rap Synchronisé — Un cœur de pierre (V1)';
       buildKaraokeDOM();
       playerStatus.textContent = '↺ Paroles originales de « Un cœur de pierre (V1) » restaurées.';
     }
@@ -1268,8 +1315,8 @@ On fait le taf, on laisse l'empreinte...
           </div>
           <div class="project-preview">${p.lyrics}</div>
           <div class="btn-toolbar">
-            <button class="btn btn-outline" onclick="loadProject(${p.id})">Ouvrir</button>
-            <button class="btn btn-outline" onclick="deleteProject(${p.id})">Supprimer</button>
+            <button type="button" class="btn btn-outline" onclick="loadProject(${p.id})">Ouvrir</button>
+            <button type="button" class="btn btn-outline" onclick="deleteProject(${p.id})">Supprimer</button>
           </div>
         </div>
       `).join('');
