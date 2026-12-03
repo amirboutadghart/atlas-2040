@@ -1,2 +1,2 @@
-# atlas-2040
-ATLAS 2040 – An interactive futuristic Moroccan smart city where you can build, explore, complete missions and shape the city of tomorrow.🤞
+# ATLAS-2040 — STUDIO RYZEN | ATLAS RAP STUDIO
+Accéder directement au studio musical en ligne : https://TON-PSEUDO.github.io/atlas-2040/
