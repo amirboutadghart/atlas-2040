@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amirboutadghart.github.io/atlas-2040/sitemap.xml
