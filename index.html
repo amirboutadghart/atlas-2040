@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ATLAS RAP STUDIO (ATLAS 2040) — Création Musicale Rap, Paroles IA, Beatmaker &amp; Karaoké</title>
-  <meta name="description" content="ATLAS RAP STUDIO (ATLAS 2040) est un studio de création musicale rap en ligne gratuit : générez vos paroles de rap par IA, composez des instrumentales 808/Drill/Trap, chantez en mode karaoké synchronisé et sauvegardez vos projets.">
-  <meta name="keywords" content="ATLAS RAP STUDIO, ATLAS 2040, atlas-2040, création musicale rap, générateur paroles rap IA, beatmaker en ligne, karaoké rap synchronisé, studio rap gratuit">
-  <meta name="author" content="ATLAS RAP STUDIO">
+  <meta name="description" content="ATLAS RAP STUDIO (ATLAS 2040) est un studio de création musicale rap en ligne gratuit : générez vos paroles de rap par IA (FR & Darija), composez des instrumentales 808/Drill/Trap/Atlas, enregistrez votre voix au micro et chantez en mode karaoké synchronisé.">
+  <meta name="keywords" content="ATLAS RAP STUDIO, ATLAS 2040, atlas-2040, MITEX AFRICA, Elaraki, création musicale rap, générateur paroles rap IA, beatmaker en ligne, karaoké rap synchronisé, studio rap gratuit Maroc">
+  <meta name="author" content="Amir Boutadghart — ATLAS RAP STUDIO">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="theme-color" content="#060606">
   <link rel="canonical" href="https://amirboutadghart.github.io/atlas-2040/">
@@ -16,13 +16,13 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="ATLAS RAP STUDIO — ATLAS 2040">
   <meta property="og:title" content="ATLAS RAP STUDIO (ATLAS 2040) — Studio Rap IA, Beatmaker &amp; Karaoké">
-  <meta property="og:description" content="Écris tes paroles de rap avec l'IA, lance des instrumentales studio 808 et chante en karaoké synchronisé sur ATLAS RAP STUDIO (ATLAS 2040).">
+  <meta property="og:description" content="Écris tes paroles de rap avec l'IA, lance des instrumentales studio 808, enregistre ta voix au micro et chante en karaoké synchronisé sur ATLAS RAP STUDIO (ATLAS 2040).">
   <meta property="og:url" content="https://amirboutadghart.github.io/atlas-2040/">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ATLAS RAP STUDIO (ATLAS 2040) — Création Musicale Rap, Paroles IA &amp; Karaoké">
-  <meta name="twitter:description" content="Studio rap complet en ligne : génération de paroles IA, beatmaker 808/Trap/Drill, karaoké synchronisé et sauvegarde de projets.">
+  <meta name="twitter:description" content="Studio rap complet en ligne : génération de paroles IA, beatmaker 808/Trap/Drill/Atlas, enregistrement micro, karaoké synchronisé et sauvegarde de projets.">
 
   <!-- Données structurées JSON-LD (Schema.org) -->
   <script type="application/ld+json">
@@ -32,7 +32,11 @@
     "name": "ATLAS RAP STUDIO",
     "alternateName": ["ATLAS 2040", "atlas-2040", "ATLAS IA MUSIC"],
     "url": "https://amirboutadghart.github.io/atlas-2040/",
-    "description": "Studio de création musicale rap en ligne permettant de générer des paroles avec l'intelligence artificielle, de créer des instrumentales (Trap, Drill, Mélodique, Boom Bap), d'utiliser un lecteur karaoké synchronisé et de sauvegarder ses projets musicaux.",
+    "author": {
+      "@type": "Person",
+      "name": "Amir Boutadghart"
+    },
+    "description": "Studio de création musicale rap en ligne permettant de générer des paroles avec l'intelligence artificielle, de créer des instrumentales (Trap, Drill, Atlas Gnawa, Mélodique, Boom Bap), d'enregistrer sa voix au micro, d'utiliser un lecteur karaoké synchronisé et de sauvegarder ses projets musicaux.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Web",
     "inLanguage": "fr",
@@ -40,13 +44,14 @@
     "offers": {
       "@type": "Offer",
       "price": "0",
-      "priceCurrency": "EUR"
+      "priceCurrency": "MAD"
     },
     "featureList": [
-      "Génération de paroles de rap par intelligence artificielle",
-      "Synthétiseur instrumental et beatmaker Trap, Drill, Mélodique et Boom Bap",
+      "Génération de paroles de rap par intelligence artificielle (Français, Darija, Anglais, Espagnol)",
+      "Synthétiseur instrumental et beatmaker Trap, Drill, Atlas Gnawa, Mélodique et Boom Bap avec 8 pads live",
+      "Enregistrement vocal au microphone et téléchargement audio",
       "Lecteur karaoké synchronisé mot par mot avec calage Tap-Sync",
-      "Sauvegarde locale des projets musicaux"
+      "Certificat d'horodatage numérique SHA-256 et sauvegarde locale des projets musicaux"
     ]
   }
   </script>
@@ -62,6 +67,7 @@
       --text-muted: #a39b8b;
       --border: rgba(212, 175, 55, 0.3);
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      --danger: #e05252;
     }
 
     * {
@@ -96,15 +102,16 @@
     }
 
     .brand {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 900;
-      letter-spacing: 3.5px;
+      letter-spacing: 3px;
       color: var(--gold);
       text-transform: uppercase;
       text-decoration: none;
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand span {
@@ -119,16 +126,16 @@
 
     .nav-links {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       color: var(--text-main);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 8px;
       transition: all 0.25s ease;
     }
@@ -145,10 +152,24 @@
       padding: 36px 20px 22px;
     }
 
+    .event-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-light);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
     header h1 {
-      font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+      font-size: clamp(2rem, 5.2vw, 3.5rem);
       font-weight: 900;
-      letter-spacing: 6px;
+      letter-spacing: 5px;
       background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -158,7 +179,7 @@
     header p {
       color: var(--text-muted);
       font-size: 0.92rem;
-      letter-spacing: 2.5px;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
 
@@ -189,8 +210,8 @@
 
     .section-header h2 {
       color: var(--gold-light);
-      font-size: 1.4rem;
-      letter-spacing: 1.5px;
+      font-size: 1.35rem;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
     }
 
@@ -259,16 +280,17 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       border: none;
       transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-gold {
       background: linear-gradient(135deg, #f3d58b 0%, #d4af37 50%, #aa821c 100%);
@@ -288,13 +310,30 @@
       background: #1a160e;
       color: var(--gold-light);
       border: 1px solid var(--gold-dark);
-      padding: 9px 14px;
-      font-size: 0.85rem;
+      padding: 9px 13px;
+      font-size: 0.84rem;
     }
 
     .btn-outline:hover, .btn-outline.active {
       background: var(--gold);
       color: #070707;
+    }
+
+    .btn-rec {
+      background: #241010;
+      color: #ff8e8e;
+      border: 1px solid var(--danger);
+    }
+
+    .btn-rec.recording {
+      background: var(--danger);
+      color: #fff;
+      animation: pulseRec 1.2s infinite;
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(224, 82, 82, 0.7); }
+      50% { box-shadow: 0 0 0 10px rgba(224, 82, 82, 0); }
     }
 
     .btn-toolbar {
@@ -316,8 +355,77 @@
     .music-console h3 {
       color: var(--gold);
       margin-bottom: 14px;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       letter-spacing: 1px;
+    }
+
+    .mixer-tracks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+      align-items: center;
+    }
+
+    .track-toggle {
+      background: #17140d;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .track-toggle.muted {
+      opacity: 0.45;
+      border-color: #444;
+      text-decoration: line-through;
+    }
+
+    .pads-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 720px) {
+      .pads-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .drum-pad {
+      background: linear-gradient(145deg, #1e1910, #110e09);
+      border: 1px solid var(--gold-dark);
+      border-radius: 10px;
+      padding: 12px 6px;
+      text-align: center;
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.08s ease;
+    }
+
+    .drum-pad span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .drum-pad:active, .drum-pad.hit {
+      background: var(--gold);
+      color: #060606;
+      transform: scale(0.95);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.75);
+    }
+
+    .drum-pad:active span, .drum-pad.hit span {
+      color: #060606;
     }
 
     .beat-controls {
@@ -328,6 +436,19 @@
       margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .vocal-booth {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #120f0a;
+      border: 1px dashed var(--gold-dark);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .status-msg {
@@ -480,6 +601,31 @@
       overflow: hidden;
     }
 
+    /* VISION MAROC 2040 */
+    .vision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .vision-card {
+      background: #0d0c09;
+      border: 1px solid #352b17;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .vision-card h3 {
+      color: var(--gold);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .vision-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
     footer {
       text-align: center;
       padding: 28px 15px;
@@ -493,18 +639,20 @@
 
   <!-- BARRE DE NAVIGATION -->
   <nav aria-label="Navigation principale du studio">
-    <a href="#" class="brand" aria-label="Accueil ATLAS RAP STUDIO - Projet ATLAS 2040">ATLAS RAP STUDIO <span>ATLAS 2040 • IA PRO</span></a>
+    <a href="#" class="brand" aria-label="Accueil ATLAS RAP STUDIO - Projet ATLAS 2040">ATLAS RAP STUDIO <span>ATLAS 2040 • MITEX</span></a>
     <div class="nav-links">
       <a href="#atlas-ia-music" class="highlight">ATLAS IA MUSIC</a>
       <a href="#studio-karaoke">Karaoké &amp; Synchro</a>
       <a href="#mes-projets">Mes Projets</a>
+      <a href="#vision-maroc">Vision Maroc 2040</a>
     </div>
   </nav>
 
   <!-- TITRE DU SITE -->
   <header>
+    <div class="event-badge">MITEX AFRICA • ELARAKI • INNOVATION MUSICALE MAROC</div>
     <h1>ATLAS RAP STUDIO — ATLAS 2040</h1>
-    <p>Studio de Création Musicale Rap • Paroles IA Instantanées • Beatmaker &amp; Karaoké</p>
+    <p>Studio de Création Musicale Rap • Paroles IA (FR &amp; Darija) • Beatmaker 808 • Micro &amp; Karaoké</p>
   </header>
 
   <main class="container">
@@ -528,7 +676,7 @@
 
           <div class="form-group">
             <label for="songTheme">Thème</label>
-            <input type="text" id="songTheme" placeholder="Ex: Réussite, loyauté, quartier, ambition, amour...">
+            <input type="text" id="songTheme" placeholder="Ex: Réussite, loyauté, quartier, ambition, Maroc...">
           </div>
 
           <div class="form-row">
@@ -538,6 +686,7 @@
                 <option value="Rap">Rap</option>
                 <option value="Trap">Trap</option>
                 <option value="Drill">Drill</option>
+                <option value="Atlas Gnawa Trap">Atlas Gnawa Trap</option>
                 <option value="Mélodique">Mélodique</option>
                 <option value="Émotionnel">Émotionnel</option>
                 <option value="Conscient">Conscient</option>
@@ -561,7 +710,7 @@
             <label for="songLang">Langue</label>
             <select id="songLang">
               <option value="Français">Français</option>
-              <option value="Français avec touche Darija">Français &amp; Touche Darija</option>
+              <option value="Français avec touche Darija">Français &amp; Touche Darija (Maroc)</option>
               <option value="Anglais">Anglais</option>
               <option value="Espagnol">Espagnol</option>
             </select>
@@ -569,7 +718,7 @@
 
           <div class="form-group">
             <label for="songIdea">Idée ou phrase personnelle</label>
-            <textarea id="songIdea" rows="3" placeholder="Ex: On est partis de rien, aujourd'hui tout le bloc brille..."></textarea>
+            <textarea id="songIdea" rows="3" placeholder="Ex: De Marrakech à Casa, on transforme nos rêves en or..."></textarea>
           </div>
 
           <button type="button" class="btn btn-gold" id="generateLyricsBtn" onclick="generateLyricsWithAI()">
@@ -588,18 +737,20 @@
             <button type="button" class="btn btn-outline" onclick="copyLyrics()">📋 Copier</button>
             <button type="button" class="btn btn-outline" onclick="saveProject()">💾 Conserver dans mon projet</button>
             <button type="button" class="btn btn-outline" onclick="sendEditorLyricsToKaraoke()">🎤 Envoyer au Karaoké</button>
+            <button type="button" class="btn btn-outline" onclick="generateCopyrightCertificate()">📜 Certificat Auteur</button>
           </div>
         </div>
       </div>
 
-      <!-- B. CRÉATION DE MUSIQUE, BEATMAKER & VOIX -->
+      <!-- B. CRÉATION DE MUSIQUE, BEATMAKER, PADS & CABINE VOCALE -->
       <div class="music-console">
-        <h3>🎛️ B. Beatmaker en Ligne, Instrumentale Studio &amp; Synthèse Vocale</h3>
+        <h3>🎛️ B. Beatmaker en Ligne, Pads Live &amp; Cabine Vocale Micro</h3>
         <div class="form-row" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
           <div class="form-group">
             <label for="beatStyle">Style instrumental</label>
             <select id="beatStyle">
               <option value="trap">Trap 808 (140 BPM)</option>
+              <option value="atlas">Atlas Gnawa Trap (136 BPM)</option>
               <option value="drill">Drill UK/FR (144 BPM)</option>
               <option value="melodic">Mélodique Piano (122 BPM)</option>
               <option value="boombap">Boom Bap Classique (92 BPM)</option>
@@ -612,7 +763,7 @@
           </div>
 
           <div class="form-group">
-            <label for="voiceType">Type de voix</label>
+            <label for="voiceType">Type de voix IA</label>
             <select id="voiceType">
               <option value="grave">Voix Rap Grave &amp; Posée</option>
               <option value="energique">Voix Rap Énergique</option>
@@ -622,7 +773,7 @@
           </div>
 
           <div class="form-group">
-            <label for="musicLang">Langue</label>
+            <label for="musicLang">Langue de lecture</label>
             <select id="musicLang">
               <option value="fr-FR">Français</option>
               <option value="en-US">Anglais</option>
@@ -631,15 +782,46 @@
           </div>
         </div>
 
+        <!-- TABLE DE MIXAGE (MUTE / UNMUTE PAR PISTE) -->
+        <div class="mixer-tracks" role="group" aria-label="Pistes du beatmaker">
+          <span style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">Pistes actives :</span>
+          <button type="button" class="track-toggle" id="trk-808" onclick="toggleTrack('808')">🔊 Basse 808</button>
+          <button type="button" class="track-toggle" id="trk-snare" onclick="toggleTrack('snare')">🔊 Snare / Clap</button>
+          <button type="button" class="track-toggle" id="trk-hat" onclick="toggleTrack('hat')">🔊 Hi-Hats</button>
+          <button type="button" class="track-toggle" id="trk-chord" onclick="toggleTrack('chord')">🔊 Accords / Oud</button>
+        </div>
+
+        <!-- 8 PADS BEATMAKER INTERACTIFS -->
+        <div class="pads-grid" aria-label="Pads percussions live">
+          <div class="drum-pad" data-pad="0" onclick="triggerPad(0)">808 GRAVE<span>Touche 1</span></div>
+          <div class="drum-pad" data-pad="1" onclick="triggerPad(1)">808 PUNCH<span>Touche 2</span></div>
+          <div class="drum-pad" data-pad="2" onclick="triggerPad(2)">SNARE<span>Touche 3</span></div>
+          <div class="drum-pad" data-pad="3" onclick="triggerPad(3)">HI-HAT<span>Touche 4</span></div>
+          <div class="drum-pad" data-pad="4" onclick="triggerPad(4)">ACCORD DO<span>Touche 5</span></div>
+          <div class="drum-pad" data-pad="5" onclick="triggerPad(5)">ACCORD LA<span>Touche 6</span></div>
+          <div class="drum-pad" data-pad="6" onclick="triggerPad(6)">ACCORD FA<span>Touche 7</span></div>
+          <div class="drum-pad" data-pad="7" onclick="triggerPad(7)">NOTE ATLAS<span>Touche 8</span></div>
+        </div>
+
         <!-- VISUALISEUR DE FRÉQUENCES EN DIRECT -->
         <div class="visualizer" id="visualizer" role="img" aria-label="Visualiseur audio de fréquences du studio rap"></div>
 
         <div class="beat-controls">
           <button type="button" class="btn btn-outline" id="toggleBeatBtn" onclick="toggleSynthBeat()">▶️ Lancer l'instrumentale Studio</button>
-          <button type="button" class="btn btn-outline" onclick="readLyricsAloud()">🎙️ Poser la voix sur le beat</button>
+          <button type="button" class="btn btn-outline" onclick="readLyricsAloud()">🗣️ Lecture vocale IA</button>
           <button type="button" class="btn btn-outline" onclick="stopSpeech()">⏹️ Stop Voix</button>
           <button type="button" class="btn btn-gold" style="width: auto;" onclick="exportSongFile()">⬇️ Télécharger ma chanson (.txt)</button>
         </div>
+
+        <!-- CABINE VOCALE MICRO EN DIRECT -->
+        <div class="vocal-booth">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn btn-rec" id="recordMicBtn" onclick="toggleMicRecording()">🎙️ Enregistrer ma voix au micro</button>
+            <a id="downloadAudioLink" class="btn btn-outline" style="display:none; text-decoration:none;" download="atlas-rap-studio-prise.webm">💾 Télécharger ma prise audio</a>
+          </div>
+          <audio id="recordedAudioPlayer" controls style="display:none; max-width:340px; margin:0;"></audio>
+        </div>
+
         <div id="musicStatus" class="status-msg" role="status" aria-live="polite"></div>
       </div>
     </section>
@@ -692,10 +874,34 @@
       <div id="projectsList" class="projects-grid"></div>
     </section>
 
+    <!-- ==========================================
+         4. VISION ATLAS 2040 — IMPACT AU MAROC
+    =========================================== -->
+    <section id="vision-maroc" class="section-card" aria-labelledby="heading-vision">
+      <div class="section-header">
+        <h2 id="heading-vision">🇲🇦 Vision ATLAS 2040 — Démocratiser la Musique au Maroc</h2>
+        <span style="color: var(--gold-light); font-size: 0.85rem; font-weight:700;">Projet présenté à MITEX AFRICA • Elaraki</span>
+      </div>
+      <div class="vision-grid">
+        <div class="vision-card">
+          <h3>01. Studio 100 % Gratuit (0 DH)</h3>
+          <p>Permettre à chaque jeune talent du Maroc — sans studio coûteux ni ordinateur puissant — de composer, écrire et enregistrer depuis un simple navigateur web.</p>
+        </div>
+        <div class="vision-card">
+          <h3>02. Culture Marocaine &amp; Darija</h3>
+          <p>Intégration de l'écriture hybride Français / Darija et de sonorités inspirées du patrimoine marocain (Atlas Gnawa Trap) dans le synthétiseur Web Audio.</p>
+        </div>
+        <div class="vision-card">
+          <h3>03. Protection des Droits d'Auteur</h3>
+          <p>Génération instantanée d'un certificat d'horodatage numérique avec empreinte SHA-256 pour prouver l'antériorité des textes créés par les jeunes artistes.</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
-    ATLAS RAP STUDIO (ATLAS 2040) © 2026 — Création Musicale Rap, Intelligence Artificielle, Beatmaking &amp; Karaoké
+    ATLAS RAP STUDIO (ATLAS 2040) © 2026 — Créé par Amir Boutadghart • École Elaraki • MITEX AFRICA
   </footer>
 
   <script>
@@ -731,7 +937,7 @@
     ============================================================ */
     function generateSongIdea() {
       const ideas = [
-        { title: "L'Or de l'Atlas", theme: "Ascension depuis zéro, fierté et détermination", style: "Rap", mood: "Motivante", idea: "On a traversé l'hiver sans manteau, aujourd'hui on signe en lettres d'or." },
+        { title: "L'Or de l'Atlas", theme: "Ascension depuis zéro, fierté et détermination", style: "Atlas Gnawa Trap", mood: "Motivante", idea: "On a traversé l'hiver sans manteau, aujourd'hui on signe en lettres d'or." },
         { title: "Minuit sur le Périph'", theme: "Solitude nocturne, regrets et loyauté", style: "Mélodique", mood: "Sombre", idea: "Les phares éclairent la route mais le cœur reste sous clé." },
         { title: "Couronne & Cicatrices", theme: "Trahison, résilience et réussite", style: "Drill", mood: "Énergique", idea: "Ceux qui doutaient hier demandent l'heure aujourd'hui." },
         { title: "Pluie d'Étoiles", theme: "Amour impossible et distance", style: "Émotionnel", mood: "Romantique", idea: "Entre deux mondes, nos promesses résonnent encore." },
@@ -796,8 +1002,7 @@ Utilise OBLIGATOIREMENT cette structure exacte avec ces 6 balises :
         lyricsEditor.value = text.trim();
         aiStatus.textContent = '✅ Paroles générées par l\'IA ! Tu peux les modifier, les écouter ou les envoyer au Karaoké.';
       } catch (err) {
-        // Moteur studio local instantané si l'API externe est surchargée
-        lyricsEditor.value = buildLocalStudioLyrics(title, theme, style, mood, idea);
+        lyricsEditor.value = buildLocalStudioLyrics(title, theme, style, mood, lang, idea);
         aiStatus.textContent = '✅ Paroles générées par le moteur ATLAS STUDIO ! Tu peux les modifier ou régénérer.';
       } finally {
         btn.disabled = false;
@@ -805,8 +1010,54 @@ Utilise OBLIGATOIREMENT cette structure exacte avec ces 6 balises :
       }
     }
 
-    function buildLocalStudioLyrics(title, theme, style, mood, idea) {
+    function buildLocalStudioLyrics(title, theme, style, mood, lang, idea) {
       const hookLine = idea ? idea : `On vise le sommet, ${title} gravé dans la pierre`;
+      if (lang.toLowerCase().includes('darija')) {
+        return `[INTRO]
+(Yeah, Atlas Rap Studio — Maroc 2040)
+Ambiance ${mood.toLowerCase()}, prod ${style.toLowerCase()}...
+Sma3 mzyan, khoya.
+${hookLine}
+
+[COUPLET 1]
+L'lil ta7 3la l'mdina, rassi m'fixi 3la l'objectif
+Koulchi m'calculé, koul khatwa f'triq décisif
+B'dina men zéro, ma 3endna walou f'jib mais l'qalb kbir
+L'youm l'moteur kiy-dour, ghadi n'waslo l'kheir
+Ma kaynch rjou3 l'lour, l'passé bqa wra zjaj
+Koul nhar kanketbo s'tour jdad f'had l'voyage
+L'mawdou3 howa ${theme.toLowerCase()}, m'gravé f'dmagh
+Hta f'dlam l'khal, dima l'noure kiy-ban f'ssbah
+
+[REFRAIN]
+Hadi ${title}, taj fouq rassi w l'qalb hdid
+B'dina men walou mais 3emerna ma t'nina b3id
+${hookLine}
+Dima l'foq khoya, l'Atlas kiy-dwi b'sawt jdid
+
+[COUPLET 2]
+Jouj d'les appels l'équipe, koulchi wajed f'blasto
+Dazet l'3assifa w bqina waqfin f'l'moustawa
+L'hdra dyal nass f'l'khwa, hna kan-tradmouha b'l'khdma
+Niyya w rjoula, hadak howa rass l'mal w l'qima
+3la instru ${style.toLowerCase()}, koul rime kat-dreb b'l'qowa
+Men Marrakech l'Casa, s'ma3 s'da dyal l'khawa
+Rassi marfou3 l'foq, fidèle l'nass li kanou m3ana
+L'avenir dyalna hada, l'noure ban f'smana
+
+[REFRAIN]
+Hadi ${title}, taj fouq rassi w l'qalb hdid
+B'dina men walou mais 3emerna ma t'nina b3id
+${hookLine}
+Dima l'foq khoya, l'Atlas kiy-dwi b'sawt jdid
+
+[CONCLUSION]
+(Yeah, ${title}...)
+Atlas Rap Studio, l'lil yallah bda
+Kankhliw l'empreinte, Maroc 2040...
+(Fade out)`;
+      }
+
       return `[INTRO]
 (Yeah, Atlas Rap Studio)
 Ambiance ${mood.toLowerCase()}, prod ${style.toLowerCase()}...
@@ -877,21 +1128,72 @@ On fait le taf, on laisse l'empreinte...
       document.getElementById('musicStatus').textContent = '⬇️ Fichier chanson téléchargé !';
     }
 
+    /* CERTIFICAT D'HORODATAGE NUMÉRIQUE (SHA-256) */
+    async function generateCopyrightCertificate() {
+      const lyrics = lyricsEditor.value.trim();
+      if (!lyrics) {
+        aiStatus.textContent = '⚠️ Écris ou génère des paroles avant de créer un certificat d\'auteur.';
+        return;
+      }
+      const title = document.getElementById('songTitle').value.trim() || 'Sans titre';
+      const dateStr = new Date().toLocaleString('fr-FR');
+      const data = new TextEncoder().encode(`${title}|${dateStr}|${lyrics}`);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+
+      const cert = `====================================================================
+        CERTIFICAT D'HORODATAGE NUMÉRIQUE — ATLAS 2040
+        ATLAS RAP STUDIO • PROTECTION DES CRÉATIONS ARTISTIQUES
+====================================================================
+
+Titre de l'œuvre   : ${title}
+Style musical      : ${document.getElementById('songStyle').value}
+Langue             : ${document.getElementById('songLang').value}
+Date d'horodatage  : ${dateStr}
+Empreinte SHA-256  : ${hashHex}
+
+--------------------------------------------------------------------
+TEXTE DÉPOSÉ :
+--------------------------------------------------------------------
+${lyrics}
+
+====================================================================
+Attestation générée sur ATLAS RAP STUDIO (amirboutadghart.github.io/atlas-2040).
+====================================================================`;
+
+      const blob = new Blob([cert], { type: 'text/plain;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `certificat-auteur-${title.toLowerCase().replace(/\s+/g, '-')}.txt`;
+      link.click();
+      aiStatus.textContent = `📜 Certificat d'auteur téléchargé (Empreinte : ${hashHex.slice(0, 14)}...) !`;
+    }
+
     /* ============================================================
-       2. SYNTHÉTISEUR INSTRUMENTAL STUDIO (808 + PIANO + DRUMS)
+       2. SYNTHÉTISEUR INSTRUMENTAL STUDIO (808 + PADS + MUTE)
     ============================================================ */
     let audioCtx = null;
     let beatInterval = null;
     let step = 0;
 
+    const trackState = { '808': true, snare: true, hat: true, chord: true };
+
+    function toggleTrack(track) {
+      trackState[track] = !trackState[track];
+      const btn = document.getElementById(`trk-${track}`);
+      btn.classList.toggle('muted', !trackState[track]);
+      btn.textContent = `${trackState[track] ? '🔊' : '🔇'} ${btn.textContent.slice(2)}`;
+    }
+
     document.getElementById('beatStyle').addEventListener('change', (e) => {
-      const bpmMap = { trap: 140, drill: 144, boombap: 92, melodic: 122 };
+      const bpmMap = { trap: 140, atlas: 136, drill: 144, boombap: 92, melodic: 122 };
       document.getElementById('beatTempo').value = bpmMap[e.target.value] || 130;
       if (beatInterval) { stopBeat(); startBeat(); }
     });
 
     function playStudioSound(type, freq = 55) {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
       const now = audioCtx.currentTime;
 
       if (type === '808') {
@@ -945,32 +1247,56 @@ On fait le taf, on laisse l'empreinte...
       }
     }
 
+    function triggerPad(idx) {
+      const el = document.querySelector(`.drum-pad[data-pad="${idx}"]`);
+      if (el) {
+        el.classList.add('hit');
+        setTimeout(() => el.classList.remove('hit'), 110);
+      }
+      const actions = [
+        () => playStudioSound('808', 43.65),
+        () => playStudioSound('808', 65.41),
+        () => playStudioSound('snare'),
+        () => playStudioSound('hat'),
+        () => playStudioSound('chord', 261.63),
+        () => playStudioSound('chord', 220),
+        () => playStudioSound('chord', 174.61),
+        () => playStudioSound('chord', 233.08)
+      ];
+      if (actions[idx]) actions[idx]();
+    }
+
     function startBeat() {
       const bpm = parseInt(document.getElementById('beatTempo').value, 10) || 140;
       const style = document.getElementById('beatStyle').value;
       const stepTime = (60 / bpm / 2) * 1000;
       step = 0;
-      const bassNotes = [55, 55, 43.65, 49];
+      const bassNotes = style === 'atlas' ? [55, 58.27, 69.30, 55] : [55, 55, 43.65, 49];
 
       beatInterval = setInterval(() => {
         const s = step % 8;
         const bar = Math.floor(step / 8) % 4;
-        playStudioSound('hat');
+        if (trackState.hat) playStudioSound('hat');
 
-        if (s === 0) playStudioSound('chord', bassNotes[bar] * 4);
+        if (trackState.chord && (s === 0 || (style === 'atlas' && s === 4))) {
+          playStudioSound('chord', bassNotes[bar] * 4);
+        }
 
         if (style === 'drill') {
-          if (s === 0 || s === 3 || s === 6) playStudioSound('808', bassNotes[bar]);
-          if (s === 4 || s === 7) playStudioSound('snare');
+          if (trackState['808'] && (s === 0 || s === 3 || s === 6)) playStudioSound('808', bassNotes[bar]);
+          if (trackState.snare && (s === 4 || s === 7)) playStudioSound('snare');
+        } else if (style === 'boombap') {
+          if (trackState['808'] && (s === 0 || s === 4 || s === 5)) playStudioSound('808', bassNotes[bar]);
+          if (trackState.snare && (s === 2 || s === 6)) playStudioSound('snare');
         } else {
-          if (s === 0 || s === 3 || s === 5) playStudioSound('808', bassNotes[bar]);
-          if (s === 2 || s === 6) playStudioSound('snare');
+          if (trackState['808'] && (s === 0 || s === 3 || s === 5)) playStudioSound('808', bassNotes[bar]);
+          if (trackState.snare && (s === 2 || s === 6)) playStudioSound('snare');
         }
         step++;
       }, stepTime);
 
       document.getElementById('toggleBeatBtn').textContent = '⏹️ Arrêter l\'instrumentale';
-      document.getElementById('musicStatus').textContent = `🎹 Prod ${style.toUpperCase()} active à ${bpm} BPM.`;
+      document.getElementById('musicStatus').textContent = `🎹 Prod ${style.toUpperCase()} active à ${bpm} BPM (touches 1-8 actives).`;
     }
 
     function stopBeat() {
@@ -999,12 +1325,59 @@ On fait le taf, on laisse l'empreinte...
       utter.pitch = vType === 'grave' ? 0.72 : vType === 'feminine' ? 1.25 : 0.95;
       utter.rate = vType === 'energique' ? 1.15 : 1.02;
       window.speechSynthesis.speak(utter);
-      document.getElementById('musicStatus').textContent = '🎙️ Session studio : Voix + Instrumentale en cours...';
+      document.getElementById('musicStatus').textContent = '🗣️ Session studio : Lecture IA + Instrumentale en cours...';
     }
 
     function stopSpeech() {
       window.speechSynthesis.cancel();
       document.getElementById('musicStatus').textContent = 'Voix arrêtée.';
+    }
+
+    /* CABINE VOCALE MICRO EN DIRECT (MEDIARECORDER) */
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let isRecording = false;
+
+    async function toggleMicRecording() {
+      const btn = document.getElementById('recordMicBtn');
+      const audioEl = document.getElementById('recordedAudioPlayer');
+      const dlLink = document.getElementById('downloadAudioLink');
+
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data.size > 0) recordedChunks.push(e.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+            const url = URL.createObjectURL(blob);
+            audioEl.src = url;
+            audioEl.style.display = 'inline-block';
+            dlLink.href = url;
+            dlLink.style.display = 'inline-flex';
+            stream.getTracks().forEach(t => t.stop());
+            document.getElementById('musicStatus').textContent = '✅ Prise vocale enregistrée ! Réécoute-la ou télécharge ton fichier audio.';
+          };
+
+          mediaRecorder.start();
+          isRecording = true;
+          btn.textContent = '⏹️ Arrêter l\'enregistrement';
+          btn.classList.add('recording');
+          document.getElementById('musicStatus').textContent = '🔴 Micro ouvert : rappe ou chante maintenant !';
+        } catch (err) {
+          document.getElementById('musicStatus').textContent = '⚠️ Autorise l\'accès au micro dans ton navigateur pour enregistrer.';
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        btn.textContent = '🎙️ Enregistrer ma voix au micro';
+        btn.classList.remove('recording');
+      }
     }
 
     /* ============================================================
@@ -1048,296 +1421,4 @@ On fait le taf, on laisse l'empreinte...
       {"section": "REFRAIN", "text": "Billets violets dans la poche, on fait monter le niveau"},
       {"section": "REFRAIN", "text": "C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)"},
       {"section": "REFRAIN", "text": "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)"},
-      {"section": "OUTRO", "text": "(Han, han, han)"},
-      {"section": "OUTRO", "text": "Ouais, la rue ne dort jamais (Grrr, paw)"},
-      {"section": "OUTRO", "text": "On fait le taf, on disparaît..."},
-      {"section": "OUTRO", "text": "(Fade out)"}
-    ];
-
-    let currentKaraokeData = JSON.parse(JSON.stringify(defaultSongData));
-    let customTimes = [];
-    let tapSyncActive = false;
-    let tapCursor = 0;
-
-    const player = document.getElementById('player');
-    const karaokeBox = document.getElementById('karaokeLyrics');
-    const playerStatus = document.getElementById('playerStatus');
-    let renderedLines = [];
-    let activeLine = -1;
-
-    function buildKaraokeDOM() {
-      karaokeBox.innerHTML = '';
-      renderedLines = [];
-      activeLine = -1;
-
-      currentKaraokeData.forEach((item, i) => {
-        if (i === 0 || item.section !== currentKaraokeData[i - 1].section) {
-          const label = document.createElement('div');
-          label.className = 'k-section';
-          label.textContent = '[ ' + item.section + ' ]';
-          karaokeBox.appendChild(label);
-        }
-        const el = document.createElement('div');
-        el.className = 'k-line';
-        el.title = 'Cliquer pour aller à cette ligne';
-        el.addEventListener('click', () => {
-          player.currentTime = getLineStartTime(i);
-          if (player.paused) player.play().catch(() => {});
-        });
-
-        item.text.split(/(\s+)/).forEach(part => {
-          if (/^\s+$/.test(part)) el.appendChild(document.createTextNode(part));
-          else {
-            const span = document.createElement('span');
-            span.className = 'word';
-            span.textContent = part;
-            el.appendChild(span);
-          }
-        });
-        karaokeBox.appendChild(el);
-        renderedLines.push(el);
-      });
-    }
-
-    function getTotalDuration() {
-      return (player.duration && !isNaN(player.duration) && player.duration > 0) ? player.duration : 108.24;
-    }
-
-    function getLineStartTime(index) {
-      if (customTimes.length === currentKaraokeData.length && typeof customTimes[index] === 'number') {
-        return customTimes[index];
-      }
-      return (index / currentKaraokeData.length) * getTotalDuration();
-    }
-
-    function getLineEndTime(index) {
-      if (customTimes.length === currentKaraokeData.length) {
-        return (index + 1 < customTimes.length) ? customTimes[index + 1] : getTotalDuration();
-      }
-      return ((index + 1) / currentKaraokeData.length) * getTotalDuration();
-    }
-
-    function syncKaraoke() {
-      const t = player.currentTime;
-      if (!player.paused) pulseVisualizer(1);
-      let idx = 0;
-
-      if (customTimes.length === currentKaraokeData.length) {
-        for (let i = 0; i < customTimes.length; i++) {
-          if (t >= customTimes[i]) idx = i;
-          else break;
-        }
-      } else {
-        idx = Math.min(currentKaraokeData.length - 1, Math.floor((t / getTotalDuration()) * currentKaraokeData.length));
-      }
-
-      if (idx !== activeLine) {
-        renderedLines.forEach((el, i) => el.classList.toggle('active', i === idx));
-        activeLine = idx;
-        if (renderedLines[idx]) {
-          const boxRect = karaokeBox.getBoundingClientRect();
-          const lineRect = renderedLines[idx].getBoundingClientRect();
-          karaokeBox.scrollTop += (lineRect.top - boxRect.top) - (karaokeBox.clientHeight / 2) + (renderedLines[idx].clientHeight / 2);
-        }
-      }
-
-      if (idx < 0 || !renderedLines[idx]) return;
-
-      const start = getLineStartTime(idx);
-      const end = Math.max(start + 0.2, getLineEndTime(idx));
-      const p = Math.max(0, Math.min(0.999, (t - start) / (end - start)));
-
-      const words = [...renderedLines[idx].querySelectorAll('.word')];
-      const currentWord = Math.min(words.length - 1, Math.floor(p * words.length));
-
-      words.forEach((w, i) => {
-        w.classList.toggle('done', i < currentWord);
-        w.classList.toggle('current', i === currentWord);
-      });
-    }
-
-    player.addEventListener('timeupdate', syncKaraoke);
-    player.addEventListener('pause', () => bars.forEach(b => b.style.height = '8px'));
-
-    function toggleTapSync() {
-      tapSyncActive = !tapSyncActive;
-      const btn = document.getElementById('tapSyncBtn');
-      const nextBtn = document.getElementById('tapNextBtn');
-
-      if (tapSyncActive) {
-        tapCursor = 0;
-        customTimes = new Array(currentKaraokeData.length).fill(0);
-        btn.classList.add('active');
-        btn.textContent = '⏹️ Terminer le calage';
-        nextBtn.style.display = 'inline-flex';
-        player.currentTime = 0;
-        player.play().catch(() => {});
-        playerStatus.textContent = '🎯 Mode Tap-Sync actif : appuie sur ESPACE au début de chaque phrase !';
-      } else {
-        btn.classList.remove('active');
-        btn.textContent = '🎯 Caler les paroles (Tap-Sync)';
-        nextBtn.style.display = 'none';
-        playerStatus.textContent = '✅ Calage terminé ! Clique sur « Sauvegarder la synchro » pour le garder.';
-      }
-    }
-
-    function recordTapTimestamp() {
-      if (!tapSyncActive) return;
-      if (tapCursor < currentKaraokeData.length) {
-        customTimes[tapCursor] = Number(player.currentTime.toFixed(2));
-        renderedLines.forEach((el, i) => el.classList.toggle('active', i === tapCursor));
-        playerStatus.textContent = `🎯 Ligne ${tapCursor + 1}/${currentKaraokeData.length} calée à ${customTimes[tapCursor]}s`;
-        tapCursor++;
-        if (tapCursor >= currentKaraokeData.length) toggleTapSync();
-      }
-    }
-
-    window.addEventListener('keydown', (e) => {
-      if (tapSyncActive && e.code === 'Space') {
-        e.preventDefault();
-        recordTapTimestamp();
-      }
-    });
-
-    function saveCustomTimings() {
-      if (customTimes.length !== currentKaraokeData.length) {
-        playerStatus.textContent = '⚠️ Active d\'abord le calage Tap-Sync pour enregistrer un timing personnalisé.';
-        return;
-      }
-      localStorage.setItem('atlas_karaoke_timings', JSON.stringify(customTimes));
-      playerStatus.textContent = '💾 Synchronisation exacte sauvegardée !';
-    }
-
-    function loadSavedTimings() {
-      const saved = localStorage.getItem('atlas_karaoke_timings');
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length === currentKaraokeData.length) customTimes = parsed;
-        } catch (e) {}
-      }
-    }
-
-    function clearCustomTimings() {
-      customTimes = [];
-      localStorage.removeItem('atlas_karaoke_timings');
-      playerStatus.textContent = '🔄 Synchronisation automatique restaurée.';
-    }
-
-    function sendEditorLyricsToKaraoke() {
-      const raw = lyricsEditor.value.trim();
-      if (!raw) {
-        aiStatus.textContent = '⚠️ Génère ou écris d\'abord des paroles dans l\'éditeur.';
-        return;
-      }
-      const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
-      const parsed = [];
-      let currentSec = 'COUPLET';
-
-      lines.forEach(line => {
-        if (/^\[.*\]$/.test(line)) currentSec = line.replace(/[\[\]]/g, '').toUpperCase();
-        else parsed.push({ section: currentSec, text: line });
-      });
-
-      if (parsed.length === 0) return;
-      currentKaraokeData = parsed;
-      customTimes = [];
-      document.getElementById('karaokeTitle').textContent = '🎤 Studio Karaoké Rap Synchronisé — ' + (document.getElementById('songTitle').value.trim() || 'Création IA');
-      buildKaraokeDOM();
-      document.getElementById('studio-karaoke').scrollIntoView({ behavior: 'smooth' });
-      playerStatus.textContent = '🎤 Tes paroles IA sont chargées dans le Karaoké ! Lance rhythm.mp3 pour chanter.';
-    }
-
-    function resetDefaultKaraoke() {
-      currentKaraokeData = JSON.parse(JSON.stringify(defaultSongData));
-      loadSavedTimings();
-      document.getElementById('karaokeTitle').textContent = '🎤 Studio Karaoké Rap Synchronisé — Un cœur de pierre (V1)';
-      buildKaraokeDOM();
-      playerStatus.textContent = '↺ Paroles originales de « Un cœur de pierre (V1) » restaurées.';
-    }
-
-    document.querySelectorAll('.mode').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const playing = !player.paused;
-        const savedTime = player.currentTime;
-        document.querySelectorAll('.mode').forEach(b => b.classList.toggle('active', b === btn));
-        player.src = btn.dataset.src;
-        player.load();
-        player.currentTime = savedTime;
-        playerStatus.textContent = 'Piste chargée : ' + btn.dataset.src;
-        if (playing) player.play().catch(() => {});
-      });
-    });
-
-    player.addEventListener('error', () => {
-      playerStatus.textContent = '⚠️ Fichier audio introuvable : vérifie que rhythm.mp3, full.mp3 et vocals.mp3 sont dans le même dossier que index.html.';
-    });
-
-    /* ============================================================
-       4. ESPACE MES PROJETS
-    ============================================================ */
-    function saveProject() {
-      const lyrics = lyricsEditor.value.trim();
-      if (!lyrics) {
-        aiStatus.textContent = '⚠️ Rien à sauvegarder : génère ou écris des paroles d\'abord.';
-        return;
-      }
-      const projects = JSON.parse(localStorage.getItem('atlas_projects') || '[]');
-      const project = {
-        id: Date.now(),
-        title: document.getElementById('songTitle').value.trim() || 'Projet sans titre',
-        style: document.getElementById('songStyle').value,
-        mood: document.getElementById('songMood').value,
-        date: new Date().toLocaleDateString('fr-FR'),
-        lyrics
-      };
-      projects.unshift(project);
-      localStorage.setItem('atlas_projects', JSON.stringify(projects));
-      aiStatus.textContent = `💾 Projet « ${project.title} » sauvegardé !`;
-      renderProjects();
-    }
-
-    function renderProjects() {
-      const projects = JSON.parse(localStorage.getItem('atlas_projects') || '[]');
-      const list = document.getElementById('projectsList');
-      document.getElementById('projectCount').textContent = `${projects.length} projet(s)`;
-
-      if (projects.length === 0) {
-        list.innerHTML = '<p style="color: var(--text-muted);">Aucun projet enregistré pour le moment.</p>';
-        return;
-      }
-
-      list.innerHTML = projects.map(p => `
-        <div class="project-item">
-          <div>
-            <h4>${p.title}</h4>
-            <div class="project-meta">${p.style} • ${p.mood} • ${p.date}</div>
-          </div>
-          <div class="project-preview">${p.lyrics}</div>
-          <div class="btn-toolbar">
-            <button type="button" class="btn btn-outline" onclick="loadProject(${p.id})">Ouvrir</button>
-            <button type="button" class="btn btn-outline" onclick="deleteProject(${p.id})">Supprimer</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function loadProject(id) {
-      const projects = JSON.parse(localStorage.getItem('atlas_projects') || '[]');
-      const p = projects.find(item => item.id === id);
-      if (!p) return;
-      document.getElementById('songTitle').value = p.title;
-      lyricsEditor.value = p.lyrics;
-      document.getElementById('atlas-ia-music').scrollIntoView({ behavior: 'smooth' });
-      aiStatus.textContent = `📂 Projet « ${p.title} » chargé dans le studio.`;
-    }
-
-    function deleteProject(id) {
-      let projects = JSON.parse(localStorage.getItem('atlas_projects') || '[]');
-      projects = projects.filter(item => item.id !== id);
-      localStorage.setItem('atlas_projects', JSON.stringify(projects));
-      renderProjects();
-    }
-  </script>
-</body>
-</html>
+      {"section": "
