@@ -486,6 +486,7 @@
       gap: 10px;
       flex-wrap: wrap;
       margin: 14px 0;
+      align-items: center;
     }
 
     .mode {
@@ -836,13 +837,17 @@
       </div>
 
       <p style="color: var(--text-muted); font-size: 0.9rem;">
-        Choisis une version audio ci-dessous. Clique sur n'importe quelle ligne pour sauter à ce passage, ou utilise le <strong>Calage Tap-Sync</strong> pour synchroniser chaque phrase :
+        Choisis une version audio ci-dessous (ou importe un MP3 local). Clique sur n'importe quelle ligne pour sauter à ce passage, ou utilise le <strong>Calage Tap-Sync</strong> :
       </p>
 
       <div class="modes" role="group" aria-label="Sélection de la piste audio">
         <button type="button" class="mode active" data-src="rhythm.mp3">Karaoké — Rythme seul (rhythm)</button>
         <button type="button" class="mode" data-src="full.mp3">Voix + Rythme (full)</button>
         <button type="button" class="mode" data-src="vocals.mp3">Voix seule (vocals)</button>
+        <label class="btn btn-outline" style="margin:0; cursor:pointer;">
+          📂 Importer un MP3 local
+          <input type="file" id="localAudioInput" accept="audio/*" style="display:none;">
+        </label>
       </div>
 
       <audio id="player" controls preload="metadata" src="rhythm.mp3" aria-label="Lecteur audio karaoké ATLAS RAP STUDIO"></audio>
@@ -901,7 +906,7 @@
   </main>
 
   <footer>
-    ATLAS RAP STUDIO (ATLAS 2040) © 2026 — Créé par Amir Boutadghart • École Elaraki • MITEX AFRICA
+    ATLAS RAP STUDIO (ATLAS 2040) © 2026 — Création Musicale Rap, Intelligence Artificielle, Beatmaking &amp; Karaoké
   </footer>
 
   <script>
@@ -1421,4 +1426,330 @@ Attestation générée sur ATLAS RAP STUDIO (amirboutadghart.github.io/atlas-204
       {"section": "REFRAIN", "text": "Billets violets dans la poche, on fait monter le niveau"},
       {"section": "REFRAIN", "text": "C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)"},
       {"section": "REFRAIN", "text": "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)"},
-      {"section": "
+      {"section": "OUTRO", "text": "(Han, han, han)"},
+      {"section": "OUTRO", "text": "Ouais, la rue ne dort jamais (Grrr, paw)"},
+      {"section": "OUTRO", "text": "On fait le taf, on disparaît..."},
+      {"section": "OUTRO", "text": "(Fade out)"}
+    ];
+
+    let currentKaraokeData = JSON.parse(JSON.stringify(defaultSongData));
+    let customTimes = [];
+    let tapSyncActive = false;
+    let tapCursor = 0;
+
+    const player = document.getElementById('player');
+    const karaokeBox = document.getElementById('karaokeLyrics');
+    const playerStatus = document.getElementById('playerStatus');
+    let renderedLines = [];
+    let activeLine = -1;
+
+    function buildKaraokeDOM() {
+      karaokeBox.innerHTML = '';
+      renderedLines = [];
+      activeLine = -1;
+
+      currentKaraokeData.forEach((item, i) => {
+        if (i === 0 || item.section !== currentKaraokeData[i - 1].section) {
+          const label = document.createElement('div');
+          label.className = 'k-section';
+          label.textContent = '[ ' + item.section + ' ]';
+          karaokeBox.appendChild(label);
+        }
+        const el = document.createElement('div');
+        el.className = 'k-line';
+        el.title = 'Cliquer pour aller à cette ligne';
+        el.addEventListener('click', () => {
+          player.currentTime = getLineStartTime(i);
+          if (player.paused) player.play().catch(() => {});
+        });
+
+        item.text.split(/(\s+)/).forEach(part => {
+          if (/^\s+$/.test(part)) el.appendChild(document.createTextNode(part));
+          else {
+            const span = document.createElement('span');
+            span.className = 'word';
+            span.textContent = part;
+            el.appendChild(span);
+          }
+        });
+        karaokeBox.appendChild(el);
+        renderedLines.push(el);
+      });
+    }
+
+    function getTotalDuration() {
+      return (player.duration && !isNaN(player.duration) && player.duration > 0) ? player.duration : 108.24;
+    }
+
+    function getLineStartTime(index) {
+      if (customTimes.length === currentKaraokeData.length && typeof customTimes[index] === 'number') {
+        return customTimes[index];
+      }
+      return (index / currentKaraokeData.length) * getTotalDuration();
+    }
+
+    function getLineEndTime(index) {
+      if (customTimes.length === currentKaraokeData.length) {
+        return (index + 1 < customTimes.length) ? customTimes[index + 1] : getTotalDuration();
+      }
+      return ((index + 1) / currentKaraokeData.length) * getTotalDuration();
+    }
+
+    function syncKaraoke() {
+      const t = player.currentTime;
+      if (!player.paused) pulseVisualizer(1);
+      let idx = 0;
+
+      if (customTimes.length === currentKaraokeData.length) {
+        for (let i = 0; i < customTimes.length; i++) {
+          if (t >= customTimes[i]) idx = i;
+          else break;
+        }
+      } else {
+        idx = Math.min(currentKaraokeData.length - 1, Math.floor((t / getTotalDuration()) * currentKaraokeData.length));
+      }
+
+      if (idx !== activeLine) {
+        renderedLines.forEach((el, i) => el.classList.toggle('active', i === idx));
+        activeLine = idx;
+        if (renderedLines[idx]) {
+          const boxRect = karaokeBox.getBoundingClientRect();
+          const lineRect = renderedLines[idx].getBoundingClientRect();
+          karaokeBox.scrollTop += (lineRect.top - boxRect.top) - (karaokeBox.clientHeight / 2) + (renderedLines[idx].clientHeight / 2);
+        }
+      }
+
+      if (idx < 0 || !renderedLines[idx]) return;
+
+      const start = getLineStartTime(idx);
+      const end = Math.max(start + 0.2, getLineEndTime(idx));
+      const p = Math.max(0, Math.min(0.999, (t - start) / (end - start)));
+
+      const words = [...renderedLines[idx].querySelectorAll('.word')];
+      const currentWord = Math.min(words.length - 1, Math.floor(p * words.length));
+
+      words.forEach((w, i) => {
+        w.classList.toggle('done', i < currentWord);
+        w.classList.toggle('current', i === currentWord);
+      });
+    }
+
+    player.addEventListener('timeupdate', syncKaraoke);
+    player.addEventListener('pause', () => bars.forEach(b => b.style.height = '8px'));
+
+    function toggleTapSync() {
+      tapSyncActive = !tapSyncActive;
+      const btn = document.getElementById('tapSyncBtn');
+      const nextBtn = document.getElementById('tapNextBtn');
+
+      if (tapSyncActive) {
+        tapCursor = 0;
+        customTimes = new Array(currentKaraokeData.length).fill(0);
+        btn.classList.add('active');
+        btn.textContent = '⏹️ Terminer le calage';
+        nextBtn.style.display = 'inline-flex';
+        player.currentTime = 0;
+        player.play().catch(() => {});
+        playerStatus.textContent = '🎯 Mode Tap-Sync actif : appuie sur ESPACE au début de chaque phrase !';
+      } else {
+        btn.classList.remove('active');
+        btn.textContent = '🎯 Caler les paroles (Tap-Sync)';
+        nextBtn.style.display = 'none';
+        playerStatus.textContent = '✅ Calage terminé ! Clique sur « Sauvegarder la synchro » pour le garder.';
+      }
+    }
+
+    function recordTapTimestamp() {
+      if (!tapSyncActive) return;
+      if (tapCursor < currentKaraokeData.length) {
+        customTimes[tapCursor] = Number(player.currentTime.toFixed(2));
+        renderedLines.forEach((el, i) => el.classList.toggle('active', i === tapCursor));
+        playerStatus.textContent = `🎯 Ligne ${tapCursor + 1}/${currentKaraokeData.length} calée à ${customTimes[tapCursor]}s`;
+        tapCursor++;
+        if (tapCursor >= currentKaraokeData.length) toggleTapSync();
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (tapSyncActive && e.code === 'Space') {
+        e.preventDefault();
+        recordTapTimestamp();
+      }
+      if (e.key >= '1' && e.key <= '8') {
+        triggerPad(parseInt(e.key, 10) - 1);
+      }
+    });
+
+    function saveCustomTimings() {
+      if (customTimes.length !== currentKaraokeData.length) {
+        playerStatus.textContent = '⚠️ Active d\'abord le calage Tap-Sync pour enregistrer un timing personnalisé.';
+        return;
+      }
+      localStorage.setItem('atlas_karaoke_timings', JSON.stringify(customTimes));
+      playerStatus.textContent = '💾 Synchronisation exacte sauvegardée !';
+    }
+
+    function loadSavedTimings() {
+      const saved = localStorage.getItem('atlas_karaoke_timings');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === currentKaraokeData.length) customTimes = parsed;
+        } catch (e) {}
+      }
+    }
+
+    function clearCustomTimings() {
+      customTimes = [];
+      localStorage.removeItem('atlas_karaoke_timings');
+      playerStatus.textContent = '🔄 Synchronisation automatique restaurée.';
+    }
+
+    function sendEditorLyricsToKaraoke() {
+      const raw = lyricsEditor.value.trim();
+      if (!raw) {
+        aiStatus.textContent = '⚠️ Génère ou écris d\'abord des paroles dans l\'éditeur.';
+        return;
+      }
+      const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      let currentSec = 'COUPLET';
+
+      lines.forEach(line => {
+        if (/^\[.*\]$/.test(line)) currentSec = line.replace(/[\[\]]/g, '').toUpperCase();
+        else parsed.push({ section: currentSec, text: line });
+      });
+
+      if (parsed.length === 0) return;
+      currentKaraokeData = parsed;
+      customTimes = [];
+      document.getElementById('karaokeTitle').textContent = '🎤 Studio Karaoké Rap Synchronisé — ' + (document.getElementById('songTitle').value.trim() || 'Création IA');
+      buildKaraokeDOM();
+      document.getElementById('studio-karaoke').scrollIntoView({ behavior: 'smooth' });
+      playerStatus.textContent = '🎤 Tes paroles IA sont chargées dans le Karaoké ! Lance rhythm.mp3 pour chanter.';
+    }
+
+    function resetDefaultKaraoke() {
+      currentKaraokeData = JSON.parse(JSON.stringify(defaultSongData));
+      loadSavedTimings();
+      document.getElementById('karaokeTitle').textContent = '🎤 Studio Karaoké Rap Synchronisé — Un cœur de pierre (V1)';
+      buildKaraokeDOM();
+      playerStatus.textContent = '↺ Paroles originales de « Un cœur de pierre (V1) » restaurées.';
+    }
+
+    /* SÉLECTION DE PISTE AUDIO (CORRIGÉE) */
+    document.querySelectorAll('.mode').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const playing = !player.paused;
+        const savedTime = player.currentTime || 0;
+        const newSrc = btn.dataset.src;
+
+        document.querySelectorAll('.mode').forEach(b => b.classList.toggle('active', b === btn));
+        playerStatus.textContent = '⏳ Chargement de ' + newSrc + '...';
+
+        player.src = newSrc;
+        player.load();
+
+        player.addEventListener('loadedmetadata', function onLoaded() {
+          player.removeEventListener('loadedmetadata', onLoaded);
+          if (savedTime > 0 && savedTime < player.duration) {
+            player.currentTime = savedTime;
+          }
+          playerStatus.textContent = '✅ Piste active : ' + newSrc;
+          if (playing) {
+            player.play().catch(() => {
+              playerStatus.textContent = '✅ Piste chargée : ' + newSrc + ' — Appuie sur Lecture (▶️).';
+            });
+          }
+        });
+      });
+    });
+
+    /* IMPORT DE FICHIER AUDIO LOCAL */
+    document.getElementById('localAudioInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.querySelectorAll('.mode').forEach(b => b.classList.remove('active'));
+      player.src = URL.createObjectURL(file);
+      player.load();
+      player.play().catch(() => {});
+      playerStatus.textContent = '📂 Audio local chargé : ' + file.name;
+    });
+
+    player.addEventListener('error', () => {
+      const activeBtn = document.querySelector('.mode.active');
+      const fileName = activeBtn ? activeBtn.dataset.src : 'audio';
+      playerStatus.textContent = `❌ Fichier introuvable : "${fileName}" n'est pas encore sur ton GitHub (vérifie le nom exact en minuscules ou utilise "Importer un MP3 local").`;
+    });
+
+    /* ============================================================
+       4. ESPACE MES PROJETS
+    ============================================================ */
+    function saveProject() {
+      const lyrics = lyricsEditor.value.trim();
+      if (!lyrics) {
+        aiStatus.textContent = '⚠️ Rien à sauvegarder : génère ou écris des paroles d\'abord.';
+        return;
+      }
+      const projects = JSON.parse(localStorage.getItem('atlas_projects') || '[]');
+      const project = {
+        id: Date.now(),
+        title: document.getElementById('songTitle').value.trim() || 'Projet sans titre',
+        style: document.getElementById('songStyle').value,
+        mood: document.getElementById('songMood').value,
+        date: new Date().toLocaleDateString('fr-FR'),
+        lyrics
+      };
+      projects.unshift(project);
+      localStorage.setItem('atlas_projects', JSON.stringify(projects));
+      aiStatus.textContent = `💾 Projet « ${project.title} » sauvegardé !`;
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const projects = JSON.parse(localStorage.getItem('atlas_projects') || '[]');
+      const list = document.getElementById('projectsList');
+      document.getElementById('projectCount').textContent = `${projects.length} projet(s)`;
+
+      if (projects.length === 0) {
+        list.innerHTML = '<p style="color: var(--text-muted);">Aucun projet enregistré pour le moment.</p>';
+        return;
+      }
+
+      list.innerHTML = projects.map(p => `
+        <div class="project-item">
+          <div>
+            <h4>${p.title}</h4>
+            <div class="project-meta">${p.style} • ${p.mood} • ${p.date}</div>
+          </div>
+          <div class="project-preview">${p.lyrics}</div>
+          <div class="btn-toolbar">
+            <button type="button" class="btn btn-outline" onclick="loadProject(${p.id})">Ouvrir</button>
+            <button type="button" class="btn btn-outline" onclick="deleteProject(${p.id})">Supprimer</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadProject(id) {
+      const projects = JSON.parse(localStorage.getItem('atlas_projects') || '[]');
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('songTitle').value = p.title;
+      if (p.style) document.getElementById('songStyle').value = p.style;
+      if (p.mood) document.getElementById('songMood').value = p.mood;
+      lyricsEditor.value = p.lyrics;
+      document.getElementById('atlas-ia-music').scrollIntoView({ behavior: 'smooth' });
+      aiStatus.textContent = `📂 Projet « ${p.title} » chargé dans le studio.`;
+    }
+
+    function deleteProject(id) {
+      let projects = JSON.parse(localStorage.getItem('atlas_projects') || '[]');
+      projects = projects.filter(item => item.id !== id);
+      localStorage.setItem('atlas_projects', JSON.stringify(projects));
+      renderProjects();
+    }
+  </script>
+</body>
+</html>
