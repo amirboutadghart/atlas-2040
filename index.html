@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ATLAS RAP STUDIO (ATLAS 2040) — Studio Rap, IA &amp; Karaoké</title>
+  <title>ATLAS RAP STUDIO (ATLAS 2040) — Studio Rap, Paroles IA, Beatmaker &amp; Karaoké</title>
+  <meta name="description" content="ATLAS RAP STUDIO (ATLAS 2040) : studio de création musicale rap en ligne gratuit, paroles IA, beatmaker 808, micro et karaoké synchronisé.">
   <meta name="theme-color" content="#060606">
   <style>
     :root {
+      --bg-dark: #060606;
       --gold: #d4af37;
       --gold-light: #f6dc94;
       --gold-dark: #856818;
@@ -187,6 +189,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
     }
 
@@ -360,17 +363,20 @@
       <audio id="player" controls preload="metadata" src="roulette_full.mp3"></audio>
 
       <div class="sync-bar">
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn" id="tapSyncBtn" data-action="toggle-tapsync">🎯 Caler les paroles (Tap-Sync)</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn" data-action="sync-current-line" title="Recale la ligne active et les suivantes sur le temps actuel">📍 Caler cette ligne ici</button>
+          <button type="button" class="btn" data-action="nudge-sync" data-delta="-0.5">⏪ -0.5s</button>
+          <button type="button" class="btn" data-action="nudge-sync" data-delta="0.5">⏩ +0.5s</button>
+          <button type="button" class="btn" id="tapSyncBtn" data-action="toggle-tapsync">🎯 Tap-Sync complet</button>
           <button type="button" class="btn" id="tapNextBtn" data-action="tap-next" style="display:none; background: var(--gold); color:#000;">👇 Ligne suivante (Espace)</button>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn" data-action="save-sync">💾 Sauvegarder synchro</button>
-          <button type="button" class="btn" data-action="clear-sync">🔄 Synchro auto</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn" data-action="save-sync">💾 Sauvegarder</button>
+          <button type="button" class="btn" data-action="clear-sync">🔄 Synchro par défaut</button>
         </div>
       </div>
 
-      <div id="playerStatus" class="status">✅ Prêt : Roulette Russe — Voix + Rythme (roulette_full.mp3)</div>
+      <div id="playerStatus" class="status">✅ Synchro complète activée : intro 20s + pauses instrumentales + flow ligne par ligne</div>
       <div id="karaokeLyrics" class="karaoke-box"></div>
     </section>
 
@@ -549,99 +555,118 @@
         }
       }
 
+      /* Chaque ligne possède son chrono exact (t) + pauses instrumentales entre sections */
       var catalogSongs = {
         roulette: {
           title: "Roulette Russe (Nouvelle Musique)",
+          refDuration: 164,
+          introDelay: 20.0,
           files: { full: "roulette_full.mp3", rhythm: "roulette_rhythm.mp3", vocals: "roulette_vocals.mp3" },
           lyrics: [
-            { section: "INTRO", text: "Y a des enfants de bonne famille" },
-            { section: "INTRO", text: "Felix Pyat, rajoute A après Olivers" },
-            { section: "INTRO", text: "J'ai fumé la kush vanille" },
-            { section: "COUPLET 1", text: "La confiance est un luxe, la paranoïa fait partie du loyer" },
-            { section: "COUPLET 1", text: "Le sexe a brisé des foyers, déclenché des guerres et des roulettes russes" },
-            { section: "COUPLET 1", text: "On rape, c'est nos vies qu'on épluche, on craque, les vaillants font les putes" },
-            { section: "COUPLET 1", text: "J'ai vu l'ancien bourré à l'arrêt d'bus et j'pourrais pas finir comme ça, tu captes?" },
-            { section: "COUPLET 1", text: "Y a des enfants d'bonne famille qui font des choses que leur père n'imaginerait même pas" },
-            { section: "COUPLET 1", text: "J'ai fumé la kush vanille, j'tire une barre pour mes 'zins et les salopes qui m'aiment pas" },
-            { section: "COUPLET 1", text: "Mais crois pas qu'on est dans le même cas, tu baises qui tu peux, je baise qui je veux" },
-            { section: "COUPLET 1", text: "Appelle ton frère et tes dix neveux, \"j'ai mes couilles et mon fer\", comme a dit le vieux" },
-            { section: "PRÉ-REFRAIN", text: "Comprendra qui pourra, la France, on l'a baisé et l'rap on l'a vourra" },
-            { section: "PRÉ-REFRAIN", text: "Face à l'OPJ, il avouera parce qu'il sait qu'le milieu carcéral le tuera" },
-            { section: "PRÉ-REFRAIN", text: "Ils m'ont dit \"qui vivra verra\", donc j'leur ai pas laissé l'temps" },
-            { section: "PRÉ-REFRAIN", text: "Dis-leur de pas hausser l'ton" },
-            { section: "PRÉ-REFRAIN", text: "J'sais qu'il va pas oser, l'con" },
-            { section: "REFRAIN", text: "(Tu sors pas du lot) Tu t'es fondu dans la masse, parmis beaucoup de suceurs" },
-            { section: "REFRAIN", text: "(Une 'teille et au goulot) J'suis déchiré quand je la casse, j'me réveille à 18 heures" },
-            { section: "REFRAIN", text: "(Je lui fais un boulot) Y a les petits et les gros poissons, les vrais et la contrefaçon" },
-            { section: "REFRAIN", text: "J'ai des soucis, beaucoup de liquide et la tête sous l'eau" },
-            { section: "PONT", text: "Y a des prisons sans barreaux, des familles sans maison" },
-            { section: "PONT", text: "T'es comme une guerre de clans sans raison, un pion qui se comporte comme le patron du réseau" },
-            { section: "COUPLET 2", text: "La rue m'a donnée des frères, et la vie m'a montrée leurs limite" },
-            { section: "COUPLET 2", text: "J'ai vu, le bitume a tué nos pères, on fais pas comme ceux qui nous imitent" },
-            { section: "COUPLET 2", text: "J'ai dû, y a que les pitres qui négocient, y a pas de paroles après le S-A-N-G" },
-            { section: "COUPLET 2", text: "On laisse l'RS3 aux petits, c'est Ferrari ou Class S AMG" },
-            { section: "COUPLET 2", text: "Tu sais que ta petite me trouve BG, mais moi, j'y peut rien, je comprends pas" },
-            { section: "COUPLET 2", text: "Elle veut que son fils m'appelle \"papa\", elle veut le rapport non protégé" },
-            { section: "PRÉ-REFRAIN", text: "Comprendra qui pourra, la France, on l'a baisé et l'rap on l'a vourra" },
-            { section: "PRÉ-REFRAIN", text: "Face à l'OPJ, il avouera parce qu'il sait qu'le milieu carcéral le tuera" },
-            { section: "PRÉ-REFRAIN", text: "Ils m'ont dit \"qui vivra verra\", donc j'leur ai pas laissé l'temps" },
-            { section: "PRÉ-REFRAIN", text: "Dis-leur de pas hausser l'ton" },
-            { section: "PRÉ-REFRAIN", text: "J'sais qu'il va pas oser, l'con" },
-            { section: "REFRAIN", text: "(Tu sors pas du lot) Tu t'es fondu dans la masse, parmis beaucoup de suceurs" },
-            { section: "REFRAIN", text: "(Une 'teille et au goulot) J'suis déchiré quand je la casse, j'me réveille à 18 heures" },
-            { section: "REFRAIN", text: "(Je lui fais un boulot) Y a les petits et les gros poissons, les vrais et la contrefaçon" },
-            { section: "REFRAIN", text: "J'ai des soucis, beaucoup de liquide et la tête sous l'eau" },
-            { section: "OUTRO", text: "Tu t'es fondu dans la masse, parmis beaucoup de suceurs" },
-            { section: "OUTRO", text: "J'suis déchiré quand je la casse, j'me réveille à 18 heures" },
-            { section: "OUTRO", text: "Y a les petits et les gros poissons, les vrais et la contrefaçon" },
-            { section: "OUTRO", text: "J'ai des soucis, beaucoup de liquide et la tête sous l'eau" }
+            { section: "INTRO", t: 20.0, text: "Y a des enfants de bonne famille" },
+            { section: "INTRO", t: 22.5, text: "Felix Pyat, rajoute A après Olivers" },
+            { section: "INTRO", t: 25.2, text: "J'ai fumé la kush vanille" },
+
+            { section: "COUPLET 1", t: 29.0, text: "La confiance est un luxe, la paranoïa fait partie du loyer" },
+            { section: "COUPLET 1", t: 32.4, text: "Le sexe a brisé des foyers, déclenché des guerres et des roulettes russes" },
+            { section: "COUPLET 1", t: 35.9, text: "On rape, c'est nos vies qu'on épluche, on craque, les vaillants font les putes" },
+            { section: "COUPLET 1", t: 39.4, text: "J'ai vu l'ancien bourré à l'arrêt d'bus et j'pourrais pas finir comme ça, tu captes?" },
+            { section: "COUPLET 1", t: 42.9, text: "Y a des enfants d'bonne famille qui font des choses que leur père n'imaginerait même pas" },
+            { section: "COUPLET 1", t: 46.5, text: "J'ai fumé la kush vanille, j'tire une barre pour mes 'zins et les salopes qui m'aiment pas" },
+            { section: "COUPLET 1", t: 50.1, text: "Mais crois pas qu'on est dans le même cas, tu baises qui tu peux, je baise qui je veux" },
+            { section: "COUPLET 1", t: 53.6, text: "Appelle ton frère et tes dix neveux, \"j'ai mes couilles et mon fer\", comme a dit le vieux" },
+
+            { section: "PRÉ-REFRAIN", t: 57.5, text: "Comprendra qui pourra, la France, on l'a baisé et l'rap on l'a vourra" },
+            { section: "PRÉ-REFRAIN", t: 61.0, text: "Face à l'OPJ, il avouera parce qu'il sait qu'le milieu carcéral le tuera" },
+            { section: "PRÉ-REFRAIN", t: 64.5, text: "Ils m'ont dit \"qui vivra verra\", donc j'leur ai pas laissé l'temps" },
+            { section: "PRÉ-REFRAIN", t: 67.8, text: "Dis-leur de pas hausser l'ton" },
+            { section: "PRÉ-REFRAIN", t: 69.7, text: "J'sais qu'il va pas oser, l'con" },
+
+            { section: "REFRAIN", t: 72.0, text: "(Tu sors pas du lot) Tu t'es fondu dans la masse, parmis beaucoup de suceurs" },
+            { section: "REFRAIN", t: 75.6, text: "(Une 'teille et au goulot) J'suis déchiré quand je la casse, j'me réveille à 18 heures" },
+            { section: "REFRAIN", t: 79.2, text: "(Je lui fais un boulot) Y a les petits et les gros poissons, les vrais et la contrefaçon" },
+            { section: "REFRAIN", t: 82.8, text: "J'ai des soucis, beaucoup de liquide et la tête sous l'eau" },
+
+            { section: "PONT", t: 88.5, text: "Y a des prisons sans barreaux, des familles sans maison" },
+            { section: "PONT", t: 92.2, text: "T'es comme une guerre de clans sans raison, un pion qui se comporte comme le patron du réseau" },
+
+            { section: "COUPLET 2", t: 97.5, text: "La rue m'a donnée des frères, et la vie m'a montrée leurs limite" },
+            { section: "COUPLET 2", t: 101.0, text: "J'ai vu, le bitume a tué nos pères, on fais pas comme ceux qui nous imitent" },
+            { section: "COUPLET 2", t: 104.5, text: "J'ai dû, y a que les pitres qui négocient, y a pas de paroles après le S-A-N-G" },
+            { section: "COUPLET 2", t: 108.0, text: "On laisse l'RS3 aux petits, c'est Ferrari ou Class S AMG" },
+            { section: "COUPLET 2", t: 111.5, text: "Tu sais que ta petite me trouve BG, mais moi, j'y peut rien, je comprends pas" },
+            { section: "COUPLET 2", t: 115.0, text: "Elle veut que son fils m'appelle \"papa\", elle veut le rapport non protégé" },
+
+            { section: "PRÉ-REFRAIN", t: 119.0, text: "Comprendra qui pourra, la France, on l'a baisé et l'rap on l'a vourra" },
+            { section: "PRÉ-REFRAIN", t: 122.5, text: "Face à l'OPJ, il avouera parce qu'il sait qu'le milieu carcéral le tuera" },
+            { section: "PRÉ-REFRAIN", t: 126.0, text: "Ils m'ont dit \"qui vivra verra\", donc j'leur ai pas laissé l'temps" },
+            { section: "PRÉ-REFRAIN", t: 129.3, text: "Dis-leur de pas hausser l'ton" },
+            { section: "PRÉ-REFRAIN", t: 131.2, text: "J'sais qu'il va pas oser, l'con" },
+
+            { section: "REFRAIN", t: 133.5, text: "(Tu sors pas du lot) Tu t'es fondu dans la masse, parmis beaucoup de suceurs" },
+            { section: "REFRAIN", t: 137.1, text: "(Une 'teille et au goulot) J'suis déchiré quand je la casse, j'me réveille à 18 heures" },
+            { section: "REFRAIN", t: 140.7, text: "(Je lui fais un boulot) Y a les petits et les gros poissons, les vrais et la contrefaçon" },
+            { section: "REFRAIN", t: 144.3, text: "J'ai des soucis, beaucoup de liquide et la tête sous l'eau" },
+
+            { section: "OUTRO", t: 149.0, text: "Tu t'es fondu dans la masse, parmis beaucoup de suceurs" },
+            { section: "OUTRO", t: 152.6, text: "J'suis déchiré quand je la casse, j'me réveille à 18 heures" },
+            { section: "OUTRO", t: 156.2, text: "Y a les petits et les gros poissons, les vrais et la contrefaçon" },
+            { section: "OUTRO", t: 159.8, text: "J'ai des soucis, beaucoup de liquide et la tête sous l'eau" }
           ]
         },
         coeur: {
           title: "Un cœur de pierre (V1)",
+          refDuration: 145,
+          introDelay: 12.0,
           files: { full: "full.mp3", rhythm: "rhythm.mp3", vocals: "vocals.mp3" },
           lyrics: [
-            { section: "INTRO", text: "(Han, han, han)" },
-            { section: "INTRO", text: "(Grrr, paw)" },
-            { section: "INTRO", text: "Ouais, c’est la rue qui parle, la nuit tombe sur le bloc" },
-            { section: "INTRO", text: "(Ouh-ouh, ouh-ouh)" },
-            { section: "INTRO", text: "J'ai le cœur sous clé, le regard sur l'horloge" },
-            { section: "COUPLET 1", text: "On arrive en cagoule, le moteur fait du bruit dans l'allée (skrrt)" },
-            { section: "COUPLET 1", text: "J'ai compté les billets, j'ai pas compté les années (nan, nan)" },
-            { section: "COUPLET 1", text: "Le regard est froid comme l'hiver à Paname" },
-            { section: "COUPLET 1", text: "On encaisse les coups sans jamais verser une larme" },
-            { section: "COUPLET 1", text: "Pas de sentiments quand il faut faire le chiffre (paw)" },
-            { section: "COUPLET 1", text: "La vie c'est un film mais personne lit le script" },
-            { section: "COUPLET 1", text: "T'as voulu jouer avec le feu, t'as fini par te brûler" },
-            { section: "COUPLET 1", text: "Les vrais savent très bien qui n'a jamais reculé (grah, grah)" },
-            { section: "PRÉ-REFRAIN", text: "Elle veut la belle vie, les sacs et les hôtels" },
-            { section: "PRÉ-REFRAIN", text: "Mais elle sait pas c'qu'on fait quand s'éteint le soleil" },
-            { section: "PRÉ-REFRAIN", text: "J'ai des cicatrices que l'argent peut pas effacer" },
-            { section: "PRÉ-REFRAIN", text: "On regarde devant, on a tourné la page du passé" },
-            { section: "REFRAIN", text: "C’est la vie de rockstar mais le cœur est en pierre (en pierre)" },
-            { section: "REFRAIN", text: "On a grandi dans l'ombre, maintenant on veut la lumière (han, han)" },
-            { section: "REFRAIN", text: "J'ai mis les gaz à fond, j'regarde plus dans le rétro" },
-            { section: "REFRAIN", text: "Billets violets dans la poche, on fait monter le niveau" },
-            { section: "REFRAIN", text: "C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)" },
-            { section: "REFRAIN", text: "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)" },
-            { section: "COUPLET 2", text: "Deux-trois coups de fil et l'équipe est en place" },
-            { section: "COUPLET 2", text: "On a traversé l'orage sans laisser aucune trace (aucune trace)" },
-            { section: "COUPLET 2", text: "Rien n'est donné, tout s'arrache à la force des bras" },
-            { section: "COUPLET 2", text: "Si t'étais pas là hier, viens pas parler aujourd'hui, gars" },
-            { section: "COUPLET 2", text: "Grosse cylindrée, vitres teintées sur le périph'" },
-            { section: "COUPLET 2", text: "On vit à cent à l’heure, chaque seconde est décisive (grah)" },
-            { section: "COUPLET 2", text: "De Casa à Paris, même énergie, même mentale" },
-            { section: "COUPLET 2", text: "On vise le sommet, on veut la couronne royale" },
-            { section: "REFRAIN", text: "C’est la vie de rockstar mais le cœur est en pierre (en pierre)" },
-            { section: "REFRAIN", text: "On a grandi dans l'ombre, maintenant on veut la lumière (han, han)" },
-            { section: "REFRAIN", text: "J'ai mis les gaz à fond, j'regarde plus dans le rétro" },
-            { section: "REFRAIN", text: "Billets violets dans la poche, on fait monter le niveau" },
-            { section: "REFRAIN", text: "C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)" },
-            { section: "REFRAIN", text: "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)" },
-            { section: "OUTRO", text: "(Han, han, han)" },
-            { section: "OUTRO", text: "Ouais, la rue ne dort jamais (Grrr, paw)" },
-            { section: "OUTRO", text: "On fait le taf, on disparaît..." },
-            { section: "OUTRO", text: "(Fade out)" }
+            { section: "INTRO", t: 12.0, text: "(Han, han, han)" },
+            { section: "INTRO", t: 13.8, text: "(Grrr, paw)" },
+            { section: "INTRO", t: 15.6, text: "Ouais, c’est la rue qui parle, la nuit tombe sur le bloc" },
+            { section: "INTRO", t: 18.8, text: "(Ouh-ouh, ouh-ouh)" },
+            { section: "INTRO", t: 20.6, text: "J'ai le cœur sous clé, le regard sur l'horloge" },
+
+            { section: "COUPLET 1", t: 24.5, text: "On arrive en cagoule, le moteur fait du bruit dans l'allée (skrrt)" },
+            { section: "COUPLET 1", t: 27.8, text: "J'ai compté les billets, j'ai pas compté les années (nan, nan)" },
+            { section: "COUPLET 1", t: 31.1, text: "Le regard est froid comme l'hiver à Paname" },
+            { section: "COUPLET 1", t: 34.2, text: "On encaisse les coups sans jamais verser une larme" },
+            { section: "COUPLET 1", t: 37.3, text: "Pas de sentiments quand il faut faire le chiffre (paw)" },
+            { section: "COUPLET 1", t: 40.4, text: "La vie c'est un film mais personne lit le script" },
+            { section: "COUPLET 1", t: 43.5, text: "T'as voulu jouer avec le feu, t'as fini par te brûler" },
+            { section: "COUPLET 1", t: 46.7, text: "Les vrais savent très bien qui n'a jamais reculé (grah, grah)" },
+
+            { section: "PRÉ-REFRAIN", t: 50.5, text: "Elle veut la belle vie, les sacs et les hôtels" },
+            { section: "PRÉ-REFRAIN", t: 53.6, text: "Mais elle sait pas c'qu'on fait quand s'éteint le soleil" },
+            { section: "PRÉ-REFRAIN", t: 56.8, text: "J'ai des cicatrices que l'argent peut pas effacer" },
+            { section: "PRÉ-REFRAIN", t: 60.0, text: "On regarde devant, on a tourné la page du passé" },
+
+            { section: "REFRAIN", t: 64.0, text: "C’est la vie de rockstar mais le cœur est en pierre (en pierre)" },
+            { section: "REFRAIN", t: 67.3, text: "On a grandi dans l'ombre, maintenant on veut la lumière (han, han)" },
+            { section: "REFRAIN", t: 70.6, text: "J'ai mis les gaz à fond, j'regarde plus dans le rétro" },
+            { section: "REFRAIN", t: 73.8, text: "Billets violets dans la poche, on fait monter le niveau" },
+            { section: "REFRAIN", t: 77.0, text: "C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)" },
+            { section: "REFRAIN", t: 80.3, text: "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)" },
+
+            { section: "COUPLET 2", t: 85.0, text: "Deux-trois coups de fil et l'équipe est en place" },
+            { section: "COUPLET 2", t: 88.1, text: "On a traversé l'orage sans laisser aucune trace (aucune trace)" },
+            { section: "COUPLET 2", t: 91.3, text: "Rien n'est donné, tout s'arrache à la force des bras" },
+            { section: "COUPLET 2", t: 94.5, text: "Si t'étais pas là hier, viens pas parler aujourd'hui, gars" },
+            { section: "COUPLET 2", t: 97.7, text: "Grosse cylindrée, vitres teintées sur le périph'" },
+            { section: "COUPLET 2", t: 100.8, text: "On vit à cent à l’heure, chaque seconde est décisive (grah)" },
+            { section: "COUPLET 2", t: 104.0, text: "De Casa à Paris, même énergie, même mentale" },
+            { section: "COUPLET 2", t: 107.1, text: "On vise le sommet, on veut la couronne royale" },
+
+            { section: "REFRAIN", t: 111.5, text: "C’est la vie de rockstar mais le cœur est en pierre (en pierre)" },
+            { section: "REFRAIN", t: 114.8, text: "On a grandi dans l'ombre, maintenant on veut la lumière (han, han)" },
+            { section: "REFRAIN", t: 118.1, text: "J'ai mis les gaz à fond, j'regarde plus dans le rétro" },
+            { section: "REFRAIN", t: 121.3, text: "Billets violets dans la poche, on fait monter le niveau" },
+            { section: "REFRAIN", t: 124.5, text: "C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)" },
+            { section: "REFRAIN", t: 127.8, text: "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)" },
+
+            { section: "OUTRO", t: 132.5, text: "(Han, han, han)" },
+            { section: "OUTRO", t: 134.8, text: "Ouais, la rue ne dort jamais (Grrr, paw)" },
+            { section: "OUTRO", t: 137.8, text: "On fait le taf, on disparaît..." },
+            { section: "OUTRO", t: 140.5, text: "(Fade out)" }
           ]
         }
       };
@@ -651,10 +676,45 @@
       var activeAudioMode = "full";
       var currentKaraokeData = catalogSongs.roulette.lyrics.slice();
       var customTimes = [];
+      var syncShift = 0;
       var tapSyncActive = false;
       var tapCursor = 0;
       var renderedLines = [];
       var activeLine = -1;
+
+      function getDuration() {
+        var song = catalogSongs[activeSongKey];
+        var fallback = (song && song.refDuration) ? song.refDuration : 164;
+        return (player.duration && !isNaN(player.duration) && player.duration > 0) ? player.duration : fallback;
+      }
+
+      /* Construit les temps par défaut proportionnels à la durée réelle du MP3 tout en gardant l'intro exacte et toutes les pauses */
+      function buildDefaultTimes() {
+        var song = catalogSongs[activeSongKey];
+        var dur = getDuration();
+        if (!song || !song.lyrics.length || typeof song.lyrics[0].t !== "number") {
+          var vStart = 4;
+          var vEnd = Math.max(vStart + 10, dur - 4);
+          return currentKaraokeData.map(function (_, i) {
+            return Number((vStart + (i / currentKaraokeData.length) * (vEnd - vStart)).toFixed(2));
+          });
+        }
+        var intro = song.introDelay || 0;
+        var refDur = song.refDuration || dur;
+        var scale = (dur > intro + 15 && refDur > intro + 15)
+          ? (dur - intro) / (refDur - intro)
+          : 1;
+        return song.lyrics.map(function (item) {
+          var scaled = intro + (item.t - intro) * scale;
+          return Number(Math.max(0, scaled).toFixed(2));
+        });
+      }
+
+      function ensureTimeline() {
+        if (customTimes.length !== currentKaraokeData.length) {
+          customTimes = buildDefaultTimes();
+        }
+      }
 
       function buildKaraokeDOM() {
         karaokeBox.innerHTML = "";
@@ -684,27 +744,91 @@
         });
       }
 
-      function getDuration() {
-        return (player.duration && !isNaN(player.duration) && player.duration > 0) ? player.duration : 108;
-      }
-
       function getStart(i) {
-        if (customTimes.length === currentKaraokeData.length && typeof customTimes[i] === "number") return customTimes[i];
-        return (i / currentKaraokeData.length) * getDuration();
+        ensureTimeline();
+        return Math.max(0, customTimes[i] + syncShift);
       }
 
       function getEnd(i) {
-        if (customTimes.length === currentKaraokeData.length) return (i + 1 < customTimes.length) ? customTimes[i + 1] : getDuration();
-        return ((i + 1) / currentKaraokeData.length) * getDuration();
+        ensureTimeline();
+        if (i + 1 < customTimes.length) {
+          var nextStart = Math.max(0, customTimes[i + 1] + syncShift);
+          /* Si une pause instrumentale de plus de 4.2s sépare deux sections, la ligne finit avant la pause */
+          var maxLineDur = Math.max(2.2, Math.min(4.2, currentKaraokeData[i].text.length * 0.055));
+          return Math.min(nextStart, getStart(i) + maxLineDur);
+        }
+        return getDuration();
       }
 
       function loadTimings() {
+        customTimes = [];
+        syncShift = 0;
+        var savedShift = safeGet("atlas_shift_" + activeSongKey, "");
+        if (savedShift !== "" && !isNaN(parseFloat(savedShift))) {
+          syncShift = parseFloat(savedShift);
+        }
         var s = safeGet("atlas_timings_" + activeSongKey, "");
-        if (!s) return;
-        try {
-          var arr = JSON.parse(s);
-          if (Array.isArray(arr) && arr.length === currentKaraokeData.length) customTimes = arr;
-        } catch (e) {}
+        if (s) {
+          try {
+            var arr = JSON.parse(s);
+            if (Array.isArray(arr) && arr.length === currentKaraokeData.length) {
+              customTimes = arr;
+              return;
+            }
+          } catch (e) {}
+        }
+        customTimes = buildDefaultTimes();
+      }
+
+      function updateKaraokeFrame() {
+        var t = player.currentTime || 0;
+        if (!player.paused) pulseViz(1);
+
+        var firstStart = getStart(0);
+        if (!tapSyncActive && t < firstStart) {
+          if (activeLine !== -1) {
+            renderedLines.forEach(function (el) {
+              el.classList.remove("active");
+              el.querySelectorAll(".word").forEach(function (w) {
+                w.classList.remove("done", "current");
+              });
+            });
+            activeLine = -1;
+            karaokeBox.scrollTop = 0;
+          }
+          if (!player.paused) {
+            var remain = Math.max(0, firstStart - t).toFixed(1);
+            playerStatus.textContent = "⏳ Intro instrumentale — Paroles dans " + remain + "s (début à " + firstStart.toFixed(1) + "s)";
+          }
+          return;
+        }
+
+        var idx = 0;
+        for (var i = 0; i < currentKaraokeData.length; i++) {
+          if (t >= getStart(i)) idx = i;
+          else break;
+        }
+
+        if (idx !== activeLine) {
+          renderedLines.forEach(function (el, i) { el.classList.toggle("active", i === idx); });
+          activeLine = idx;
+          if (renderedLines[idx]) {
+            var bRect = karaokeBox.getBoundingClientRect();
+            var lRect = renderedLines[idx].getBoundingClientRect();
+            karaokeBox.scrollTop += (lRect.top - bRect.top) - (karaokeBox.clientHeight / 2) + (renderedLines[idx].clientHeight / 2);
+          }
+        }
+
+        if (idx < 0 || !renderedLines[idx]) return;
+        var start = getStart(idx);
+        var end = Math.max(start + 0.2, getEnd(idx));
+        var p = Math.max(0, Math.min(0.999, (t - start) / (end - start)));
+        var words = Array.from(renderedLines[idx].querySelectorAll(".word"));
+        var cur = Math.min(words.length - 1, Math.floor(p * words.length));
+        words.forEach(function (w, i) {
+          w.classList.toggle("done", i < cur);
+          w.classList.toggle("current", i === cur);
+        });
       }
 
       function selectSong(key) {
@@ -722,7 +846,6 @@
         document.getElementById("mode-vocals").setAttribute("data-src", song.files.vocals);
 
         currentKaraokeData = song.lyrics.slice();
-        customTimes = [];
         loadTimings();
         document.getElementById("karaokeTitle").textContent = "🎤 Studio Écoute & Karaoké — " + song.title;
         buildKaraokeDOM();
@@ -732,7 +855,7 @@
         player.currentTime = 0;
         player.src = file;
         player.load();
-        playerStatus.textContent = "✅ Morceau chargé : " + song.title + " (" + file + ")";
+        playerStatus.textContent = "✅ Morceau chargé : " + song.title + " (" + currentKaraokeData.length + " lignes synchronisées)";
       }
 
       function selectMode(btn) {
@@ -761,6 +884,7 @@
         var next = document.getElementById("tapNextBtn");
         if (tapSyncActive) {
           tapCursor = 0;
+          syncShift = 0;
           customTimes = new Array(currentKaraokeData.length).fill(0);
           btn.classList.add("active");
           btn.textContent = "⏹️ Terminer";
@@ -770,9 +894,11 @@
           playerStatus.textContent = "🎯 Appuie sur « Ligne suivante » au début de chaque phrase.";
         } else {
           btn.classList.remove("active");
-          btn.textContent = "🎯 Caler les paroles (Tap-Sync)";
+          btn.textContent = "🎯 Tap-Sync complet";
           next.style.display = "none";
-          playerStatus.textContent = "✅ Calage terminé !";
+          safeSet("atlas_timings_" + activeSongKey, JSON.stringify(customTimes));
+          safeSet("atlas_shift_" + activeSongKey, "0");
+          playerStatus.textContent = "✅ Calage ligne par ligne sauvegardé !";
         }
       }
 
@@ -875,7 +1001,7 @@
         ];
         if (map[idx]) {
           map[idx]();
-          musicStatus.textContent = "🥁 Pad " + (idx + 1) + " déclenché (monte le volume si le téléphone est en silencieux)";
+          musicStatus.textContent = "🥁 Pad " + (idx + 1) + " déclenché";
         }
       }
 
@@ -913,7 +1039,7 @@
         musicStatus.textContent = "⏹️ Instrumentale arrêtée.";
       }
 
-      /* GÉNÉRATEUR PAROLES IA (AVEC TIMEOUT 6S) */
+      /* GÉNÉRATEUR PAROLES IA */
       async function generateLyrics() {
         var btn = document.getElementById("generateLyricsBtn");
         var title = document.getElementById("songTitle").value.trim() || "L'Or de l'Atlas";
@@ -1017,7 +1143,7 @@
         }).join("");
       }
 
-      /* DÉLÉGATION GLOBALE DE TOUS LES CLICS */
+      /* DÉLÉGATION GLOBALE DES CLICS */
       document.addEventListener("click", function (e) {
         var lineEl = e.target.closest(".k-line");
         if (lineEl) {
@@ -1033,6 +1159,26 @@
 
         if (act === "select-song") selectSong(el.getAttribute("data-song"));
         else if (act === "select-mode") selectMode(el);
+        else if (act === "sync-current-line") {
+          ensureTimeline();
+          var targetIdx = activeLine >= 0 ? activeLine : 0;
+          var nowSec = player.currentTime || 0;
+          var oldStart = getStart(targetIdx);
+          var diff = nowSec - oldStart;
+          for (var k = targetIdx; k < customTimes.length; k++) {
+            customTimes[k] = Number(Math.max(0, customTimes[k] + diff).toFixed(2));
+          }
+          safeSet("atlas_timings_" + activeSongKey, JSON.stringify(customTimes));
+          playerStatus.textContent = "📍 Ligne " + (targetIdx + 1) + " et la suite calées à " + nowSec.toFixed(1) + "s !";
+          updateKaraokeFrame();
+        }
+        else if (act === "nudge-sync") {
+          var delta = parseFloat(el.getAttribute("data-delta")) || 0;
+          syncShift = Number((syncShift + delta).toFixed(2));
+          safeSet("atlas_shift_" + activeSongKey, String(syncShift));
+          playerStatus.textContent = "⏱️ Décalage global : " + (syncShift >= 0 ? "+" : "") + syncShift + "s";
+          updateKaraokeFrame();
+        }
         else if (act === "edit-lyrics") {
           var out = [], last = "";
           currentKaraokeData.forEach(function (it) {
@@ -1049,13 +1195,17 @@
         else if (act === "save-sync") {
           if (customTimes.length === currentKaraokeData.length) {
             safeSet("atlas_timings_" + activeSongKey, JSON.stringify(customTimes));
-            playerStatus.textContent = "💾 Synchronisation sauvegardée !";
-          } else playerStatus.textContent = "⚠️ Lance d'abord Tap-Sync.";
+          }
+          safeSet("atlas_shift_" + activeSongKey, String(syncShift));
+          playerStatus.textContent = "💾 Synchronisation complète sauvegardée !";
         }
         else if (act === "clear-sync") {
-          customTimes = [];
+          syncShift = 0;
           safeDel("atlas_timings_" + activeSongKey);
-          playerStatus.textContent = "🔄 Synchro automatique restaurée.";
+          safeDel("atlas_shift_" + activeSongKey);
+          customTimes = buildDefaultTimes();
+          playerStatus.textContent = "🔄 Synchro par défaut restaurée (intro 20s + pauses + flow).";
+          updateKaraokeFrame();
         }
         else if (act === "random-idea") {
           var ideas = [
@@ -1097,7 +1247,8 @@
           activeSongKey = "custom";
           document.querySelectorAll(".song-btn").forEach(function (b) { b.classList.remove("active"); });
           currentKaraokeData = parsed;
-          customTimes = [];
+          syncShift = 0;
+          customTimes = buildDefaultTimes();
           document.getElementById("karaokeTitle").textContent = "🎤 Karaoké — " + (document.getElementById("songTitle").value.trim() || "Création IA");
           buildKaraokeDOM();
           document.getElementById("studio-karaoke").scrollIntoView({ behavior: "smooth" });
@@ -1168,42 +1319,20 @@
         playerStatus.textContent = "📂 Fichier local chargé : " + file.name;
       });
 
+      /* Recalcule automatiquement l'échelle quand la vraie durée du MP3 est connue (si aucun calage manuel enregistré) */
+      player.addEventListener("loadedmetadata", function () {
+        if (!safeGet("atlas_timings_" + activeSongKey, "")) {
+          customTimes = buildDefaultTimes();
+        }
+      });
+
       player.addEventListener("error", function () {
         var actBtn = document.querySelector(".mode-btn.active");
         var f = actBtn ? actBtn.getAttribute("data-src") : "audio";
         playerStatus.textContent = "❌ Fichier introuvable sur GitHub : " + f + " (ajoute-le sur GitHub ou utilise Importer MP3 local).";
       });
 
-      player.addEventListener("timeupdate", function () {
-        var t = player.currentTime;
-        if (!player.paused) pulseViz(1);
-        var idx = 0;
-        if (customTimes.length === currentKaraokeData.length) {
-          for (var i = 0; i < customTimes.length; i++) { if (t >= customTimes[i]) idx = i; else break; }
-        } else {
-          idx = Math.min(currentKaraokeData.length - 1, Math.floor((t / getDuration()) * currentKaraokeData.length));
-        }
-        if (idx !== activeLine) {
-          renderedLines.forEach(function (el, i) { el.classList.toggle("active", i === idx); });
-          activeLine = idx;
-          if (renderedLines[idx]) {
-            var bRect = karaokeBox.getBoundingClientRect();
-            var lRect = renderedLines[idx].getBoundingClientRect();
-            karaokeBox.scrollTop += (lRect.top - bRect.top) - (karaokeBox.clientHeight / 2) + (renderedLines[idx].clientHeight / 2);
-          }
-        }
-        if (idx < 0 || !renderedLines[idx]) return;
-        var start = getStart(idx);
-        var end = Math.max(start + 0.2, getEnd(idx));
-        var p = Math.max(0, Math.min(0.999, (t - start) / (end - start)));
-        var words = Array.from(renderedLines[idx].querySelectorAll(".word"));
-        var cur = Math.min(words.length - 1, Math.floor(p * words.length));
-        words.forEach(function (w, i) {
-          w.classList.toggle("done", i < cur);
-          w.classList.toggle("current", i === cur);
-        });
-      });
-
+      player.addEventListener("timeupdate", updateKaraokeFrame);
       player.addEventListener("pause", function () { bars.forEach(function (b) { b.style.height = "7px"; }); });
 
       window.addEventListener("keydown", function (e) {
