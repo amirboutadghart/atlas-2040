@@ -3,95 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ATLAS RAP STUDIO (ATLAS 2040) — Création Musicale Rap, Paroles IA, Beatmaker &amp; Karaoké</title>
-  <meta name="description" content="ATLAS RAP STUDIO (ATLAS 2040) est un studio de création musicale rap en ligne gratuit : générez vos paroles de rap par IA (FR & Darija), composez des instrumentales 808/Drill/Trap/Atlas, enregistrez votre voix au micro et chantez en mode karaoké synchronisé.">
-  <meta name="keywords" content="ATLAS RAP STUDIO, ATLAS 2040, atlas-2040, MITEX AFRICA, Elaraki, création musicale rap, générateur paroles rap IA, beatmaker en ligne, karaoké rap synchronisé, studio rap gratuit Maroc">
-  <meta name="author" content="Amir Boutadghart — ATLAS RAP STUDIO">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <title>ATLAS RAP STUDIO (ATLAS 2040) — Studio Rap, Paroles IA &amp; Karaoké</title>
+  <meta name="description" content="ATLAS RAP STUDIO (ATLAS 2040) : studio de création musicale rap en ligne gratuit, paroles IA, beatmaker 808 et karaoké synchronisé.">
   <meta name="theme-color" content="#060606">
-  <link rel="canonical" href="https://amirboutadghart.github.io/atlas-2040/">
-
-  <!-- Open Graph (Facebook, WhatsApp, Discord, LinkedIn) -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:site_name" content="ATLAS RAP STUDIO — ATLAS 2040">
-  <meta property="og:title" content="ATLAS RAP STUDIO (ATLAS 2040) — Studio Rap IA, Beatmaker &amp; Karaoké">
-  <meta property="og:description" content="Écris tes paroles de rap avec l'IA, lance des instrumentales studio 808, enregistre ta voix au micro et chante en karaoké synchronisé sur ATLAS RAP STUDIO (ATLAS 2040).">
-  <meta property="og:url" content="https://amirboutadghart.github.io/atlas-2040/">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ATLAS RAP STUDIO (ATLAS 2040) — Création Musicale Rap, Paroles IA &amp; Karaoké">
-  <meta name="twitter:description" content="Studio rap complet en ligne : génération de paroles IA, beatmaker 808/Trap/Drill/Atlas, enregistrement micro, karaoké synchronisé et sauvegarde de projets.">
-
-  <!-- Données structurées JSON-LD (Schema.org) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "ATLAS RAP STUDIO",
-    "alternateName": ["ATLAS 2040", "atlas-2040", "ATLAS IA MUSIC"],
-    "url": "https://amirboutadghart.github.io/atlas-2040/",
-    "author": {
-      "@type": "Person",
-      "name": "Amir Boutadghart"
-    },
-    "description": "Studio de création musicale rap en ligne permettant de générer des paroles avec l'intelligence artificielle, de créer des instrumentales (Trap, Drill, Atlas Gnawa, Mélodique, Boom Bap), d'enregistrer sa voix au micro, d'utiliser un lecteur karaoké synchronisé et de sauvegarder ses projets musicaux.",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web",
-    "inLanguage": "fr",
-    "genre": ["Rap", "Hip-Hop", "Trap", "Drill"],
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "MAD"
-    },
-    "featureList": [
-      "Génération de paroles de rap par intelligence artificielle (Français, Darija, Anglais, Espagnol)",
-      "Synthétiseur instrumental et beatmaker Trap, Drill, Atlas Gnawa, Mélodique et Boom Bap avec 8 pads live",
-      "Enregistrement vocal au microphone et téléchargement audio",
-      "Lecteur karaoké synchronisé mot par mot avec calage Tap-Sync",
-      "Certificat d'horodatage numérique SHA-256 et sauvegarde locale des projets musicaux"
-    ]
-  }
-  </script>
-
   <style>
     :root {
       --bg-dark: #060606;
-      --bg-panel: #101010;
       --gold: #d4af37;
       --gold-light: #f6dc94;
       --gold-dark: #856818;
       --text-main: #f7f4ec;
       --text-muted: #a39b8b;
       --border: rgba(212, 175, 55, 0.3);
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
       --danger: #e05252;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
 
     body {
-      background: radial-gradient(circle at 50% 0%, #261e10 0%, #090909 45%, var(--bg-dark) 100%);
-      color: var(--text-main);
+      background-color: #060606;
+      background-image: radial-gradient(circle at 50% 0%, #261e10 0%, #090909 45%, #060606 100%);
+      color: #f7f4ec;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
-      overflow-x: hidden;
+      min-height: 100vh;
     }
 
-    /* NAVIGATION STICKY */
     nav {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(6, 6, 6, 0.94);
-      backdrop-filter: blur(14px);
+      background: rgba(6, 6, 6, 0.95);
       border-bottom: 1px solid var(--border);
       padding: 14px 5%;
       display: flex;
@@ -102,99 +44,70 @@
     }
 
     .brand {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 900;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       color: var(--gold);
-      text-transform: uppercase;
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .brand span {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      background: var(--gold);
       color: #060606;
       padding: 2px 8px;
       border-radius: 5px;
       font-size: 0.72rem;
-      font-weight: 900;
-      letter-spacing: 1px;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
     .nav-links a {
       color: var(--text-main);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 8px;
-      transition: all 0.25s ease;
     }
-
     .nav-links a:hover, .nav-links a.highlight {
       color: #060606;
       background: var(--gold);
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
     }
 
-    /* EN-TÊTE STUDIO */
-    header {
-      text-align: center;
-      padding: 36px 20px 22px;
-    }
-
+    header { text-align: center; padding: 34px 16px 20px; }
     .event-badge {
       display: inline-block;
       border: 1px solid var(--gold);
-      background: rgba(212, 175, 55, 0.1);
+      background: rgba(212, 175, 55, 0.12);
       color: var(--gold-light);
       padding: 4px 14px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
     }
 
     header h1 {
-      font-size: clamp(2rem, 5.2vw, 3.5rem);
+      font-size: clamp(1.9rem, 5vw, 3.3rem);
       font-weight: 900;
-      letter-spacing: 5px;
-      background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: 4px;
+      color: var(--gold-light);
       margin-bottom: 6px;
     }
 
-    header p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
+    header p { color: var(--text-muted); font-size: 0.9rem; letter-spacing: 1.5px; }
 
-    .container {
-      width: min(1160px, 94%);
-      margin: 0 auto 60px;
-    }
+    .container { width: min(1140px, 94%); margin: 0 auto 60px; }
 
     .section-card {
-      background: linear-gradient(165deg, #161616 0%, #0c0c0c 100%);
+      background: #111111;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px;
-      margin-bottom: 32px;
-      box-shadow: var(--shadow);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 28px;
     }
 
     .section-header {
@@ -202,416 +115,153 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
-      padding-bottom: 14px;
-      margin-bottom: 22px;
+      gap: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
     }
 
-    .section-header h2 {
-      color: var(--gold-light);
-      font-size: 1.35rem;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-    }
+    .section-header h2 { color: var(--gold-light); font-size: 1.25rem; text-transform: uppercase; }
 
-    /* GRILLE STUDIO */
-    .studio-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 26px;
-    }
+    .studio-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 22px; }
+    @media (max-width: 840px) { .studio-grid { grid-template-columns: 1fr; } }
 
-    @media (max-width: 860px) {
-      .studio-grid { grid-template-columns: 1fr; }
-    }
+    .form-group { margin-bottom: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
 
-    .form-group { margin-bottom: 14px; }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 500px) {
-      .form-row { grid-template-columns: 1fr; }
-    }
-
-    label {
-      display: block;
-      font-size: 0.84rem;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-    }
+    label { display: block; font-size: 0.84rem; color: var(--gold-light); margin-bottom: 5px; font-weight: 600; }
 
     input, select, textarea {
       width: 100%;
       background: #080808;
       border: 1px solid #3c321d;
       color: var(--text-main);
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 0.95rem;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.94rem;
       font-family: inherit;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
-    }
+    textarea#lyricsEditor { min-height: 330px; line-height: 1.75; resize: vertical; }
 
-    textarea#lyricsEditor {
-      min-height: 365px;
-      line-height: 1.8;
-      font-size: 0.98rem;
-      resize: vertical;
-      background: #070707;
-      border-color: #463a21;
-    }
-
-    /* BOUTONS PREMIUM */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 10px;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 9px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       border: none;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-gold {
-      background: linear-gradient(135deg, #f3d58b 0%, #d4af37 50%, #aa821c 100%);
+      background: linear-gradient(135deg, #f3d58b, #d4af37);
       color: #070707;
-      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.35);
       width: 100%;
-      font-size: 1rem;
-      letter-spacing: 0.5px;
-    }
-
-    .btn-gold:hover {
-      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.55);
-      filter: brightness(1.06);
+      font-size: 0.98rem;
     }
 
     .btn-outline {
       background: #1a160e;
       color: var(--gold-light);
       border: 1px solid var(--gold-dark);
-      padding: 9px 13px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
+    .btn-outline:hover, .btn-outline.active { background: var(--gold); color: #070707; }
 
-    .btn-outline:hover, .btn-outline.active {
-      background: var(--gold);
-      color: #070707;
-    }
+    .btn-rec { background: #241010; color: #ff8e8e; border: 1px solid var(--danger); }
+    .btn-rec.recording { background: var(--danger); color: #fff; }
 
-    .btn-rec {
-      background: #241010;
-      color: #ff8e8e;
-      border: 1px solid var(--danger);
-    }
+    .btn-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
-    .btn-rec.recording {
-      background: var(--danger);
-      color: #fff;
-      animation: pulseRec 1.2s infinite;
-    }
-
-    @keyframes pulseRec {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(224, 82, 82, 0.7); }
-      50% { box-shadow: 0 0 0 10px rgba(224, 82, 82, 0); }
-    }
-
-    .btn-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    /* CONSOLE MUSIQUE & BEATMAKER */
-    .music-console {
-      background: linear-gradient(180deg, #0e0e0e 0%, #090909 100%);
-      border: 1px solid #42351b;
-      border-radius: 16px;
-      padding: 20px;
-      margin-top: 24px;
-    }
-
-    .music-console h3 {
-      color: var(--gold);
-      margin-bottom: 14px;
-      font-size: 1.12rem;
-      letter-spacing: 1px;
-    }
-
-    .mixer-tracks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0;
-      align-items: center;
-    }
-
-    .track-toggle {
-      background: #17140d;
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .track-toggle.muted {
-      opacity: 0.45;
-      border-color: #444;
-      text-decoration: line-through;
-    }
-
-    .pads-grid {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 8px;
-      margin: 14px 0;
-    }
-
-    @media (max-width: 720px) {
-      .pads-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .drum-pad {
-      background: linear-gradient(145deg, #1e1910, #110e09);
-      border: 1px solid var(--gold-dark);
-      border-radius: 10px;
-      padding: 12px 6px;
-      text-align: center;
-      color: var(--gold-light);
-      font-weight: 800;
-      font-size: 0.78rem;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.08s ease;
-    }
-
-    .drum-pad span {
-      display: block;
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-top: 3px;
-    }
-
-    .drum-pad:active, .drum-pad.hit {
-      background: var(--gold);
-      color: #060606;
-      transform: scale(0.95);
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.75);
-    }
-
-    .drum-pad:active span, .drum-pad.hit span {
-      color: #060606;
-    }
-
-    .beat-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .vocal-booth {
-      margin-top: 16px;
-      padding: 14px 16px;
-      background: #120f0a;
-      border: 1px dashed var(--gold-dark);
-      border-radius: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: var(--gold-light);
-      min-height: 22px;
-    }
-
-    /* VISUALISEUR AUDIO STUDIO */
-    .visualizer {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 4px;
-      height: 44px;
-      margin: 12px 0;
-      padding: 6px;
-      background: #080808;
-      border-radius: 10px;
-      border: 1px solid #2b2314;
-    }
-
-    .v-bar {
-      width: 6px;
-      height: 8px;
-      background: linear-gradient(to top, var(--gold-dark), var(--gold-light));
-      border-radius: 3px;
-      transition: height 0.08s ease;
-    }
-
-    /* SÉLECTEUR DE CHANSON KARAOKÉ */
+    /* SÉLECTEUR DE CHANSON */
     .song-switcher {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .song-card-btn {
-      background: linear-gradient(145deg, #1b160d, #0f0d09);
+      background: #18140c;
       border: 1px solid var(--gold-dark);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 14px;
       text-align: left;
       color: var(--text-main);
       cursor: pointer;
-      transition: all 0.2s ease;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .song-card-btn:hover {
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
-
     .song-card-btn.active {
-      background: linear-gradient(135deg, #f3d58b 0%, #d4af37 100%);
+      background: linear-gradient(135deg, #f3d58b, #d4af37);
       color: #070707;
       border-color: var(--gold-light);
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
     }
 
-    .song-card-btn strong {
-      font-size: 1rem;
-      letter-spacing: 0.4px;
-    }
+    .song-card-btn span { font-size: 0.78rem; opacity: 0.85; }
 
-    .song-card-btn span {
-      font-size: 0.78rem;
-      opacity: 0.85;
-    }
-
-    /* LECTEUR KARAOKÉ & SYNCHRO */
-    .modes {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 14px 0;
-      align-items: center;
-    }
-
+    .modes { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
     .mode {
       border: 1px solid var(--gold-dark);
       color: var(--gold-light);
       background: #1d180e;
-      padding: 10px 15px;
-      border-radius: 10px;
+      padding: 9px 14px;
+      border-radius: 9px;
       cursor: pointer;
       font-weight: bold;
     }
+    .mode.active, .mode:hover { background: var(--gold); color: #0c0a06; }
 
-    .mode.active, .mode:hover {
-      background: var(--gold);
-      color: #0c0a06;
-    }
-
-    audio {
-      width: 100%;
-      margin: 8px 0;
-      border-radius: 8px;
-    }
+    audio { width: 100%; margin: 8px 0; }
 
     .sync-bar {
       background: #17130b;
       border: 1px solid var(--gold-dark);
       border-radius: 10px;
-      padding: 12px 15px;
-      margin: 12px 0;
+      padding: 10px 14px;
+      margin: 10px 0;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .karaoke-box {
-      max-height: 410px;
+      max-height: 390px;
       overflow-y: auto;
-      padding: 20px;
+      padding: 18px;
       background: #050505;
-      border-radius: 14px;
+      border-radius: 12px;
       border: 1px solid #3c3119;
-      margin-top: 14px;
+      margin-top: 12px;
       text-align: center;
     }
 
-    .k-section {
-      color: var(--gold);
-      font-size: 0.78rem;
-      letter-spacing: 2.5px;
-      margin: 20px 0 6px;
-      font-weight: bold;
-    }
-
-    .k-line {
-      font-size: clamp(1rem, 2.4vw, 1.3rem);
-      line-height: 1.9;
-      color: #6b665b;
-      margin: 5px 0;
-      padding: 3px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .k-line:hover { background: rgba(212, 175, 55, 0.08); }
-
-    .k-line.active {
-      color: #ffffff;
-      background: rgba(212, 175, 55, 0.14);
-      transform: scale(1.02);
-    }
-
-    .word {
-      display: inline-block;
-      margin: 0 3px;
-      transition: color 0.1s, text-shadow 0.1s;
-    }
-
+    .k-section { color: var(--gold); font-size: 0.78rem; letter-spacing: 2px; margin: 18px 0 6px; font-weight: bold; }
+    .k-line { font-size: clamp(1rem, 2.3vw, 1.25rem); line-height: 1.85; color: #6b665b; margin: 4px 0; padding: 3px 8px; border-radius: 8px; cursor: pointer; }
+    .k-line.active { color: #ffffff; background: rgba(212, 175, 55, 0.16); }
+    .word { display: inline-block; margin: 0 3px; }
     .word.done { color: #c7b382; }
-    .word.current {
-      color: var(--gold-light);
-      font-weight: 8
+    .word.current { color: var(--gold-light); font-weight: 800; }
+
+    /* BEATMAKER */
+    .music-console { background: #0b0b0b; border: 1px solid #42351b; border-radius: 14px; padding: 18px; margin-top: 20px; }
+    .music-console h3 { color: var(--gold); margin-bottom: 12px; font-size: 1.05rem; }
+    .mixer-tracks { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+    .track-toggle { background: #17140d; border: 1px solid var(--gold); color: var(--gold-light); padding: 6px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .track-toggle.muted { opacity: 0.45; border-color: #444; text-decoration: line-through; }
+
+    .pads-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 12px 0; }
+    @media (max-width: 720px) { .pads-grid { grid-template-columns: repeat(4, 1fr); } }
+    .drum-pad { background: #1a150d; border: 1px solid var(--gold-dark); border-radius: 9px; padding: 10px 4px; text-align: center; color: var(--gold-light); font-weight: 800; font-size: 0.75rem; cursor: pointer; user-select: none; }
+    .drum-pad span { display: block; font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
+    .drum-pad:active, .drum-pad.hit { background: var(--gold); color: #060606; }
+
+    .visualizer { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 40px; margin: 10
