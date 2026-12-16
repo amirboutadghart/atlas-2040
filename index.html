@@ -3,53 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ATLAS RAP STUDIO (ATLAS 2040) — Studio Rap, Paroles IA, Beatmaker &amp; Karaoké</title>
-  <meta name="description" content="ATLAS RAP STUDIO (ATLAS 2040) : studio de création musicale rap en ligne gratuit, paroles IA, beatmaker 808, micro et karaoké synchronisé.">
+  <title>ATLAS RAP STUDIO (ATLAS 2040) — Studio Rap, IA &amp; Karaoké</title>
   <meta name="theme-color" content="#060606">
   <style>
     :root {
-      --bg-dark: #060606;
       --gold: #d4af37;
       --gold-light: #f6dc94;
       --gold-dark: #856818;
       --text-main: #f7f4ec;
       --text-muted: #a39b8b;
-      --border: rgba(212, 175, 55, 0.32);
+      --border: rgba(212, 175, 55, 0.35);
       --danger: #e05252;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
 
     body {
-      background-color: #060606;
+      background: #060606;
       background-image: radial-gradient(circle at 50% 0%, #261e10 0%, #090909 45%, #060606 100%);
-      color: #f7f4ec;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
       line-height: 1.6;
       min-height: 100vh;
-      overflow-x: hidden;
     }
 
     nav {
       position: sticky;
       top: 0;
-      z-index: 1000;
+      z-index: 100;
       background: rgba(6, 6, 6, 0.96);
       border-bottom: 1px solid var(--border);
-      padding: 14px 5%;
+      padding: 12px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       letter-spacing: 2px;
       color: var(--gold);
-      text-transform: uppercase;
       text-decoration: none;
       display: flex;
       align-items: center;
@@ -57,63 +53,76 @@
     }
 
     .brand span {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      background: var(--gold);
       color: #060606;
       padding: 2px 8px;
       border-radius: 5px;
       font-size: 0.72rem;
-      font-weight: 900;
     }
 
-    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-links a {
       color: var(--text-main);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
     }
-    .nav-links a:hover, .nav-links a.highlight {
-      color: #060606;
-      background: var(--gold);
-    }
+    .nav-links a:hover, .nav-links a.highlight { background: var(--gold); color: #060606; }
 
-    header { text-align: center; padding: 32px 16px 18px; }
-    .event-badge {
+    header { text-align: center; padding: 28px 16px 16px; }
+    .badge {
       display: inline-block;
       border: 1px solid var(--gold);
       background: rgba(212, 175, 55, 0.12);
       color: var(--gold-light);
       padding: 4px 14px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     header h1 {
-      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-size: clamp(1.7rem, 5vw, 3rem);
       font-weight: 900;
       letter-spacing: 3px;
       color: var(--gold-light);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    header p { color: var(--text-muted); font-size: 0.88rem; letter-spacing: 1.2px; }
+    header p { color: var(--text-muted); font-size: 0.86rem; }
 
-    .container { width: min(1140px, 94%); margin: 0 auto 60px; }
+    #jsHealthBanner {
+      margin: 10px auto 0;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #2b1212;
+      color: #ff9c9c;
+      border: 1px solid var(--danger);
+    }
 
-    .section-card {
-      background: linear-gradient(165deg, #161616 0%, #0c0c0c 100%);
+    #jsHealthBanner.ok {
+      background: #132414;
+      color: #98f5a4;
+      border-color: #3a8f47;
+    }
+
+    .container { width: min(1120px, 94%); margin: 16px auto 60px; }
+
+    .card {
+      background: #111111;
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 26px;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 24px;
     }
 
-    .section-header {
+    .card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -121,52 +130,51 @@
       gap: 10px;
       border-bottom: 1px solid rgba(212, 175, 55, 0.2);
       padding-bottom: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .section-header h2 { color: var(--gold-light); font-size: 1.22rem; text-transform: uppercase; }
+    .card-head h2 { color: var(--gold-light); font-size: 1.18rem; text-transform: uppercase; }
 
     .song-switcher {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .song-card-btn {
+    .song-btn {
       background: #18140c;
       border: 1px solid var(--gold-dark);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       text-align: left;
       color: var(--text-main);
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
-    .song-card-btn.active {
-      background: linear-gradient(135deg, #f3d58b 0%, #d4af37 100%);
+    .song-btn.active {
+      background: linear-gradient(135deg, #f3d58b, #d4af37);
       color: #070707;
       border-color: var(--gold-light);
     }
 
-    .song-card-btn strong { font-size: 1rem; }
-    .song-card-btn span { font-size: 0.78rem; opacity: 0.85; }
+    .song-btn span { font-size: 0.76rem; opacity: 0.85; }
 
-    .modes { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
-    .mode {
+    .modes { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; align-items: center; }
+    .mode-btn {
       border: 1px solid var(--gold-dark);
       color: var(--gold-light);
       background: #1d180e;
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-radius: 9px;
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
-    .mode.active, .mode:hover { background: var(--gold); color: #0c0a06; }
+    .mode-btn.active { background: var(--gold); color: #070707; }
 
     audio { width: 100%; margin: 8px 0; }
 
@@ -174,7 +182,7 @@
       background: #17130b;
       border: 1px solid var(--gold-dark);
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       margin: 10px 0;
       display: flex;
       flex-wrap: wrap;
@@ -183,31 +191,31 @@
     }
 
     .karaoke-box {
-      max-height: 400px;
+      max-height: 390px;
       overflow-y: auto;
-      padding: 18px;
+      padding: 16px;
       background: #050505;
       border-radius: 12px;
       border: 1px solid #3c3119;
-      margin-top: 12px;
+      margin-top: 10px;
       text-align: center;
     }
 
-    .k-section { color: var(--gold); font-size: 0.78rem; letter-spacing: 2px; margin: 18px 0 6px; font-weight: 700; }
-    .k-line { font-size: clamp(1rem, 2.3vw, 1.25rem); line-height: 1.85; color: #6b665b; margin: 4px 0; padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+    .k-section { color: var(--gold); font-size: 0.76rem; letter-spacing: 2px; margin: 16px 0 5px; font-weight: 700; }
+    .k-line { font-size: clamp(1rem, 2.3vw, 1.22rem); line-height: 1.85; color: #6b665b; margin: 4px 0; padding: 3px 8px; border-radius: 8px; cursor: pointer; }
     .k-line.active { color: #ffffff; background: rgba(212, 175, 55, 0.16); }
     .word { display: inline-block; margin: 0 3px; }
     .word.done { color: #c7b382; }
     .word.current { color: var(--gold-light); font-weight: 800; }
 
-    .studio-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 22px; }
-    @media (max-width: 840px) { .studio-grid { grid-template-columns: 1fr; } }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    .form-group { margin-bottom: 12px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+    .fg { margin-bottom: 11px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 500px) { .row-2 { grid-template-columns: 1fr; } }
 
-    label { display: block; font-size: 0.84rem; color: var(--gold-light); margin-bottom: 5px; font-weight: 600; }
+    label { display: block; font-size: 0.82rem; color: var(--gold-light); margin-bottom: 4px; font-weight: 600; }
 
     input, select, textarea {
       width: 100%;
@@ -216,75 +224,89 @@
       color: var(--text-main);
       padding: 10px 12px;
       border-radius: 9px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-family: inherit;
     }
 
-    textarea#lyricsEditor { min-height: 340px; line-height: 1.75; resize: vertical; }
+    textarea#lyricsEditor { min-height: 310px; line-height: 1.75; resize: vertical; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 14px;
+      padding: 10px 13px;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      border: none;
+      border: 1px solid var(--gold-dark);
+      background: #1a160e;
+      color: var(--gold-light);
     }
 
     .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn.active { background: var(--gold); color: #070707; }
 
     .btn-gold {
       background: linear-gradient(135deg, #f3d58b, #d4af37);
       color: #070707;
+      border: none;
       width: 100%;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
     }
 
-    .btn-outline {
-      background: #1a160e;
-      color: var(--gold-light);
-      border: 1px solid var(--gold-dark);
-      font-size: 0.83rem;
-    }
-    .btn-outline:hover, .btn-outline.active { background: var(--gold); color: #070707; }
-
-    .btn-rec { background: #241010; color: #ff8e8e; border: 1px solid var(--danger); }
+    .btn-rec { background: #241010; color: #ff8e8e; border-color: var(--danger); }
     .btn-rec.recording { background: var(--danger); color: #fff; }
 
-    .btn-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
-    .music-console { background: #0c0c0c; border: 1px solid #42351b; border-radius: 14px; padding: 18px; margin-top: 20px; }
-    .music-console h3 { color: var(--gold); margin-bottom: 12px; font-size: 1.05rem; }
-    .mixer-tracks { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
-    .track-toggle { background: #17140d; border: 1px solid var(--gold); color: var(--gold-light); padding: 6px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .track-toggle.muted { opacity: 0.45; border-color: #444; text-decoration: line-through; }
+    .console { background: #0b0b0b; border: 1px solid #42351b; border-radius: 13px; padding: 16px; margin-top: 18px; }
+    .console h3 { color: var(--gold); margin-bottom: 10px; font-size: 1rem; }
 
-    .pads-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 12px 0; }
-    @media (max-width: 720px) { .pads-grid { grid-template-columns: repeat(4, 1fr); } }
-    .drum-pad { background: #1a150d; border: 1px solid var(--gold-dark); border-radius: 9px; padding: 11px 4px; text-align: center; color: var(--gold-light); font-weight: 800; font-size: 0.75rem; cursor: pointer; user-select: none; }
-    .drum-pad span { display: block; font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
-    .drum-pad:active, .drum-pad.hit { background: var(--gold); color: #060606; }
+    .tracks { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .trk-btn {
+      background: #17140d;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .trk-btn.muted { opacity: 0.4; border-color: #444; text-decoration: line-through; }
 
-    .visualizer { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 40px; margin: 10px 0; padding: 5px; background: #060606; border-radius: 8px; border: 1px solid #2b2314; }
-    .v-bar { width: 5px; height: 8px; background: var(--gold); border-radius: 3px; }
+    .pads { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 12px 0; }
+    @media (max-width: 720px) { .pads { grid-template-columns: repeat(4, 1fr); } }
+    .pad {
+      background: #1a150d;
+      border: 1px solid var(--gold-dark);
+      border-radius: 9px;
+      padding: 11px 4px;
+      text-align: center;
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 0.74rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .pad span { display: block; font-size: 0.64rem; color: var(--text-muted); margin-top: 2px; }
+    .pad.hit { background: var(--gold); color: #060606; }
 
-    .beat-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
-    .vocal-booth { margin-top: 14px; padding: 12px; background: #120f0a; border: 1px dashed var(--gold-dark); border-radius: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .status-msg { margin-top: 8px; font-size: 0.88rem; color: var(--gold-light); min-height: 20px; }
+    .viz { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 36px; margin: 10px 0; padding: 4px; background: #060606; border-radius: 8px; border: 1px solid #2b2314; }
+    .v-bar { width: 5px; height: 7px; background: var(--gold); border-radius: 3px; }
 
-    .projects-grid, .vision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-    .project-item, .vision-card { background: #11100c; border: 1px solid #352b17; border-radius: 12px; padding: 16px; }
-    .project-item h4, .vision-card h3 { color: var(--gold-light); margin-bottom: 6px; }
-    .project-meta { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px; }
-    .project-preview { font-size: 0.84rem; color: #ccc; white-space: pre-line; max-height: 85px; overflow: hidden; }
-    .vision-card p { color: var(--text-muted); font-size: 0.86rem; }
+    .booth { margin-top: 12px; padding: 12px; background: #120f0a; border: 1px dashed var(--gold-dark); border-radius: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .status { margin-top: 8px; font-size: 0.86rem; color: var(--gold-light); min-height: 20px; }
 
-    footer { text-align: center; padding: 24px 12px; color: var(--text-muted); font-size: 0.82rem; border-top: 1px solid var(--border); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .proj-item { background: #100f0b; border: 1px solid #352b17; border-radius: 11px; padding: 14px; }
+    .proj-item h4 { color: var(--gold-light); margin-bottom: 4px; }
+    .proj-meta { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 6px; }
+    .proj-prev { font-size: 0.82rem; color: #ccc; white-space: pre-line; max-height: 80px; overflow: hidden; }
+
+    footer { text-align: center; padding: 22px 12px; color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
   </style>
 </head>
 <body>
@@ -295,50 +317,42 @@
       <a href="#studio-karaoke" class="highlight">Écouter &amp; Karaoké</a>
       <a href="#atlas-ia-music">ATLAS IA MUSIC</a>
       <a href="#mes-projets">Mes Projets</a>
-      <a href="#vision-maroc">Vision 2040</a>
     </div>
   </nav>
 
   <header>
-    <div class="event-badge">MITEX AFRICA • ELARAKI • MAROC</div>
+    <div class="badge">MITEX AFRICA • ELARAKI • MAROC</div>
     <h1>ATLAS RAP STUDIO — ATLAS 2040</h1>
-    <p>Paroles IA (FR &amp; Darija) • Beatmaker 808 • Micro &amp; Karaoké Synchronisé</p>
+    <p>Paroles IA • Beatmaker 808 • Micro &amp; Karaoké Synchronisé</p>
+    <div id="jsHealthBanner">⚠️ JavaScript bloqué — Ouvre ce site dans Safari ou Chrome</div>
   </header>
 
   <main class="container">
 
-    <!-- 1. STUDIO ÉCOUTE & KARAOKÉ (PAR DÉFAUT : ROULETTE RUSSE + FULL) -->
-    <section id="studio-karaoke" class="section-card">
-      <div class="section-header">
+    <!-- 1. STUDIO ÉCOUTE & KARAOKÉ (DÉFAUT : ROULETTE RUSSE + FULL) -->
+    <section id="studio-karaoke" class="card">
+      <div class="card-head">
         <h2 id="karaokeTitle">🎤 Studio Écoute &amp; Karaoké — Roulette Russe (Nouvelle Musique)</h2>
-        <button type="button" class="btn btn-outline" id="editLyricsBtn">✏️ Modifier dans l'éditeur</button>
+        <button type="button" class="btn" data-action="edit-lyrics">✏️ Modifier dans l'éditeur</button>
       </div>
-
-      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">
-        <strong>1. Choisis le morceau :</strong>
-      </p>
 
       <div class="song-switcher">
-        <button type="button" class="song-card-btn active" id="songBtn-roulette" data-song="roulette">
+        <button type="button" class="song-btn active" data-action="select-song" data-song="roulette">
           <strong>🎰 Roulette Russe (Nouvelle Musique)</strong>
-          <span>Fichiers : roulette_full.mp3 • roulette_rhythm.mp3 • roulette_vocals.mp3</span>
+          <span>roulette_full.mp3 • roulette_rhythm.mp3 • roulette_vocals.mp3</span>
         </button>
-        <button type="button" class="song-card-btn" id="songBtn-coeur" data-song="coeur">
+        <button type="button" class="song-btn" data-action="select-song" data-song="coeur">
           <strong>🪨 Un cœur de pierre (V1)</strong>
-          <span>Fichiers : full.mp3 • rhythm.mp3 • vocals.mp3</span>
+          <span>full.mp3 • rhythm.mp3 • vocals.mp3</span>
         </button>
       </div>
 
-      <p style="color: var(--text-muted); font-size: 0.9rem;">
-        <strong>2. Choisis la version audio :</strong>
-      </p>
-
       <div class="modes">
-        <button type="button" class="mode active" id="mode-full" data-type="full" data-src="roulette_full.mp3">🎧 Écouter — Voix + Rythme</button>
-        <button type="button" class="mode" id="mode-rhythm" data-type="rhythm" data-src="roulette_rhythm.mp3">🎹 Karaoké — Rythme seul</button>
-        <button type="button" class="mode" id="mode-vocals" data-type="vocals" data-src="roulette_vocals.mp3">🎙️ Acapella — Voix seule</button>
-        <label class="btn btn-outline" style="margin:0; cursor:pointer;">
-          📂 Importer un MP3 local
+        <button type="button" class="mode-btn active" id="mode-full" data-action="select-mode" data-type="full" data-src="roulette_full.mp3">🎧 Écouter — Voix + Rythme</button>
+        <button type="button" class="mode-btn" id="mode-rhythm" data-action="select-mode" data-type="rhythm" data-src="roulette_rhythm.mp3">🎹 Karaoké — Rythme seul</button>
+        <button type="button" class="mode-btn" id="mode-vocals" data-action="select-mode" data-type="vocals" data-src="roulette_vocals.mp3">🎙️ Acapella — Voix seule</button>
+        <label class="btn" style="margin:0; cursor:pointer;">
+          📂 Importer MP3 local
           <input type="file" id="localAudioInput" accept="audio/*" style="display:none;">
         </label>
       </div>
@@ -347,48 +361,47 @@
 
       <div class="sync-bar">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-outline" id="tapSyncBtn">🎯 Caler les paroles (Tap-Sync)</button>
-          <button type="button" class="btn btn-outline" id="tapNextBtn" style="display:none; background: var(--gold); color:#000;">👇 Ligne suivante (Espace)</button>
+          <button type="button" class="btn" id="tapSyncBtn" data-action="toggle-tapsync">🎯 Caler les paroles (Tap-Sync)</button>
+          <button type="button" class="btn" id="tapNextBtn" data-action="tap-next" style="display:none; background: var(--gold); color:#000;">👇 Ligne suivante (Espace)</button>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-outline" id="saveSyncBtn">💾 Sauvegarder synchro</button>
-          <button type="button" class="btn btn-outline" id="clearSyncBtn">🔄 Synchro auto</button>
+          <button type="button" class="btn" data-action="save-sync">💾 Sauvegarder synchro</button>
+          <button type="button" class="btn" data-action="clear-sync">🔄 Synchro auto</button>
         </div>
       </div>
 
-      <div id="playerStatus" class="status-msg">Prêt à écouter : Roulette Russe — Voix + Rythme (roulette_full.mp3)</div>
+      <div id="playerStatus" class="status">✅ Prêt : Roulette Russe — Voix + Rythme (roulette_full.mp3)</div>
       <div id="karaokeLyrics" class="karaoke-box"></div>
     </section>
 
     <!-- 2. ATLAS IA MUSIC -->
-    <section id="atlas-ia-music" class="section-card">
-      <div class="section-header">
-        <h2>⚡ ATLAS IA MUSIC — Générateur de Paroles &amp; Beatmaker</h2>
-        <button type="button" class="btn btn-outline" id="ideaBtn">💡 Idée aléatoire</button>
+    <section id="atlas-ia-music" class="card">
+      <div class="card-head">
+        <h2>⚡ ATLAS IA MUSIC — Paroles IA &amp; Beatmaker</h2>
+        <button type="button" class="btn" data-action="random-idea">💡 Idée aléatoire</button>
       </div>
 
-      <div class="studio-grid">
+      <div class="grid-2">
         <div>
-          <div class="form-group">
-            <label for="songTitle">Titre de la chanson</label>
+          <div class="fg">
+            <label for="songTitle">Titre</label>
             <input type="text" id="songTitle" placeholder="Ex: L'Or de l'Atlas...">
           </div>
-          <div class="form-group">
+          <div class="fg">
             <label for="songTheme">Thème</label>
             <input type="text" id="songTheme" placeholder="Ex: Réussite, loyauté, Maroc...">
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="songStyle">Style musical</label>
+          <div class="row-2">
+            <div class="fg">
+              <label for="songStyle">Style</label>
               <select id="songStyle">
                 <option value="Rap">Rap</option>
                 <option value="Trap">Trap</option>
                 <option value="Drill">Drill</option>
                 <option value="Atlas Gnawa Trap">Atlas Gnawa Trap</option>
-                <option value="Mélodique">Mélodique</option>
               </select>
             </div>
-            <div class="form-group">
+            <div class="fg">
               <label for="songMood">Ambiance</label>
               <select id="songMood">
                 <option value="Sombre">Sombre</option>
@@ -397,38 +410,38 @@
               </select>
             </div>
           </div>
-          <div class="form-group">
+          <div class="fg">
             <label for="songLang">Langue</label>
             <select id="songLang">
               <option value="Français">Français</option>
-              <option value="Français avec touche Darija">Français &amp; Darija (Maroc)</option>
+              <option value="Français & Darija">Français &amp; Darija (Maroc)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="songIdea">Idée ou phrase personnelle</label>
+          <div class="fg">
+            <label for="songIdea">Idée personnelle</label>
             <textarea id="songIdea" rows="2" placeholder="Ex: De Marrakech à Casa..."></textarea>
           </div>
-          <button type="button" class="btn btn-gold" id="generateLyricsBtn">✨ Générer mes paroles avec l'IA</button>
-          <div id="aiStatus" class="status-msg"></div>
+          <button type="button" class="btn btn-gold" id="generateLyricsBtn" data-action="generate-lyrics">✨ Générer mes paroles avec l'IA</button>
+          <div id="aiStatus" class="status"></div>
         </div>
 
         <div>
-          <label for="lyricsEditor">Paroles structurées</label>
+          <label for="lyricsEditor">Paroles</label>
           <textarea id="lyricsEditor" placeholder="[INTRO]&#10;Clique sur « Générer mes paroles avec l'IA »..."></textarea>
-          <div class="btn-toolbar">
-            <button type="button" class="btn btn-outline" id="copyLyricsBtn">📋 Copier</button>
-            <button type="button" class="btn btn-outline" id="saveProjectBtn">💾 Sauvegarder</button>
-            <button type="button" class="btn btn-outline" id="sendKaraokeBtn">🎤 Envoyer au Karaoké</button>
-            <button type="button" class="btn btn-outline" id="certBtn">📜 Certificat Auteur</button>
+          <div class="toolbar">
+            <button type="button" class="btn" data-action="copy-lyrics">📋 Copier</button>
+            <button type="button" class="btn" data-action="save-project">💾 Sauvegarder</button>
+            <button type="button" class="btn" data-action="send-karaoke">🎤 Envoyer au Karaoké</button>
+            <button type="button" class="btn" data-action="cert-author">📜 Certificat</button>
           </div>
         </div>
       </div>
 
-      <div class="music-console">
-        <h3>🎛️ Beatmaker Studio, Pads &amp; Cabine Vocale</h3>
-        <div class="form-row" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
-          <div class="form-group">
-            <label for="beatStyle">Style instrumental</label>
+      <div class="console">
+        <h3>🎛️ Beatmaker Studio, Pads &amp; Micro</h3>
+        <div class="row-2">
+          <div class="fg">
+            <label for="beatStyle">Style beat</label>
             <select id="beatStyle">
               <option value="trap">Trap 808 (140 BPM)</option>
               <option value="atlas">Atlas Gnawa Trap (136 BPM)</option>
@@ -436,79 +449,58 @@
               <option value="boombap">Boom Bap (92 BPM)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="beatTempo">Rythme (BPM)</label>
+          <div class="fg">
+            <label for="beatTempo">Tempo (BPM)</label>
             <input type="number" id="beatTempo" value="140" min="70" max="180">
           </div>
         </div>
 
-        <div class="mixer-tracks">
-          <button type="button" class="track-toggle" id="trk-808" data-track="808">🔊 Basse 808</button>
-          <button type="button" class="track-toggle" id="trk-snare" data-track="snare">🔊 Snare</button>
-          <button type="button" class="track-toggle" id="trk-hat" data-track="hat">🔊 Hi-Hats</button>
-          <button type="button" class="track-toggle" id="trk-chord" data-track="chord">🔊 Accords</button>
+        <div class="tracks">
+          <button type="button" class="trk-btn" data-action="toggle-track" data-track="808">🔊 Basse 808</button>
+          <button type="button" class="trk-btn" data-action="toggle-track" data-track="snare">🔊 Snare</button>
+          <button type="button" class="trk-btn" data-action="toggle-track" data-track="hat">🔊 Hi-Hats</button>
+          <button type="button" class="trk-btn" data-action="toggle-track" data-track="chord">🔊 Accords</button>
         </div>
 
-        <div class="pads-grid">
-          <div class="drum-pad" data-pad="0">808 GRAVE<span>Touche 1</span></div>
-          <div class="drum-pad" data-pad="1">808 PUNCH<span>Touche 2</span></div>
-          <div class="drum-pad" data-pad="2">SNARE<span>Touche 3</span></div>
-          <div class="drum-pad" data-pad="3">HI-HAT<span>Touche 4</span></div>
-          <div class="drum-pad" data-pad="4">ACCORD DO<span>Touche 5</span></div>
-          <div class="drum-pad" data-pad="5">ACCORD LA<span>Touche 6</span></div>
-          <div class="drum-pad" data-pad="6">ACCORD FA<span>Touche 7</span></div>
-          <div class="drum-pad" data-pad="7">NOTE ATLAS<span>Touche 8</span></div>
+        <div class="pads">
+          <div class="pad" data-action="hit-pad" data-pad="0">808 GRAVE<span>Touche 1</span></div>
+          <div class="pad" data-action="hit-pad" data-pad="1">808 PUNCH<span>Touche 2</span></div>
+          <div class="pad" data-action="hit-pad" data-pad="2">SNARE<span>Touche 3</span></div>
+          <div class="pad" data-action="hit-pad" data-pad="3">HI-HAT<span>Touche 4</span></div>
+          <div class="pad" data-action="hit-pad" data-pad="4">ACCORD DO<span>Touche 5</span></div>
+          <div class="pad" data-action="hit-pad" data-pad="5">ACCORD LA<span>Touche 6</span></div>
+          <div class="pad" data-action="hit-pad" data-pad="6">ACCORD FA<span>Touche 7</span></div>
+          <div class="pad" data-action="hit-pad" data-pad="7">NOTE ATLAS<span>Touche 8</span></div>
         </div>
 
-        <div class="visualizer" id="visualizer"></div>
+        <div class="viz" id="visualizer"></div>
 
-        <div class="beat-controls">
-          <button type="button" class="btn btn-outline" id="toggleBeatBtn">▶️ Lancer l'instrumentale</button>
-          <button type="button" class="btn btn-outline" id="readLyricsBtn">🗣️ Lecture vocale IA</button>
-          <button type="button" class="btn btn-outline" id="stopSpeechBtn">⏹️ Stop Voix</button>
-          <button type="button" class="btn btn-gold" id="exportTxtBtn" style="width:auto;">⬇️ Télécharger (.txt)</button>
+        <div class="toolbar">
+          <button type="button" class="btn" id="toggleBeatBtn" data-action="toggle-beat">▶️ Lancer l'instrumentale</button>
+          <button type="button" class="btn" data-action="read-lyrics">🗣️ Lecture vocale IA</button>
+          <button type="button" class="btn" data-action="stop-speech">⏹️ Stop Voix</button>
+          <button type="button" class="btn" data-action="export-txt">⬇️ Télécharger (.txt)</button>
         </div>
 
-        <div class="vocal-booth">
+        <div class="booth">
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-rec" id="recordMicBtn">🎙️ Enregistrer ma voix</button>
-            <a id="downloadAudioLink" class="btn btn-outline" style="display:none; text-decoration:none;" download="atlas-rap-prise.webm">💾 Télécharger prise</a>
+            <button type="button" class="btn btn-rec" id="recordMicBtn" data-action="toggle-mic">🎙️ Enregistrer ma voix</button>
+            <a id="downloadAudioLink" class="btn" style="display:none; text-decoration:none;" download="atlas-rap-prise.webm">💾 Télécharger prise</a>
           </div>
-          <audio id="recordedAudioPlayer" controls style="display:none; max-width:300px; margin:0;"></audio>
+          <audio id="recordedAudioPlayer" controls style="display:none; max-width:290px; margin:0;"></audio>
         </div>
 
-        <div id="musicStatus" class="status-msg"></div>
+        <div id="musicStatus" class="status"></div>
       </div>
     </section>
 
     <!-- 3. MES PROJETS -->
-    <section id="mes-projets" class="section-card">
-      <div class="section-header">
+    <section id="mes-projets" class="card">
+      <div class="card-head">
         <h2>📁 Mes Projets Sauvegardés</h2>
-        <span id="projectCount" style="color: var(--gold); font-size: 0.88rem;">0 projet</span>
+        <span id="projectCount" style="color: var(--gold); font-size: 0.86rem;">0 projet</span>
       </div>
       <div id="projectsList" class="projects-grid"></div>
-    </section>
-
-    <!-- 4. VISION 2040 -->
-    <section id="vision-maroc" class="section-card">
-      <div class="section-header">
-        <h2>🇲🇦 Vision ATLAS 2040 — Innovation Musicale Maroc</h2>
-      </div>
-      <div class="vision-grid">
-        <div class="vision-card">
-          <h3>01. Studio 100 % Gratuit</h3>
-          <p>Permettre à chaque jeune talent du Maroc de composer, écrire et enregistrer gratuitement depuis son navigateur.</p>
-        </div>
-        <div class="vision-card">
-          <h3>02. Culture Marocaine &amp; Darija</h3>
-          <p>Écriture hybride Français / Darija et sonorités Atlas Gnawa Trap intégrées.</p>
-        </div>
-        <div class="vision-card">
-          <h3>03. Protection des Droits</h3>
-          <p>Certificat d'horodatage numérique avec empreinte SHA-256 pour protéger les textes créés.</p>
-        </div>
-      </div>
     </section>
 
   </main>
@@ -517,163 +509,146 @@
 
   <script>
     (function () {
-      /* STOCKAGE SÉCURISÉ (évite tout crash si localStorage est bloqué) */
-      function safeGet(key, fallback) {
-        try {
-          var v = window.localStorage.getItem(key);
-          return v !== null ? v : fallback;
-        } catch (e) {
-          return fallback;
-        }
+      var banner = document.getElementById("jsHealthBanner");
+      if (banner) {
+        banner.textContent = "✅ Studio actif — Tous les boutons sont opérationnels";
+        banner.classList.add("ok");
       }
 
-      function safeSet(key, val) {
-        try {
-          window.localStorage.setItem(key, val);
-        } catch (e) {}
+      function safeGet(k, def) {
+        try { var v = localStorage.getItem(k); return v !== null ? v : def; } catch (e) { return def; }
+      }
+      function safeSet(k, v) {
+        try { localStorage.setItem(k, v); } catch (e) {}
+      }
+      function safeDel(k) {
+        try { localStorage.removeItem(k); } catch (e) {}
       }
 
-      function safeRemove(key) {
-        try {
-          window.localStorage.removeItem(key);
-        } catch (e) {}
-      }
-
-      var aiStatus = document.getElementById('aiStatus');
-      var lyricsEditor = document.getElementById('lyricsEditor');
-      var visualizer = document.getElementById('visualizer');
-      var player = document.getElementById('player');
-      var karaokeBox = document.getElementById('karaokeLyrics');
-      var playerStatus = document.getElementById('playerStatus');
+      var player = document.getElementById("player");
+      var karaokeBox = document.getElementById("karaokeLyrics");
+      var playerStatus = document.getElementById("playerStatus");
+      var aiStatus = document.getElementById("aiStatus");
+      var musicStatus = document.getElementById("musicStatus");
+      var lyricsEditor = document.getElementById("lyricsEditor");
+      var visualizer = document.getElementById("visualizer");
 
       var bars = [];
-      for (var i = 0; i < 32; i++) {
-        var b = document.createElement('div');
-        b.className = 'v-bar';
+      for (var i = 0; i < 28; i++) {
+        var b = document.createElement("div");
+        b.className = "v-bar";
         visualizer.appendChild(b);
         bars.push(b);
       }
 
-      function pulseVisualizer(intensity) {
-        var mult = intensity || 1;
+      function pulseViz(mult) {
+        var m = mult || 1;
         for (var i = 0; i < bars.length; i++) {
-          var wave = Math.sin((i + Date.now() / 120) * 0.5) * 0.5 + 0.5;
-          bars[i].style.height = Math.max(6, Math.min(34, (wave * 22 + Math.random() * 12) * mult)) + 'px';
+          var w = Math.sin((i + Date.now() / 120) * 0.5) * 0.5 + 0.5;
+          bars[i].style.height = Math.max(5, Math.min(30, (w * 20 + Math.random() * 10) * m)) + "px";
         }
       }
 
-      /* CATALOGUE DES MORCEAUX */
       var catalogSongs = {
         roulette: {
-          id: 'roulette',
-          title: 'Roulette Russe (Nouvelle Musique)',
-          files: {
-            full: 'roulette_full.mp3',
-            rhythm: 'roulette_rhythm.mp3',
-            vocals: 'roulette_vocals.mp3'
-          },
+          title: "Roulette Russe (Nouvelle Musique)",
+          files: { full: "roulette_full.mp3", rhythm: "roulette_rhythm.mp3", vocals: "roulette_vocals.mp3" },
           lyrics: [
-            { section: 'INTRO', text: 'Y a des enfants de bonne famille' },
-            { section: 'INTRO', text: 'Felix Pyat, rajoute A après Olivers' },
-            { section: 'INTRO', text: "J'ai fumé la kush vanille" },
-            { section: 'COUPLET 1', text: 'La confiance est un luxe, la paranoïa fait partie du loyer' },
-            { section: 'COUPLET 1', text: 'Le sexe a brisé des foyers, déclenché des guerres et des roulettes russes' },
-            { section: 'COUPLET 1', text: "On rape, c'est nos vies qu'on épluche, on craque, les vaillants font les putes" },
-            { section: 'COUPLET 1', text: "J'ai vu l'ancien bourré à l'arrêt d'bus et j'pourrais pas finir comme ça, tu captes?" },
-            { section: 'COUPLET 1', text: "Y a des enfants d'bonne famille qui font des choses que leur père n'imaginerait même pas" },
-            { section: 'COUPLET 1', text: "J'ai fumé la kush vanille, j'tire une barre pour mes 'zins et les salopes qui m'aiment pas" },
-            { section: 'COUPLET 1', text: "Mais crois pas qu'on est dans le même cas, tu baises qui tu peux, je baise qui je veux" },
-            { section: 'COUPLET 1', text: 'Appelle ton frère et tes dix neveux, "j\'ai mes couilles et mon fer", comme a dit le vieux' },
-            { section: 'PRÉ-REFRAIN', text: "Comprendra qui pourra, la France, on l'a baisé et l'rap on l'a vourra" },
-            { section: 'PRÉ-REFRAIN', text: "Face à l'OPJ, il avouera parce qu'il sait qu'le milieu carcéral le tuera" },
-            { section: 'PRÉ-REFRAIN', text: 'Ils m\'ont dit "qui vivra verra", donc j\'leur ai pas laissé l\'temps' },
-            { section: 'PRÉ-REFRAIN', text: "Dis-leur de pas hausser l'ton" },
-            { section: 'PRÉ-REFRAIN', text: "J'sais qu'il va pas oser, l'con" },
-            { section: 'REFRAIN', text: "(Tu sors pas du lot) Tu t'es fondu dans la masse, parmis beaucoup de suceurs" },
-            { section: 'REFRAIN', text: "(Une 'teille et au goulot) J'suis déchiré quand je la casse, j'me réveille à 18 heures" },
-            { section: 'REFRAIN', text: '(Je lui fais un boulot) Y a les petits et les gros poissons, les vrais et la contrefaçon' },
-            { section: 'REFRAIN', text: "J'ai des soucis, beaucoup de liquide et la tête sous l'eau" },
-            { section: 'PONT', text: 'Y a des prisons sans barreaux, des familles sans maison' },
-            { section: 'PONT', text: "T'es comme une guerre de clans sans raison, un pion qui se comporte comme le patron du réseau" },
-            { section: 'COUPLET 2', text: "La rue m'a donnée des frères, et la vie m'a montrée leurs limite" },
-            { section: 'COUPLET 2', text: "J'ai vu, le bitume a tué nos pères, on fais pas comme ceux qui nous imitent" },
-            { section: 'COUPLET 2', text: "J'ai dû, y a que les pitres qui négocient, y a pas de paroles après le S-A-N-G" },
-            { section: 'COUPLET 2', text: "On laisse l'RS3 aux petits, c'est Ferrari ou Class S AMG" },
-            { section: 'COUPLET 2', text: "Tu sais que ta petite me trouve BG, mais moi, j'y peut rien, je comprends pas" },
-            { section: 'COUPLET 2', text: 'Elle veut que son fils m\'appelle "papa", elle veut le rapport non protégé' },
-            { section: 'PRÉ-REFRAIN', text: "Comprendra qui pourra, la France, on l'a baisé et l'rap on l'a vourra" },
-            { section: 'PRÉ-REFRAIN', text: "Face à l'OPJ, il avouera parce qu'il sait qu'le milieu carcéral le tuera" },
-            { section: 'PRÉ-REFRAIN', text: 'Ils m\'ont dit "qui vivra verra", donc j\'leur ai pas laissé l\'temps' },
-            { section: 'PRÉ-REFRAIN', text: "Dis-leur de pas hausser l'ton" },
-            { section: 'PRÉ-REFRAIN', text: "J'sais qu'il va pas oser, l'con" },
-            { section: 'REFRAIN', text: "(Tu sors pas du lot) Tu t'es fondu dans la masse, parmis beaucoup de suceurs" },
-            { section: 'REFRAIN', text: "(Une 'teille et au goulot) J'suis déchiré quand je la casse, j'me réveille à 18 heures" },
-            { section: 'REFRAIN', text: '(Je lui fais un boulot) Y a les petits et les gros poissons, les vrais et la contrefaçon' },
-            { section: 'REFRAIN', text: "J'ai des soucis, beaucoup de liquide et la tête sous l'eau" },
-            { section: 'OUTRO', text: "Tu t'es fondu dans la masse, parmis beaucoup de suceurs" },
-            { section: 'OUTRO', text: "J'suis déchiré quand je la casse, j'me réveille à 18 heures" },
-            { section: 'OUTRO', text: 'Y a les petits et les gros poissons, les vrais et la contrefaçon' },
-            { section: 'OUTRO', text: "J'ai des soucis, beaucoup de liquide et la tête sous l'eau" }
+            { section: "INTRO", text: "Y a des enfants de bonne famille" },
+            { section: "INTRO", text: "Felix Pyat, rajoute A après Olivers" },
+            { section: "INTRO", text: "J'ai fumé la kush vanille" },
+            { section: "COUPLET 1", text: "La confiance est un luxe, la paranoïa fait partie du loyer" },
+            { section: "COUPLET 1", text: "Le sexe a brisé des foyers, déclenché des guerres et des roulettes russes" },
+            { section: "COUPLET 1", text: "On rape, c'est nos vies qu'on épluche, on craque, les vaillants font les putes" },
+            { section: "COUPLET 1", text: "J'ai vu l'ancien bourré à l'arrêt d'bus et j'pourrais pas finir comme ça, tu captes?" },
+            { section: "COUPLET 1", text: "Y a des enfants d'bonne famille qui font des choses que leur père n'imaginerait même pas" },
+            { section: "COUPLET 1", text: "J'ai fumé la kush vanille, j'tire une barre pour mes 'zins et les salopes qui m'aiment pas" },
+            { section: "COUPLET 1", text: "Mais crois pas qu'on est dans le même cas, tu baises qui tu peux, je baise qui je veux" },
+            { section: "COUPLET 1", text: "Appelle ton frère et tes dix neveux, \"j'ai mes couilles et mon fer\", comme a dit le vieux" },
+            { section: "PRÉ-REFRAIN", text: "Comprendra qui pourra, la France, on l'a baisé et l'rap on l'a vourra" },
+            { section: "PRÉ-REFRAIN", text: "Face à l'OPJ, il avouera parce qu'il sait qu'le milieu carcéral le tuera" },
+            { section: "PRÉ-REFRAIN", text: "Ils m'ont dit \"qui vivra verra\", donc j'leur ai pas laissé l'temps" },
+            { section: "PRÉ-REFRAIN", text: "Dis-leur de pas hausser l'ton" },
+            { section: "PRÉ-REFRAIN", text: "J'sais qu'il va pas oser, l'con" },
+            { section: "REFRAIN", text: "(Tu sors pas du lot) Tu t'es fondu dans la masse, parmis beaucoup de suceurs" },
+            { section: "REFRAIN", text: "(Une 'teille et au goulot) J'suis déchiré quand je la casse, j'me réveille à 18 heures" },
+            { section: "REFRAIN", text: "(Je lui fais un boulot) Y a les petits et les gros poissons, les vrais et la contrefaçon" },
+            { section: "REFRAIN", text: "J'ai des soucis, beaucoup de liquide et la tête sous l'eau" },
+            { section: "PONT", text: "Y a des prisons sans barreaux, des familles sans maison" },
+            { section: "PONT", text: "T'es comme une guerre de clans sans raison, un pion qui se comporte comme le patron du réseau" },
+            { section: "COUPLET 2", text: "La rue m'a donnée des frères, et la vie m'a montrée leurs limite" },
+            { section: "COUPLET 2", text: "J'ai vu, le bitume a tué nos pères, on fais pas comme ceux qui nous imitent" },
+            { section: "COUPLET 2", text: "J'ai dû, y a que les pitres qui négocient, y a pas de paroles après le S-A-N-G" },
+            { section: "COUPLET 2", text: "On laisse l'RS3 aux petits, c'est Ferrari ou Class S AMG" },
+            { section: "COUPLET 2", text: "Tu sais que ta petite me trouve BG, mais moi, j'y peut rien, je comprends pas" },
+            { section: "COUPLET 2", text: "Elle veut que son fils m'appelle \"papa\", elle veut le rapport non protégé" },
+            { section: "PRÉ-REFRAIN", text: "Comprendra qui pourra, la France, on l'a baisé et l'rap on l'a vourra" },
+            { section: "PRÉ-REFRAIN", text: "Face à l'OPJ, il avouera parce qu'il sait qu'le milieu carcéral le tuera" },
+            { section: "PRÉ-REFRAIN", text: "Ils m'ont dit \"qui vivra verra\", donc j'leur ai pas laissé l'temps" },
+            { section: "PRÉ-REFRAIN", text: "Dis-leur de pas hausser l'ton" },
+            { section: "PRÉ-REFRAIN", text: "J'sais qu'il va pas oser, l'con" },
+            { section: "REFRAIN", text: "(Tu sors pas du lot) Tu t'es fondu dans la masse, parmis beaucoup de suceurs" },
+            { section: "REFRAIN", text: "(Une 'teille et au goulot) J'suis déchiré quand je la casse, j'me réveille à 18 heures" },
+            { section: "REFRAIN", text: "(Je lui fais un boulot) Y a les petits et les gros poissons, les vrais et la contrefaçon" },
+            { section: "REFRAIN", text: "J'ai des soucis, beaucoup de liquide et la tête sous l'eau" },
+            { section: "OUTRO", text: "Tu t'es fondu dans la masse, parmis beaucoup de suceurs" },
+            { section: "OUTRO", text: "J'suis déchiré quand je la casse, j'me réveille à 18 heures" },
+            { section: "OUTRO", text: "Y a les petits et les gros poissons, les vrais et la contrefaçon" },
+            { section: "OUTRO", text: "J'ai des soucis, beaucoup de liquide et la tête sous l'eau" }
           ]
         },
         coeur: {
-          id: 'coeur',
-          title: 'Un cœur de pierre (V1)',
-          files: {
-            full: 'full.mp3',
-            rhythm: 'rhythm.mp3',
-            vocals: 'vocals.mp3'
-          },
+          title: "Un cœur de pierre (V1)",
+          files: { full: "full.mp3", rhythm: "rhythm.mp3", vocals: "vocals.mp3" },
           lyrics: [
-            { section: 'INTRO', text: '(Han, han, han)' },
-            { section: 'INTRO', text: '(Grrr, paw)' },
-            { section: 'INTRO', text: 'Ouais, c’est la rue qui parle, la nuit tombe sur le bloc' },
-            { section: 'INTRO', text: '(Ouh-ouh, ouh-ouh)' },
-            { section: 'INTRO', text: "J'ai le cœur sous clé, le regard sur l'horloge" },
-            { section: 'COUPLET 1', text: "On arrive en cagoule, le moteur fait du bruit dans l'allée (skrrt)" },
-            { section: 'COUPLET 1', text: "J'ai compté les billets, j'ai pas compté les années (nan, nan)" },
-            { section: 'COUPLET 1', text: "Le regard est froid comme l'hiver à Paname" },
-            { section: 'COUPLET 1', text: 'On encaisse les coups sans jamais verser une larme' },
-            { section: 'COUPLET 1', text: 'Pas de sentiments quand il faut faire le chiffre (paw)' },
-            { section: 'COUPLET 1', text: "La vie c'est un film mais personne lit le script" },
-            { section: 'COUPLET 1', text: "T'as voulu jouer avec le feu, t'as fini par te brûler" },
-            { section: 'COUPLET 1', text: "Les vrais savent très bien qui n'a jamais reculé (grah, grah)" },
-            { section: 'PRÉ-REFRAIN', text: 'Elle veut la belle vie, les sacs et les hôtels' },
-            { section: 'PRÉ-REFRAIN', text: "Mais elle sait pas c'qu'on fait quand s'éteint le soleil" },
-            { section: 'PRÉ-REFRAIN', text: "J'ai des cicatrices que l'argent peut pas effacer" },
-            { section: 'PRÉ-REFRAIN', text: 'On regarde devant, on a tourné la page du passé' },
-            { section: 'REFRAIN', text: 'C’est la vie de rockstar mais le cœur est en pierre (en pierre)' },
-            { section: 'REFRAIN', text: "On a grandi dans l'ombre, maintenant on veut la lumière (han, han)" },
-            { section: 'REFRAIN', text: "J'ai mis les gaz à fond, j'regarde plus dans le rétro" },
-            { section: 'REFRAIN', text: 'Billets violets dans la poche, on fait monter le niveau' },
-            { section: 'REFRAIN', text: 'C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)' },
-            { section: 'REFRAIN', text: "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)" },
-            { section: 'COUPLET 2', text: "Deux-trois coups de fil et l'équipe est en place" },
-            { section: 'COUPLET 2', text: "On a traversé l'orage sans laisser aucune trace (aucune trace)" },
-            { section: 'COUPLET 2', text: "Rien n'est donné, tout s'arrache à la force des bras" },
-            { section: 'COUPLET 2', text: "Si t'étais pas là hier, viens pas parler aujourd'hui, gars" },
-            { section: 'COUPLET 2', text: "Grosse cylindrée, vitres teintées sur le périph'" },
-            { section: 'COUPLET 2', text: 'On vit à cent à l’heure, chaque seconde est décisive (grah)' },
-            { section: 'COUPLET 2', text: 'De Casa à Paris, même énergie, même mentale' },
-            { section: 'COUPLET 2', text: 'On vise le sommet, on veut la couronne royale' },
-            { section: 'REFRAIN', text: 'C’est la vie de rockstar mais le cœur est en pierre (en pierre)' },
-            { section: 'REFRAIN', text: "On a grandi dans l'ombre, maintenant on veut la lumière (han, han)" },
-            { section: 'REFRAIN', text: "J'ai mis les gaz à fond, j'regarde plus dans le rétro" },
-            { section: 'REFRAIN', text: 'Billets violets dans la poche, on fait monter le niveau' },
-            { section: 'REFRAIN', text: 'C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)' },
-            { section: 'REFRAIN', text: "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)" },
-            { section: 'OUTRO', text: '(Han, han, han)' },
-            { section: 'OUTRO', text: 'Ouais, la rue ne dort jamais (Grrr, paw)' },
-            { section: 'OUTRO', text: 'On fait le taf, on disparaît...' },
-            { section: 'OUTRO', text: '(Fade out)' }
+            { section: "INTRO", text: "(Han, han, han)" },
+            { section: "INTRO", text: "(Grrr, paw)" },
+            { section: "INTRO", text: "Ouais, c’est la rue qui parle, la nuit tombe sur le bloc" },
+            { section: "INTRO", text: "(Ouh-ouh, ouh-ouh)" },
+            { section: "INTRO", text: "J'ai le cœur sous clé, le regard sur l'horloge" },
+            { section: "COUPLET 1", text: "On arrive en cagoule, le moteur fait du bruit dans l'allée (skrrt)" },
+            { section: "COUPLET 1", text: "J'ai compté les billets, j'ai pas compté les années (nan, nan)" },
+            { section: "COUPLET 1", text: "Le regard est froid comme l'hiver à Paname" },
+            { section: "COUPLET 1", text: "On encaisse les coups sans jamais verser une larme" },
+            { section: "COUPLET 1", text: "Pas de sentiments quand il faut faire le chiffre (paw)" },
+            { section: "COUPLET 1", text: "La vie c'est un film mais personne lit le script" },
+            { section: "COUPLET 1", text: "T'as voulu jouer avec le feu, t'as fini par te brûler" },
+            { section: "COUPLET 1", text: "Les vrais savent très bien qui n'a jamais reculé (grah, grah)" },
+            { section: "PRÉ-REFRAIN", text: "Elle veut la belle vie, les sacs et les hôtels" },
+            { section: "PRÉ-REFRAIN", text: "Mais elle sait pas c'qu'on fait quand s'éteint le soleil" },
+            { section: "PRÉ-REFRAIN", text: "J'ai des cicatrices que l'argent peut pas effacer" },
+            { section: "PRÉ-REFRAIN", text: "On regarde devant, on a tourné la page du passé" },
+            { section: "REFRAIN", text: "C’est la vie de rockstar mais le cœur est en pierre (en pierre)" },
+            { section: "REFRAIN", text: "On a grandi dans l'ombre, maintenant on veut la lumière (han, han)" },
+            { section: "REFRAIN", text: "J'ai mis les gaz à fond, j'regarde plus dans le rétro" },
+            { section: "REFRAIN", text: "Billets violets dans la poche, on fait monter le niveau" },
+            { section: "REFRAIN", text: "C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)" },
+            { section: "REFRAIN", text: "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)" },
+            { section: "COUPLET 2", text: "Deux-trois coups de fil et l'équipe est en place" },
+            { section: "COUPLET 2", text: "On a traversé l'orage sans laisser aucune trace (aucune trace)" },
+            { section: "COUPLET 2", text: "Rien n'est donné, tout s'arrache à la force des bras" },
+            { section: "COUPLET 2", text: "Si t'étais pas là hier, viens pas parler aujourd'hui, gars" },
+            { section: "COUPLET 2", text: "Grosse cylindrée, vitres teintées sur le périph'" },
+            { section: "COUPLET 2", text: "On vit à cent à l’heure, chaque seconde est décisive (grah)" },
+            { section: "COUPLET 2", text: "De Casa à Paris, même énergie, même mentale" },
+            { section: "COUPLET 2", text: "On vise le sommet, on veut la couronne royale" },
+            { section: "REFRAIN", text: "C’est la vie de rockstar mais le cœur est en pierre (en pierre)" },
+            { section: "REFRAIN", text: "On a grandi dans l'ombre, maintenant on veut la lumière (han, han)" },
+            { section: "REFRAIN", text: "J'ai mis les gaz à fond, j'regarde plus dans le rétro" },
+            { section: "REFRAIN", text: "Billets violets dans la poche, on fait monter le niveau" },
+            { section: "REFRAIN", text: "C’est la vie de rockstar, ouais, la rue nous appelle (elle nous appelle)" },
+            { section: "REFRAIN", text: "Même sous la pluie, on cherche toujours l'étincelle (ouais, ouais)" },
+            { section: "OUTRO", text: "(Han, han, han)" },
+            { section: "OUTRO", text: "Ouais, la rue ne dort jamais (Grrr, paw)" },
+            { section: "OUTRO", text: "On fait le taf, on disparaît..." },
+            { section: "OUTRO", text: "(Fade out)" }
           ]
         }
       };
 
-      /* PAR DÉFAUT À L'ARRIVÉE : ROULETTE RUSSE + FULL */
-      var activeSongKey = 'roulette';
-      var activeAudioMode = 'full';
-      var isLocalFileLoaded = false;
+      /* PAR DÉFAUT : ROULETTE RUSSE + FULL */
+      var activeSongKey = "roulette";
+      var activeAudioMode = "full";
       var currentKaraokeData = catalogSongs.roulette.lyrics.slice();
       var customTimes = [];
       var tapSyncActive = false;
@@ -681,190 +656,25 @@
       var renderedLines = [];
       var activeLine = -1;
 
-      function selectCatalogSong(songKey) {
-        if (!catalogSongs[songKey]) return;
-        if (tapSyncActive) toggleTapSync();
-
-        activeSongKey = songKey;
-        isLocalFileLoaded = false;
-        var song = catalogSongs[songKey];
-
-        document.querySelectorAll('.song-card-btn').forEach(function (b) {
-          b.classList.toggle('active', b.dataset.song === songKey);
-        });
-
-        document.querySelectorAll('.mode').forEach(function (b) {
-          b.classList.toggle('active', b.dataset.type === activeAudioMode);
-        });
-
-        document.getElementById('mode-full').dataset.src = song.files.full;
-        document.getElementById('mode-rhythm').dataset.src = song.files.rhythm;
-        document.getElementById('mode-vocals').dataset.src = song.files.vocals;
-
-        currentKaraokeData = song.lyrics.slice();
-        customTimes = [];
-        loadSavedTimings();
-
-        document.getElementById('karaokeTitle').textContent = '🎤 Studio Écoute & Karaoké — ' + song.title;
-        buildKaraokeDOM();
-
-        var targetFile = song.files[activeAudioMode] || song.files.full;
-        player.pause();
-        player.currentTime = 0;
-        player.src = targetFile;
-        player.load();
-        playerStatus.textContent = '✅ Morceau actif : ' + song.title + ' (' + targetFile + ')';
-      }
-
-      document.querySelectorAll('.song-card-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          selectCatalogSong(btn.dataset.song);
-        });
-      });
-
-      document.querySelectorAll('.mode').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var playing = !player.paused;
-          var savedTime = isLocalFileLoaded ? 0 : (player.currentTime || 0);
-          isLocalFileLoaded = false;
-          activeAudioMode = btn.dataset.type || 'full';
-          var newSrc = btn.dataset.src;
-
-          document.querySelectorAll('.mode').forEach(function (b) {
-            b.classList.toggle('active', b === btn);
-          });
-
-          player.src = newSrc;
-          player.load();
-          playerStatus.textContent = '✅ Mode sélectionné : ' + newSrc;
-
-          player.addEventListener('loadedmetadata', function onLoaded() {
-            player.removeEventListener('loadedmetadata', onLoaded);
-            if (savedTime > 0 && savedTime < player.duration) {
-              player.currentTime = savedTime;
-            }
-            if (playing) player.play().catch(function () {});
-          });
-        });
-      });
-
-      document.getElementById('localAudioInput').addEventListener('change', function (e) {
-        var file = e.target.files[0];
-        if (!file) return;
-        isLocalFileLoaded = true;
-        document.querySelectorAll('.mode').forEach(function (b) { b.classList.remove('active'); });
-        player.src = URL.createObjectURL(file);
-        player.load();
-        player.play().catch(function () {});
-        playerStatus.textContent = '📂 Audio local chargé : ' + file.name;
-      });
-
-      player.addEventListener('error', function () {
-        var activeBtn = document.querySelector('.mode.active');
-        var fileName = activeBtn ? activeBtn.dataset.src : 'audio';
-        playerStatus.textContent = '⚠️ Fichier audio introuvable sur GitHub : ' + fileName + ' (vérifie le nom sur ton dépôt ou utilise "Importer un MP3 local").';
-      });
-
-      document.getElementById('editLyricsBtn').addEventListener('click', function () {
-        var formatted = [];
-        var lastSec = '';
-        currentKaraokeData.forEach(function (item) {
-          if (item.section !== lastSec) {
-            if (formatted.length > 0) formatted.push('');
-            formatted.push('[' + item.section + ']');
-            lastSec = item.section;
-          }
-          formatted.push(item.text);
-        });
-        document.getElementById('songTitle').value = catalogSongs[activeSongKey] ? catalogSongs[activeSongKey].title : 'Mon Morceau';
-        lyricsEditor.value = formatted.join('\n');
-        document.getElementById('atlas-ia-music').scrollIntoView({ behavior: 'smooth' });
-        aiStatus.textContent = "✏️ Paroles chargées dans l'éditeur !";
-      });
-
-      /* TAP-SYNC */
-      function toggleTapSync() {
-        tapSyncActive = !tapSyncActive;
-        var btn = document.getElementById('tapSyncBtn');
-        var nextBtn = document.getElementById('tapNextBtn');
-        if (tapSyncActive) {
-          tapCursor = 0;
-          customTimes = new Array(currentKaraokeData.length).fill(0);
-          btn.classList.add('active');
-          btn.textContent = '⏹️ Terminer';
-          nextBtn.style.display = 'inline-flex';
-          player.currentTime = 0;
-          player.play().catch(function () {});
-          playerStatus.textContent = '🎯 Clique sur « Ligne suivante » (ou Espace) au début de chaque phrase.';
-        } else {
-          btn.classList.remove('active');
-          btn.textContent = '🎯 Caler les paroles (Tap-Sync)';
-          nextBtn.style.display = 'none';
-          playerStatus.textContent = '✅ Calage terminé !';
-        }
-      }
-
-      function recordTapTimestamp() {
-        if (!tapSyncActive || tapCursor >= currentKaraokeData.length) return;
-        customTimes[tapCursor] = Number(player.currentTime.toFixed(2));
-        renderedLines.forEach(function (el, i) { el.classList.toggle('active', i === tapCursor); });
-        playerStatus.textContent = '🎯 Ligne ' + (tapCursor + 1) + '/' + currentKaraokeData.length + ' calée à ' + customTimes[tapCursor] + 's';
-        tapCursor++;
-        if (tapCursor >= currentKaraokeData.length) toggleTapSync();
-      }
-
-      document.getElementById('tapSyncBtn').addEventListener('click', toggleTapSync);
-      document.getElementById('tapNextBtn').addEventListener('click', recordTapTimestamp);
-
-      document.getElementById('saveSyncBtn').addEventListener('click', function () {
-        if (customTimes.length === currentKaraokeData.length) {
-          safeSet('atlas_karaoke_timings_' + activeSongKey, JSON.stringify(customTimes));
-          playerStatus.textContent = '💾 Synchronisation sauvegardée !';
-        } else {
-          playerStatus.textContent = "⚠️ Lance d'abord le calage Tap-Sync.";
-        }
-      });
-
-      document.getElementById('clearSyncBtn').addEventListener('click', function () {
-        customTimes = [];
-        safeRemove('atlas_karaoke_timings_' + activeSongKey);
-        playerStatus.textContent = '🔄 Synchro auto restaurée.';
-      });
-
-      function loadSavedTimings() {
-        var saved = safeGet('atlas_karaoke_timings_' + activeSongKey, '');
-        if (saved) {
-          try {
-            var parsed = JSON.parse(saved);
-            if (Array.isArray(parsed) && parsed.length === currentKaraokeData.length) customTimes = parsed;
-          } catch (e) {}
-        }
-      }
-
-      /* KARAOKÉ DOM & DÉFILEMENT */
       function buildKaraokeDOM() {
-        karaokeBox.innerHTML = '';
+        karaokeBox.innerHTML = "";
         renderedLines = [];
         activeLine = -1;
         currentKaraokeData.forEach(function (item, i) {
           if (i === 0 || item.section !== currentKaraokeData[i - 1].section) {
-            var label = document.createElement('div');
-            label.className = 'k-section';
-            label.textContent = '[ ' + item.section + ' ]';
-            karaokeBox.appendChild(label);
+            var sec = document.createElement("div");
+            sec.className = "k-section";
+            sec.textContent = "[ " + item.section + " ]";
+            karaokeBox.appendChild(sec);
           }
-          var el = document.createElement('div');
-          el.className = 'k-line';
-          el.addEventListener('click', function () {
-            player.currentTime = getLineStartTime(i);
-            if (player.paused) player.play().catch(function () {});
-          });
+          var el = document.createElement("div");
+          el.className = "k-line";
+          el.setAttribute("data-line-idx", String(i));
           item.text.split(/(\s+)/).forEach(function (part) {
-            if (/^\s+$/.test(part)) {
-              el.appendChild(document.createTextNode(part));
-            } else {
-              var span = document.createElement('span');
-              span.className = 'word';
+            if (/^\s+$/.test(part)) el.appendChild(document.createTextNode(part));
+            else {
+              var span = document.createElement("span");
+              span.className = "word";
               span.textContent = part;
               el.appendChild(span);
             }
@@ -874,98 +684,538 @@
         });
       }
 
-      function getTotalDuration() {
+      function getDuration() {
         return (player.duration && !isNaN(player.duration) && player.duration > 0) ? player.duration : 108;
       }
 
-      function getLineStartTime(index) {
-        if (customTimes.length === currentKaraokeData.length && typeof customTimes[index] === 'number') return customTimes[index];
-        return (index / currentKaraokeData.length) * getTotalDuration();
+      function getStart(i) {
+        if (customTimes.length === currentKaraokeData.length && typeof customTimes[i] === "number") return customTimes[i];
+        return (i / currentKaraokeData.length) * getDuration();
       }
 
-      function getLineEndTime(index) {
-        if (customTimes.length === currentKaraokeData.length) return (index + 1 < customTimes.length) ? customTimes[index + 1] : getTotalDuration();
-        return ((index + 1) / currentKaraokeData.length) * getTotalDuration();
+      function getEnd(i) {
+        if (customTimes.length === currentKaraokeData.length) return (i + 1 < customTimes.length) ? customTimes[i + 1] : getDuration();
+        return ((i + 1) / currentKaraokeData.length) * getDuration();
       }
 
-      player.addEventListener('timeupdate', function () {
-        var t = player.currentTime;
-        if (!player.paused) pulseVisualizer(1);
-        var idx = 0;
-        if (customTimes.length === currentKaraokeData.length) {
-          for (var i = 0; i < customTimes.length; i++) {
-            if (t >= customTimes[i]) idx = i; else break;
+      function loadTimings() {
+        var s = safeGet("atlas_timings_" + activeSongKey, "");
+        if (!s) return;
+        try {
+          var arr = JSON.parse(s);
+          if (Array.isArray(arr) && arr.length === currentKaraokeData.length) customTimes = arr;
+        } catch (e) {}
+      }
+
+      function selectSong(key) {
+        if (!catalogSongs[key]) return;
+        if (tapSyncActive) toggleTapSync();
+        activeSongKey = key;
+        var song = catalogSongs[key];
+
+        document.querySelectorAll(".song-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-song") === key);
+        });
+
+        document.getElementById("mode-full").setAttribute("data-src", song.files.full);
+        document.getElementById("mode-rhythm").setAttribute("data-src", song.files.rhythm);
+        document.getElementById("mode-vocals").setAttribute("data-src", song.files.vocals);
+
+        currentKaraokeData = song.lyrics.slice();
+        customTimes = [];
+        loadTimings();
+        document.getElementById("karaokeTitle").textContent = "🎤 Studio Écoute & Karaoké — " + song.title;
+        buildKaraokeDOM();
+
+        var file = song.files[activeAudioMode] || song.files.full;
+        player.pause();
+        player.currentTime = 0;
+        player.src = file;
+        player.load();
+        playerStatus.textContent = "✅ Morceau chargé : " + song.title + " (" + file + ")";
+      }
+
+      function selectMode(btn) {
+        var wasPlaying = !player.paused;
+        var t = player.currentTime || 0;
+        activeAudioMode = btn.getAttribute("data-type") || "full";
+        var file = btn.getAttribute("data-src");
+
+        document.querySelectorAll(".mode-btn").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+
+        player.src = file;
+        player.load();
+        playerStatus.textContent = "✅ Version activée : " + file;
+        player.play().then(function () {
+          if (t > 0 && t < player.duration) player.currentTime = t;
+        }).catch(function () {
+          if (wasPlaying) playerStatus.textContent = "⚠️ Appuie sur Lecture (▶️) du lecteur audio.";
+        });
+      }
+
+      function toggleTapSync() {
+        tapSyncActive = !tapSyncActive;
+        var btn = document.getElementById("tapSyncBtn");
+        var next = document.getElementById("tapNextBtn");
+        if (tapSyncActive) {
+          tapCursor = 0;
+          customTimes = new Array(currentKaraokeData.length).fill(0);
+          btn.classList.add("active");
+          btn.textContent = "⏹️ Terminer";
+          next.style.display = "inline-flex";
+          player.currentTime = 0;
+          player.play().catch(function () {});
+          playerStatus.textContent = "🎯 Appuie sur « Ligne suivante » au début de chaque phrase.";
+        } else {
+          btn.classList.remove("active");
+          btn.textContent = "🎯 Caler les paroles (Tap-Sync)";
+          next.style.display = "none";
+          playerStatus.textContent = "✅ Calage terminé !";
+        }
+      }
+
+      function recordTap() {
+        if (!tapSyncActive || tapCursor >= currentKaraokeData.length) return;
+        customTimes[tapCursor] = Number(player.currentTime.toFixed(2));
+        renderedLines.forEach(function (el, i) { el.classList.toggle("active", i === tapCursor); });
+        playerStatus.textContent = "🎯 Ligne " + (tapCursor + 1) + "/" + currentKaraokeData.length + " calée à " + customTimes[tapCursor] + "s";
+        tapCursor++;
+        if (tapCursor >= currentKaraokeData.length) toggleTapSync();
+      }
+
+      /* AUDIO SYNTHÉTISEUR (BEATMAKER + PADS) */
+      var audioCtx = null;
+      var beatTimer = null;
+      var step = 0;
+      var tracks = { "808": true, snare: true, hat: true, chord: true };
+
+      function ensureAudio(cb) {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) {
+          musicStatus.textContent = "⚠️ Audio Web non supporté sur ce navigateur.";
+          return;
+        }
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().then(cb).catch(cb);
+        } else {
+          cb();
+        }
+      }
+
+      function playSound(type, freq) {
+        ensureAudio(function () {
+          var now = audioCtx.currentTime;
+          var f = freq || 55;
+          if (type === "808") {
+            var osc = audioCtx.createOscillator();
+            var g = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(f * 2.2, now);
+            osc.frequency.exponentialRampToValueAtTime(f, now + 0.08);
+            g.gain.setValueAtTime(0.95, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+            osc.connect(g); g.connect(audioCtx.destination);
+            osc.start(now); osc.stop(now + 0.5);
+            pulseViz(1.3);
+          } else if (type === "snare") {
+            var buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.14, audioCtx.sampleRate);
+            var d = buf.getChannelData(0);
+            for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+            var src = audioCtx.createBufferSource(); src.buffer = buf;
+            var g = audioCtx.createGain();
+            g.gain.setValueAtTime(0.45, now);
+            g.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
+            src.connect(g); g.connect(audioCtx.destination);
+            src.start(now);
+            pulseViz(1.1);
+          } else if (type === "hat") {
+            var buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.03, audioCtx.sampleRate);
+            var d = buf.getChannelData(0);
+            for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+            var src = audioCtx.createBufferSource(); src.buffer = buf;
+            var g = audioCtx.createGain();
+            g.gain.setValueAtTime(0.14, now);
+            g.gain.exponentialRampToValueAtTime(0.005, now + 0.03);
+            src.connect(g); g.connect(audioCtx.destination);
+            src.start(now);
+            pulseViz(0.6);
+          } else if (type === "chord") {
+            [f, f * 1.189, f * 1.498].forEach(function (n) {
+              var osc = audioCtx.createOscillator();
+              var g = audioCtx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(n, now);
+              g.gain.setValueAtTime(0.08, now);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+              osc.connect(g); g.connect(audioCtx.destination);
+              osc.start(now); osc.stop(now + 0.8);
+            });
+          }
+        });
+      }
+
+      function hitPad(idx) {
+        var el = document.querySelector('.pad[data-pad="' + idx + '"]');
+        if (el) {
+          el.classList.add("hit");
+          setTimeout(function () { el.classList.remove("hit"); }, 120);
+        }
+        var map = [
+          function () { playSound("808", 43.65); },
+          function () { playSound("808", 65.41); },
+          function () { playSound("snare"); },
+          function () { playSound("hat"); },
+          function () { playSound("chord", 261.63); },
+          function () { playSound("chord", 220); },
+          function () { playSound("chord", 174.61); },
+          function () { playSound("chord", 233.08); }
+        ];
+        if (map[idx]) {
+          map[idx]();
+          musicStatus.textContent = "🥁 Pad " + (idx + 1) + " déclenché (monte le volume si le téléphone est en silencieux)";
+        }
+      }
+
+      function startBeat() {
+        ensureAudio(function () {
+          var bpm = parseInt(document.getElementById("beatTempo").value, 10) || 140;
+          var style = document.getElementById("beatStyle").value;
+          var ms = (60 / bpm / 2) * 1000;
+          step = 0;
+          var notes = style === "atlas" ? [55, 58.27, 69.30, 55] : [55, 55, 43.65, 49];
+          beatTimer = setInterval(function () {
+            var s = step % 8;
+            var bar = Math.floor(step / 8) % 4;
+            if (tracks.hat) playSound("hat");
+            if (tracks.chord && s === 0) playSound("chord", notes[bar] * 4);
+            if (style === "drill") {
+              if (tracks["808"] && (s === 0 || s === 3 || s === 6)) playSound("808", notes[bar]);
+              if (tracks.snare && (s === 4 || s === 7)) playSound("snare");
+            } else {
+              if (tracks["808"] && (s === 0 || s === 3 || s === 5)) playSound("808", notes[bar]);
+              if (tracks.snare && (s === 2 || s === 6)) playSound("snare");
+            }
+            step++;
+          }, ms);
+          document.getElementById("toggleBeatBtn").textContent = "⏹️ Arrêter l'instrumentale";
+          musicStatus.textContent = "🎹 Instrumentale en cours (" + bpm + " BPM)...";
+        });
+      }
+
+      function stopBeat() {
+        clearInterval(beatTimer);
+        beatTimer = null;
+        bars.forEach(function (b) { b.style.height = "7px"; });
+        document.getElementById("toggleBeatBtn").textContent = "▶️ Lancer l'instrumentale";
+        musicStatus.textContent = "⏹️ Instrumentale arrêtée.";
+      }
+
+      /* GÉNÉRATEUR PAROLES IA (AVEC TIMEOUT 6S) */
+      async function generateLyrics() {
+        var btn = document.getElementById("generateLyricsBtn");
+        var title = document.getElementById("songTitle").value.trim() || "L'Or de l'Atlas";
+        var theme = document.getElementById("songTheme").value.trim() || "la réussite et la loyauté";
+        var style = document.getElementById("songStyle").value;
+        var mood = document.getElementById("songMood").value;
+        var lang = document.getElementById("songLang").value;
+        var idea = document.getElementById("songIdea").value.trim();
+
+        btn.disabled = true;
+        btn.textContent = "⏳ Écriture en cours...";
+        aiStatus.textContent = "⏳ Génération des paroles en cours...";
+
+        var prompt = "Écris une chanson de " + style + " (" + mood + ") en " + lang + " intitulée \"" + title + "\" sur : " + theme + ". " + (idea ? "Idée : " + idea : "") + " Balises : [INTRO], [COUPLET 1], [REFRAIN], [COUPLET 2], [REFRAIN], [OUTRO].";
+
+        try {
+          var ctrl = new AbortController();
+          var to = setTimeout(function () { ctrl.abort(); }, 6000);
+          var res = await fetch("https://text.pollinations.ai/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: ctrl.signal,
+            body: JSON.stringify({ messages: [{ role: "user", content: prompt }], model: "openai" })
+          });
+          clearTimeout(to);
+          if (!res.ok) throw new Error("err");
+          var txt = await res.text();
+          if (!txt || txt.length < 40) throw new Error("short");
+          lyricsEditor.value = txt.trim();
+          aiStatus.textContent = "✅ Paroles générées par l'IA !";
+        } catch (e) {
+          var hook = idea || ("On vise le sommet, " + title + " gravé dans la pierre");
+          lyricsEditor.value = "[INTRO]\n(Atlas Rap Studio)\n" + hook + "\n\n[COUPLET 1]\nMinuit sonne sur la ville, regard fixé sur l'objectif\nChaque étape est calculée, chaque mouvement est décisif\nLe thème c'est " + theme + ", gravé dans la mémoire\nMême dans l'ombre la plus dense, on finit par y croire\n\n[REFRAIN]\nC'est " + title + ", couronne sur la tête et cœur blindé\nPartis de zéro mais jamais on n'a plié\n" + hook + "\n\n[COUPLET 2]\nDe Marrakech à Casa, même énergie, même mentale\nOn vise le sommet, on veut la couronne royale\n\n[OUTRO]\nAtlas Rap Studio, Maroc 2040...";
+          aiStatus.textContent = "✅ Paroles générées !";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "✨ Générer mes paroles avec l'IA";
+        }
+      }
+
+      /* MICRO */
+      var recorder = null;
+      var chunks = [];
+      var recording = false;
+
+      async function toggleMic() {
+        var btn = document.getElementById("recordMicBtn");
+        var audioEl = document.getElementById("recordedAudioPlayer");
+        var dl = document.getElementById("downloadAudioLink");
+
+        if (!recording) {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            musicStatus.textContent = "⚠️ Micro non disponible sur ce navigateur.";
+            return;
+          }
+          try {
+            var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            chunks = [];
+            recorder = new MediaRecorder(stream);
+            recorder.ondataavailable = function (e) { if (e.data.size > 0) chunks.push(e.data); };
+            recorder.onstop = function () {
+              var url = URL.createObjectURL(new Blob(chunks, { type: "audio/webm" }));
+              audioEl.src = url;
+              audioEl.style.display = "inline-block";
+              dl.href = url;
+              dl.style.display = "inline-flex";
+              stream.getTracks().forEach(function (t) { t.stop(); });
+              musicStatus.textContent = "✅ Prise enregistrée !";
+            };
+            recorder.start();
+            recording = true;
+            btn.textContent = "⏹️ Arrêter";
+            btn.classList.add("recording");
+            musicStatus.textContent = "🎙️ Enregistrement en cours...";
+          } catch (err) {
+            musicStatus.textContent = "⚠️ Autorise l'accès au micro dans ton navigateur.";
           }
         } else {
-          idx = Math.min(currentKaraokeData.length - 1, Math.floor((t / getTotalDuration()) * currentKaraokeData.length));
+          recorder.stop();
+          recording = false;
+          btn.textContent = "🎙️ Enregistrer ma voix";
+          btn.classList.remove("recording");
+        }
+      }
+
+      /* PROJETS */
+      function getProjects() {
+        try { return JSON.parse(safeGet("atlas_projects", "[]")) || []; } catch (e) { return []; }
+      }
+
+      function renderProjects() {
+        var list = document.getElementById("projectsList");
+        var projs = getProjects();
+        document.getElementById("projectCount").textContent = projs.length + " projet(s)";
+        if (projs.length === 0) {
+          list.innerHTML = '<p style="color: var(--text-muted);">Aucun projet sauvegardé.</p>';
+          return;
+        }
+        list.innerHTML = projs.map(function (p) {
+          return '<div class="proj-item"><h4>' + p.title + '</h4><div class="proj-meta">' + p.style + ' • ' + p.date + '</div><div class="proj-prev">' + p.lyrics + '</div><div class="toolbar"><button type="button" class="btn" data-action="open-project" data-id="' + p.id + '">Ouvrir</button><button type="button" class="btn" data-action="delete-project" data-id="' + p.id + '">Supprimer</button></div></div>';
+        }).join("");
+      }
+
+      /* DÉLÉGATION GLOBALE DE TOUS LES CLICS */
+      document.addEventListener("click", function (e) {
+        var lineEl = e.target.closest(".k-line");
+        if (lineEl) {
+          var idx = parseInt(lineEl.getAttribute("data-line-idx"), 10);
+          player.currentTime = getStart(idx);
+          if (player.paused) player.play().catch(function () {});
+          return;
         }
 
-        if (idx !== activeLine) {
-          renderedLines.forEach(function (el, i) { el.classList.toggle('active', i === idx); });
-          activeLine = idx;
-          if (renderedLines[idx]) {
-            var boxRect = karaokeBox.getBoundingClientRect();
-            var lineRect = renderedLines[idx].getBoundingClientRect();
-            karaokeBox.scrollTop += (lineRect.top - boxRect.top) - (karaokeBox.clientHeight / 2) + (renderedLines[idx].clientHeight / 2);
+        var el = e.target.closest("[data-action]");
+        if (!el) return;
+        var act = el.getAttribute("data-action");
+
+        if (act === "select-song") selectSong(el.getAttribute("data-song"));
+        else if (act === "select-mode") selectMode(el);
+        else if (act === "edit-lyrics") {
+          var out = [], last = "";
+          currentKaraokeData.forEach(function (it) {
+            if (it.section !== last) { if (out.length) out.push(""); out.push("[" + it.section + "]"); last = it.section; }
+            out.push(it.text);
+          });
+          document.getElementById("songTitle").value = catalogSongs[activeSongKey] ? catalogSongs[activeSongKey].title : "Mon Morceau";
+          lyricsEditor.value = out.join("\n");
+          document.getElementById("atlas-ia-music").scrollIntoView({ behavior: "smooth" });
+          aiStatus.textContent = "✏️ Paroles envoyées dans l'éditeur !";
+        }
+        else if (act === "toggle-tapsync") toggleTapSync();
+        else if (act === "tap-next") recordTap();
+        else if (act === "save-sync") {
+          if (customTimes.length === currentKaraokeData.length) {
+            safeSet("atlas_timings_" + activeSongKey, JSON.stringify(customTimes));
+            playerStatus.textContent = "💾 Synchronisation sauvegardée !";
+          } else playerStatus.textContent = "⚠️ Lance d'abord Tap-Sync.";
+        }
+        else if (act === "clear-sync") {
+          customTimes = [];
+          safeDel("atlas_timings_" + activeSongKey);
+          playerStatus.textContent = "🔄 Synchro automatique restaurée.";
+        }
+        else if (act === "random-idea") {
+          var ideas = [
+            { title: "L'Or de l'Atlas", theme: "Ascension depuis zéro", style: "Atlas Gnawa Trap", mood: "Motivante", idea: "On a traversé l'hiver sans manteau, aujourd'hui on signe en lettres d'or." },
+            { title: "Couronne & Cicatrices", theme: "Loyauté et réussite", style: "Drill", mood: "Énergique", idea: "Ceux qui doutaient hier demandent l'heure aujourd'hui." }
+          ];
+          var pick = ideas[Math.floor(Math.random() * ideas.length)];
+          document.getElementById("songTitle").value = pick.title;
+          document.getElementById("songTheme").value = pick.theme;
+          document.getElementById("songStyle").value = pick.style;
+          document.getElementById("songMood").value = pick.mood;
+          document.getElementById("songIdea").value = pick.idea;
+          aiStatus.textContent = "💡 Idée chargée !";
+        }
+        else if (act === "generate-lyrics") generateLyrics();
+        else if (act === "copy-lyrics") {
+          if (!lyricsEditor.value.trim()) return;
+          if (navigator.clipboard) navigator.clipboard.writeText(lyricsEditor.value).catch(function () {});
+          aiStatus.textContent = "📋 Paroles copiées !";
+        }
+        else if (act === "save-project") {
+          var lyr = lyricsEditor.value.trim();
+          if (!lyr) { aiStatus.textContent = "⚠️ Écris des paroles avant de sauvegarder."; return; }
+          var projs = getProjects();
+          projs.unshift({ id: String(Date.now()), title: document.getElementById("songTitle").value.trim() || "Sans titre", style: document.getElementById("songStyle").value, date: new Date().toLocaleDateString("fr-FR"), lyrics: lyr });
+          safeSet("atlas_projects", JSON.stringify(projs));
+          aiStatus.textContent = "💾 Projet sauvegardé !";
+          renderProjects();
+        }
+        else if (act === "send-karaoke") {
+          var raw = lyricsEditor.value.trim();
+          if (!raw) { aiStatus.textContent = "⚠️ Écris des paroles d'abord."; return; }
+          var parsed = [], sec = "COUPLET";
+          raw.split("\n").map(function (l) { return l.trim(); }).filter(Boolean).forEach(function (line) {
+            if (/^\[.*\]$/.test(line)) sec = line.replace(/[\[\]]/g, "").toUpperCase();
+            else parsed.push({ section: sec, text: line });
+          });
+          if (!parsed.length) return;
+          activeSongKey = "custom";
+          document.querySelectorAll(".song-btn").forEach(function (b) { b.classList.remove("active"); });
+          currentKaraokeData = parsed;
+          customTimes = [];
+          document.getElementById("karaokeTitle").textContent = "🎤 Karaoké — " + (document.getElementById("songTitle").value.trim() || "Création IA");
+          buildKaraokeDOM();
+          document.getElementById("studio-karaoke").scrollIntoView({ behavior: "smooth" });
+        }
+        else if (act === "cert-author") {
+          var txt = lyricsEditor.value.trim();
+          if (!txt) { aiStatus.textContent = "⚠️ Écris des paroles avant."; return; }
+          var t = document.getElementById("songTitle").value.trim() || "Sans titre";
+          var cert = "CERTIFICAT ATLAS 2040\nTitre : " + t + "\nDate : " + new Date().toLocaleString("fr-FR") + "\n\n" + txt;
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([cert], { type: "text/plain;charset=utf-8" }));
+          a.download = "certificat-atlas.txt";
+          a.click();
+          aiStatus.textContent = "📜 Certificat téléchargé !";
+        }
+        else if (act === "toggle-track") {
+          var trk = el.getAttribute("data-track");
+          tracks[trk] = !tracks[trk];
+          el.classList.toggle("muted", !tracks[trk]);
+        }
+        else if (act === "hit-pad") hitPad(parseInt(el.getAttribute("data-pad"), 10));
+        else if (act === "toggle-beat") { if (beatTimer) stopBeat(); else startBeat(); }
+        else if (act === "read-lyrics") {
+          var clean = lyricsEditor.value.replace(/\[.*?\]/g, "").trim();
+          if (!clean) { musicStatus.textContent = "⚠️ Écris des paroles d'abord."; return; }
+          if (!beatTimer) startBeat();
+          if (window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(clean);
+            u.lang = "fr-FR";
+            window.speechSynthesis.speak(u);
           }
         }
+        else if (act === "stop-speech") { if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+        else if (act === "export-txt") {
+          var content = lyricsEditor.value.trim();
+          if (!content) return;
+          var name = document.getElementById("songTitle").value.trim() || "atlas-rap";
+          var link = document.createElement("a");
+          link.href = URL.createObjectURL(new Blob([name.toUpperCase() + "\n\n" + content], { type: "text/plain;charset=utf-8" }));
+          link.download = name.toLowerCase().replace(/\s+/g, "-") + ".txt";
+          link.click();
+        }
+        else if (act === "toggle-mic") toggleMic();
+        else if (act === "open-project") {
+          var id = el.getAttribute("data-id");
+          var p = getProjects().find(function (x) { return String(x.id) === id; });
+          if (p) {
+            document.getElementById("songTitle").value = p.title;
+            lyricsEditor.value = p.lyrics;
+            document.getElementById("atlas-ia-music").scrollIntoView({ behavior: "smooth" });
+          }
+        }
+        else if (act === "delete-project") {
+          var delId = el.getAttribute("data-id");
+          safeSet("atlas_projects", JSON.stringify(getProjects().filter(function (x) { return String(x.id) !== delId; })));
+          renderProjects();
+        }
+      });
 
+      document.getElementById("localAudioInput").addEventListener("change", function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        document.querySelectorAll(".mode-btn").forEach(function (b) { b.classList.remove("active"); });
+        player.src = URL.createObjectURL(file);
+        player.load();
+        player.play().catch(function () {});
+        playerStatus.textContent = "📂 Fichier local chargé : " + file.name;
+      });
+
+      player.addEventListener("error", function () {
+        var actBtn = document.querySelector(".mode-btn.active");
+        var f = actBtn ? actBtn.getAttribute("data-src") : "audio";
+        playerStatus.textContent = "❌ Fichier introuvable sur GitHub : " + f + " (ajoute-le sur GitHub ou utilise Importer MP3 local).";
+      });
+
+      player.addEventListener("timeupdate", function () {
+        var t = player.currentTime;
+        if (!player.paused) pulseViz(1);
+        var idx = 0;
+        if (customTimes.length === currentKaraokeData.length) {
+          for (var i = 0; i < customTimes.length; i++) { if (t >= customTimes[i]) idx = i; else break; }
+        } else {
+          idx = Math.min(currentKaraokeData.length - 1, Math.floor((t / getDuration()) * currentKaraokeData.length));
+        }
+        if (idx !== activeLine) {
+          renderedLines.forEach(function (el, i) { el.classList.toggle("active", i === idx); });
+          activeLine = idx;
+          if (renderedLines[idx]) {
+            var bRect = karaokeBox.getBoundingClientRect();
+            var lRect = renderedLines[idx].getBoundingClientRect();
+            karaokeBox.scrollTop += (lRect.top - bRect.top) - (karaokeBox.clientHeight / 2) + (renderedLines[idx].clientHeight / 2);
+          }
+        }
         if (idx < 0 || !renderedLines[idx]) return;
-        var start = getLineStartTime(idx);
-        var end = Math.max(start + 0.2, getLineEndTime(idx));
+        var start = getStart(idx);
+        var end = Math.max(start + 0.2, getEnd(idx));
         var p = Math.max(0, Math.min(0.999, (t - start) / (end - start)));
-        var words = Array.from(renderedLines[idx].querySelectorAll('.word'));
-        var currentWord = Math.min(words.length - 1, Math.floor(p * words.length));
+        var words = Array.from(renderedLines[idx].querySelectorAll(".word"));
+        var cur = Math.min(words.length - 1, Math.floor(p * words.length));
         words.forEach(function (w, i) {
-          w.classList.toggle('done', i < currentWord);
-          w.classList.toggle('current', i === currentWord);
+          w.classList.toggle("done", i < cur);
+          w.classList.toggle("current", i === cur);
         });
       });
 
-      player.addEventListener('pause', function () {
-        bars.forEach(function (b) { b.style.height = '8px'; });
+      player.addEventListener("pause", function () { bars.forEach(function (b) { b.style.height = "7px"; }); });
+
+      window.addEventListener("keydown", function (e) {
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+        if (tapSyncActive && e.code === "Space") { e.preventDefault(); recordTap(); }
+        if (e.key >= "1" && e.key <= "8") hitPad(parseInt(e.key, 10) - 1);
       });
 
-      /* GÉNÉRATEUR DE PAROLES IA */
-      document.getElementById('ideaBtn').addEventListener('click', function () {
-        var ideas = [
-          { title: "L'Or de l'Atlas", theme: 'Ascension depuis zéro et détermination', style: 'Atlas Gnawa Trap', mood: 'Motivante', idea: "On a traversé l'hiver sans manteau, aujourd'hui on signe en lettres d'or." },
-          { title: 'Couronne & Cicatrices', theme: 'Loyauté, résilience et réussite', style: 'Drill', mood: 'Énergique', idea: "Ceux qui doutaient hier demandent l'heure aujourd'hui." }
-        ];
-        var pick = ideas[Math.floor(Math.random() * ideas.length)];
-        document.getElementById('songTitle').value = pick.title;
-        document.getElementById('songTheme').value = pick.theme;
-        document.getElementById('songStyle').value = pick.style;
-        document.getElementById('songMood').value = pick.mood;
-        document.getElementById('songIdea').value = pick.idea;
-        aiStatus.textContent = '💡 Idée chargée !';
-      });
-
-      document.getElementById('generateLyricsBtn').addEventListener('click', async function () {
-        var btn = this;
-        var title = document.getElementById('songTitle').value.trim() || "L'Or de l'Atlas";
-        var theme = document.getElementById('songTheme').value.trim() || 'la détermination et la réussite';
-        var style = document.getElementById('songStyle').value;
-        var mood = document.getElementById('songMood').value;
-        var lang = document.getElementById('songLang').value;
-        var idea = document.getElementById('songIdea').value.trim();
-
-        btn.disabled = true;
-        btn.textContent = '⏳ Écriture en cours...';
-        aiStatus.textContent = 'Génération des paroles...';
-
-        var prompt = 'Écris une chanson de ' + style + ' (' + mood + ') en ' + lang + ' intitulée "' + title + '" sur le thème : ' + theme + '. ' + (idea ? 'Idée : ' + idea : '') + ' Utilise les balises [INTRO], [COUPLET 1], [REFRAIN], [COUPLET 2], [REFRAIN], [CONCLUSION].';
-
-        try {
-          var res = await fetch('https://text.pollinations.ai/', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ messages: [{ role: 'user', content: prompt }], model: 'openai' })
-          });
-          if (!res.ok) throw new Error('err');
-          var txt = await res.text();
-          if (!txt || txt.length < 40) throw new Error('short');
-          lyricsEditor.value = txt.trim();
-          aiStatus.textContent = '✅ Paroles générées !';
-        } catch (e) {
-          var hook = idea ||
+      loadTimings();
+      buildKaraokeDOM();
+      renderProjects();
+    })();
+  </script>
+</body>
+</html>
