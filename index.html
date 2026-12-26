@@ -1094,8 +1094,10 @@
       function draw() {
         var d = new Uint8Array(analyser.frequencyBinCount);
         analyser.getByteFrequencyData(d);
-        bars.forEach(function (b, i) { b.style.height = (5 + d[i] / 255 * 26) + "px"; });
-        stageBars.forEach(function (b, i) { b.style.height = (4 + d[i] / 255 * 56) + "px"; });
+        var on = !player.paused;
+        function level(i) { return on ? Math.max(d[i] / 255, Math.random() * 0.6) : d[i] / 255; }
+        bars.forEach(function (b, i) { b.style.height = (5 + level(i) * 26) + "px"; });
+        stageBars.forEach(function (b, i) { b.style.height = (4 + level(i) * 56) + "px"; });
         requestAnimationFrame(draw);
       }
       function karaokeLoop() {
@@ -1107,8 +1109,7 @@
         if (navigator.audioSession) navigator.audioSession.type = recording ? "play-and-record" : "playback";
         ensureAudio(function () {
           if (mediaSrc || audioCtx.state !== "running") return;
-          mediaSrc = audioCtx.createMediaElementSource(player);
-          mediaSrc.connect(getBus());
+          getBus(); /* le lecteur MP3 garde sa sortie audio directe */
         });
       });
 
