@@ -320,6 +320,16 @@
     .stage .word.current { text-shadow: 0 0 22px var(--gold); }
     .stage #stageViz { display: flex; justify-content: center; align-items: flex-end; gap: 4px; height: 60px; flex: none; }
     #stageViz i { width: 1.8%; height: 4px; background: var(--gold); border-radius: 3px; }
+    .metro { display: flex; justify-content: center; gap: 14px; margin: 10px 0; }
+    .metro i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--gold); }
+    .metro i.on { background: var(--gold-light); box-shadow: 0 0 14px var(--gold); }
+    #seq { margin: 10px 0; }
+    .seq-name { font-size: 0.76rem; color: var(--gold-light); margin-top: 8px; }
+    .seq-row { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; }
+    @media (max-width: 720px) { .seq-row { grid-template-columns: repeat(8, 1fr); } }
+    .seq-row button { height: 32px; border-radius: 6px; border: 1px solid var(--gold-dark); background: #17140d; cursor: pointer; }
+    .seq-row button[aria-pressed="true"] { background: var(--gold); }
+    .seq-row button.now { outline: 2px solid #fff; }
   </style>
 </head>
 <body>
@@ -472,6 +482,10 @@
             <input type="number" id="beatTempo" value="140" min="70" max="180">
           </div>
         </div>
+
+        <div class="metro" aria-label="Métronome"><i></i><i></i><i></i><i></i></div>
+        <button type="button" class="btn" id="seqToggle" data-action="seq-toggle">🧩 Utiliser ma grille : non</button>
+        <div id="seq"></div>
 
         <div class="tracks">
           <button type="button" class="trk-btn" data-action="toggle-track" data-track="808">🔊 Basse 808</button>
@@ -1064,12 +1078,22 @@
       function stopBeat() {
         clearInterval(beatTimer);
         beatTimer = null;
+        showStep(-1);
         bars.forEach(function (b) { b.style.height = "7px"; });
         document.getElementById("toggleBeatBtn").textContent = "▶️ Lancer l'instrumentale";
         musicStatus.textContent = "⏹️ Instrumentale arrêtée.";
       }
 
       function playStep(style, s, bar, notes, when) {
+        var pos = (bar * 8 + s) % 16;
+        if (when === undefined) showStep(pos);
+        if (seqOn) {
+          if (tracks.hat && grid.hat[pos]) playSound("hat", 0, when);
+          if (tracks.chord && grid.chord[pos]) playSound("chord", notes[bar] * 4, when);
+          if (tracks["808"] && grid["808"][pos]) playSound("808", notes[bar], when);
+          if (tracks.snare && grid.snare[pos]) playSound("snare", 0, when);
+          return;
+        }
         if (tracks.hat) playSound("hat", 0, when);
             if (tracks.chord && s === 0) playSound("chord", notes[bar] * 4, when);
             if (style === "drill") {
@@ -1080,6 +1104,46 @@
               if (tracks.snare && (s === 2 || s === 6)) playSound("snare", 0, when);
             }
             }
+
+      /* SÉQUENCEUR 16 PAS + MÉTRONOME */
+      var names = { "808": "Basse 808", snare: "Snare", hat: "Hi-Hats", chord: "Accords" };
+      var seqOn = false, grid = null;
+      function preset(style) {
+        var p = { "808": style === "drill" ? [0, 3, 6] : [0, 3, 5], snare: style === "drill" ? [4, 7] : [2, 6], hat: [0, 1, 2, 3, 4, 5, 6, 7], chord: [0] };
+        var g = {};
+        Object.keys(names).forEach(function (k) {
+          g[k] = [];
+          for (var i = 0; i < 16; i++) g[k][i] = p[k].indexOf(i % 8) > -1 ? 1 : 0;
+        });
+        return g;
+      }
+      function renderSeq() {
+        document.getElementById("seq").innerHTML = Object.keys(names).map(function (k) {
+          return '<div class="seq-name">' + names[k] + '</div><div class="seq-row">' + grid[k].map(function (v, i) {
+            return '<button type="button" data-action="seq-cell" data-trk="' + k + '" data-pos="' + i + '" aria-label="' + names[k] + ' pas ' + (i + 1) + '" aria-pressed="' + !!v + '"></button>';
+          }).join("") + "</div>";
+        }).join("");
+      }
+      function setSeq(on) {
+        seqOn = on;
+        document.getElementById("seqToggle").textContent = "🧩 Utiliser ma grille : " + (on ? "oui" : "non");
+        document.getElementById("seqToggle").classList.toggle("active", on);
+      }
+      function seqCell(el) {
+        var k = el.getAttribute("data-trk"), i = +el.getAttribute("data-pos");
+        grid[k][i] = grid[k][i] ? 0 : 1;
+        el.setAttribute("aria-pressed", !!grid[k][i]);
+        setSeq(true);
+        safeSet("atlas_grid", JSON.stringify(grid));
+      }
+      function showStep(pos) {
+        document.querySelectorAll("#seq button").forEach(function (b) { b.classList.toggle("now", pos === +b.getAttribute("data-pos")); });
+        document.querySelectorAll(".metro i").forEach(function (d, i) { d.classList.toggle("on", pos >= 0 && i === Math.floor(pos / 2) % 4); });
+      }
+      try { grid = JSON.parse(safeGet("atlas_grid", "")); } catch (e) {}
+      if (!grid || !Object.keys(names).every(function (k) { return grid[k] && grid[k].length === 16; })) grid = preset("trap");
+      renderSeq();
+      document.getElementById("beatStyle").addEventListener("change", function () { grid = preset(this.value); renderSeq(); safeSet("atlas_grid", JSON.stringify(grid)); });
 
       /* BUS + VISUALISEUR RÉEL */
       var bus = null, analyser = null, mediaSrc = null, raf = 0, stageBars = [];
@@ -1287,7 +1351,9 @@
         if (!el) return;
         var act = el.getAttribute("data-action");
 
-        if (act === "stage") toggleStage();
+        if (act === "seq-cell") seqCell(el);
+        else if (act === "seq-toggle") setSeq(!seqOn);
+        else if (act === "stage") toggleStage();
         else if (act === "export-wav") exportWav();
         else if (act === "tap-tempo") tapTempo();
         else if (act === "select-song") selectSong(el.getAttribute("data-song"));
