@@ -367,6 +367,8 @@
       .card { padding: 14px; }
       .toolbar > .btn { flex: 1 1 46%; }
     }
+    .defi-opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 6px 0 12px; }
+    .defi-opts label { flex: 1 1 150px; max-width: 220px; }
   </style>
 </head>
 <body>
@@ -395,11 +397,25 @@
       <h2 style="color:var(--gold-light)">🏆 Défi Jury : un mot, une chanson</h2>
       <p>Donnez-nous un mot : paroles, beat et karaoké se créent en direct.</p>
       <input id="defiWord" type="text" maxlength="30" placeholder="Ex. : Marrakech, famille, avenir" aria-label="Mot du jury" style="max-width:420px; margin:10px auto; display:block; text-align:center;">
+      <div class="defi-opts">
+        <label>Type de beat<select id="defiBeat">
+          <option value="trap">Trap 808</option><option value="atlas">Atlas Gnawa Trap</option><option value="drill">Drill</option><option value="boombap">Boom Bap</option><option value="brazil">🇧🇷 Funk Brésilien</option><option value="mine">🧩 Mon rythme (ma grille)</option>
+        </select></label>
+        <label>Ambiance<select id="defiMood"><option>Motivante</option><option>Sombre</option><option>Énergique</option></select></label>
+        <label>Langue<select id="defiLang"><option value="Français">Français</option><option value="Français & Darija">Français &amp; Darija</option></select></label>
+      </div>
       <button type="button" class="btn btn-gold" data-action="defi" style="max-width:420px;">⚡ Créer la chanson</button>
       <p id="defiOut" aria-live="polite"></p>
     </section>
 
     <!-- 1. STUDIO ÉCOUTE & KARAOKÉ (DÉFAUT : ROULETTE RUSSE + FULL) -->
+    <section id="citoyen" class="card" style="text-align:center">
+      <h2 style="color:var(--gold-light)">🇲🇦 Rap Citoyen</h2>
+      <p>Choisis un problème : le studio en fait un son pour sensibiliser ton quartier ou ton école.</p>
+      <div class="toolbar" style="justify-content:center"><button type="button" class="btn" data-action="cause" data-cause="eau">💧 L'eau</button><button type="button" class="btn" data-action="cause" data-cause="route">🚦 La route</button><button type="button" class="btn" data-action="cause" data-cause="ecole">🎒 L'école</button><button type="button" class="btn" data-action="cause" data-cause="propre">♻️ La propreté</button></div>
+      <p id="causeOut" aria-live="polite"></p>
+    </section>
+
     <section id="studio-karaoke" class="card">
       <div class="card-head">
         <h2 id="karaokeTitle">🎤 Studio Écoute &amp; Karaoké — Roulette Russe (Nouvelle Musique)</h2>
@@ -1537,7 +1553,17 @@
         var title = word.charAt(0).toUpperCase() + word.slice(1);
         document.getElementById("songTitle").value = title;
         document.getElementById("songTheme").value = word;
-        lyricsEditor.value = localLyrics(title, word, "Trap", "Motivante", document.getElementById("songLang").value, "");
+        var beatSel = document.getElementById("defiBeat"), beat = beatSel.value;
+        var mood = document.getElementById("defiMood").value, lang = document.getElementById("defiLang").value;
+        if (beat === "mine") {
+          if (!Object.keys(names).some(function (k) { return grid[k].indexOf(1) > -1; })) { out.textContent = "⚠️ Ta grille est vide : coche d'abord des cases dans le Beatmaker."; return; }
+          setSeq(true);
+        } else {
+          var st = document.getElementById("beatStyle");
+          st.value = beat; st.dispatchEvent(new Event("change"));
+          setSeq(false);
+        }
+        lyricsEditor.value = localLyrics(title, word, beat === "brazil" ? "Funk Brésilien" : "Trap", mood, lang, "");
         out.textContent = "⏳ Création en cours...";
         await sendBeat();
         if (player.src.indexOf("blob:") !== 0) { out.textContent = "⚠️ Création impossible sur cet appareil."; return; }
@@ -1546,6 +1572,26 @@
         player.play().catch(function () {});
       }
       document.getElementById("defiWord").addEventListener("keydown", function (e) { if (e.key === "Enter") runDefi(); });
+
+      var CAUSES = {
+        eau: ["Chaque goutte compte", "Ferme le robinet quand tu te brosses les dents|Cette eau qu'on gaspille manquera à nos enfants", "Une fuite à la maison, on la répare à temps|De l'Atlas à la mer, on protège nos torrents", "L'ma howa l7ayat, khouya 7afed 3lih|Chaque goutte compte, ne la laisse pas filer"],
+        route: ["Arrive vivant", "Mets ton casque sur la tête avant de démarrer|Un message peut attendre, ta vie va pas t'attendre", "Au passage piéton, prends le temps de t'arrêter|Ta famille à la maison est là pour t'espérer", "B chwiya f triq, rje3 salem l darek|Roule doucement, frère, on tient à toi"],
+        ecole: ["Reste en classe", "Ne lâche pas l'école quand le chemin paraît long|Chaque page que tu tournes te rapproche du sommet", "Si tu bloques en cours, demande, y a pas de honte|Un ami qui t'explique, et la confiance remonte", "Qra a sa7bi, l'mostaqbal dyalek|Ton cahier aujourd'hui, c'est ta force demain"],
+        propre: ["Mon quartier propre", "Le sachet dans ta main, ne le jette pas par terre|Garde-le jusqu'à la poubelle, sois fier de ton geste", "La plage et la médina, c'est notre maison|On ramasse tous ensemble, à chaque saison", "7ouma n9iya, hiya l'wajh dyalna|Mon quartier propre, c'est à nous de le faire"]
+      };
+      async function runCause(key) {
+        var c = CAUSES[key], out = document.getElementById("causeOut");
+        if (!c || sending) return;
+        var chorus = "[REFRAIN]\n" + c[0] + ", on le dit haut et fort\n" + c[3].split("|").join("\n");
+        document.getElementById("songTitle").value = c[0];
+        lyricsEditor.value = "[COUPLET 1]\n" + c[1].split("|").join("\n") + "\n" + chorus + "\n[COUPLET 2]\n" + c[2].split("|").join("\n") + "\n" + chorus;
+        out.textContent = "⏳ Création en cours...";
+        await sendBeat();
+        if (player.src.indexOf("blob:") !== 0) { out.textContent = "⚠️ Création impossible sur cet appareil."; return; }
+        out.textContent = "✅ « " + c[0] + " » est prête !";
+        toggleStage(true);
+        player.play().catch(function () {});
+      }
 
       var taps = [];
       function tapTempo() {
@@ -1861,6 +1907,7 @@
         else if (act === "stop-all") stopAll();
         else if (act === "send-beat") sendBeat();
         else if (act === "defi") runDefi();
+        else if (act === "cause") runCause(el.getAttribute("data-cause"));
         else if (act === "rhyme") rhymes();
         else if (act === "youth") setYouth(!youth);
         else if (act === "beat-dl") { if (myBeat) saveWav(myBeat.url, myBeat.name); }
