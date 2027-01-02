@@ -1,5 +1,5 @@
-var CACHE = "atlas-v2";
-var FILES = ["./", "roulette_full.mp3", "roulette_rhythm.mp3", "full.mp3", "rhythm.mp3", "vocals.mp3", "avant-que-le-jour-se-leve-v1.mp3"];
+var CACHE = "atlas-v3";
+var FILES = ["./", "roulette_full.mp3", "roulette_rhythm.mp3", "full.mp3", "rhythm.mp3", "vocals.mp3", "avant que le jour se léve v1.mp3"];
 self.addEventListener("install", function (e) {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function (c) {
